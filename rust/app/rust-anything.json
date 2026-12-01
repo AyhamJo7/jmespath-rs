@@ -12,5 +12,6 @@
       ],
       "switch": "RUST_ANYTHING_UNIT_JMESPATH"
     }
-  ]
+  ],
+  "lifted": true
 }
