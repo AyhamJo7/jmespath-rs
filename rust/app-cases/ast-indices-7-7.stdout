@@ -1,0 +1,6 @@
+{'children': [{'children': [{'children': [],
+                             'type': 'field',
+                             'value': 'nullvalue'}],
+               'type': 'flatten'},
+              {'children': [], 'type': 'field', 'value': 'foo'}],
+ 'type': 'projection'}

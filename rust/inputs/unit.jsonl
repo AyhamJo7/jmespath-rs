@@ -1,0 +1,1771 @@
+{"fn": "search", "args": ["foo", {"foo": {"bar": {"baz": "correct"}}}]}
+{"fn": "compile", "args": ["foo"]}
+{"fn": "search", "args": ["foo.bar", {"foo": {"bar": {"baz": "correct"}}}]}
+{"fn": "compile", "args": ["foo.bar"]}
+{"fn": "search", "args": ["foo.bar.baz", {"foo": {"bar": {"baz": "correct"}}}]}
+{"fn": "compile", "args": ["foo.bar.baz"]}
+{"fn": "search", "args": ["foo\n.\nbar\n.baz", {"foo": {"bar": {"baz": "correct"}}}]}
+{"fn": "compile", "args": ["foo\n.\nbar\n.baz"]}
+{"fn": "search", "args": ["foo.bar.baz.bad", {"foo": {"bar": {"baz": "correct"}}}]}
+{"fn": "compile", "args": ["foo.bar.baz.bad"]}
+{"fn": "search", "args": ["foo.bar.bad", {"foo": {"bar": {"baz": "correct"}}}]}
+{"fn": "compile", "args": ["foo.bar.bad"]}
+{"fn": "search", "args": ["foo.bad", {"foo": {"bar": {"baz": "correct"}}}]}
+{"fn": "compile", "args": ["foo.bad"]}
+{"fn": "search", "args": ["bad", {"foo": {"bar": {"baz": "correct"}}}]}
+{"fn": "compile", "args": ["bad"]}
+{"fn": "search", "args": ["bad.morebad.morebad", {"foo": {"bar": {"baz": "correct"}}}]}
+{"fn": "compile", "args": ["bad.morebad.morebad"]}
+{"fn": "search", "args": ["foo", {"foo": {"bar": ["one", "two", "three"]}}]}
+{"fn": "search", "args": ["foo.bar", {"foo": {"bar": ["one", "two", "three"]}}]}
+{"fn": "search", "args": ["one", ["one", "two", "three"]]}
+{"fn": "compile", "args": ["one"]}
+{"fn": "search", "args": ["two", ["one", "two", "three"]]}
+{"fn": "compile", "args": ["two"]}
+{"fn": "search", "args": ["three", ["one", "two", "three"]]}
+{"fn": "compile", "args": ["three"]}
+{"fn": "search", "args": ["one.two", ["one", "two", "three"]]}
+{"fn": "compile", "args": ["one.two"]}
+{"fn": "search", "args": ["foo.\"1\"", {"foo": {"1": ["one", "two", "three"], "-1": "bar"}}]}
+{"fn": "compile", "args": ["foo.\"1\""]}
+{"fn": "search", "args": ["foo.\"1\"[0]", {"foo": {"1": ["one", "two", "three"], "-1": "bar"}}]}
+{"fn": "compile", "args": ["foo.\"1\"[0]"]}
+{"fn": "search", "args": ["foo.\"-1\"", {"foo": {"1": ["one", "two", "three"], "-1": "bar"}}]}
+{"fn": "compile", "args": ["foo.\"-1\""]}
+{"fn": "search", "args": ["b", {"long_name_for_a_field": true, "a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"j": {"k": {"l": {"m": {"n": {"o": {"p": true}}}}}}}}}}}}}}}, "b": true, "c": {"d": true}}]}
+{"fn": "compile", "args": ["b"]}
+{"fn": "search", "args": ["c.d", {"long_name_for_a_field": true, "a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"j": {"k": {"l": {"m": {"n": {"o": {"p": true}}}}}}}}}}}}}}}, "b": true, "c": {"d": true}}]}
+{"fn": "compile", "args": ["c.d"]}
+{"fn": "search", "args": ["a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s", {"long_name_for_a_field": true, "a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"j": {"k": {"l": {"m": {"n": {"o": {"p": true}}}}}}}}}}}}}}}, "b": true, "c": {"d": true}}]}
+{"fn": "compile", "args": ["a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s"]}
+{"fn": "search", "args": ["a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p", {"long_name_for_a_field": true, "a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"j": {"k": {"l": {"m": {"n": {"o": {"p": true}}}}}}}}}}}}}}}, "b": true, "c": {"d": true}}]}
+{"fn": "compile", "args": ["a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p"]}
+{"fn": "search", "args": ["not_there || b", {"long_name_for_a_field": true, "a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"j": {"k": {"l": {"m": {"n": {"o": {"p": true}}}}}}}}}}}}}}}, "b": true, "c": {"d": true}}]}
+{"fn": "compile", "args": ["not_there || b"]}
+{"fn": "search", "args": ["a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p && q && r && s && t && u && v && w && x && y && z", {"a": 0, "b": 1, "c": 2, "d": 3, "e": 4, "f": 5, "g": 6, "h": 7, "i": 8, "j": 9, "k": 10, "l": 11, "m": 12, "n": 13, "o": 14, "p": 15, "q": 16, "r": 17, "s": 18, "t": 19, "u": 20, "v": 21, "w": 22, "x": 23, "y": 24, "z": 25}]}
+{"fn": "compile", "args": ["a && b && c && d && e && f && g && h && i && j && k && l && m && n && o && p && q && r && s && t && u && v && w && x && y && z"]}
+{"fn": "search", "args": ["z || y || x || w || v || u || t || s || r || q || p || o || n || m || l || k || j || i || h || g || f || e || d || c || b || a", {"a": 0, "b": 1, "c": 2, "d": 3, "e": 4, "f": 5, "g": 6, "h": 7, "i": 8, "j": 9, "k": 10, "l": 11, "m": 12, "n": 13, "o": 14, "p": 15, "q": 16, "r": 17, "s": 18, "t": 19, "u": 20, "v": 21, "w": 22, "x": 23, "y": 24, "z": 25}]}
+{"fn": "compile", "args": ["z || y || x || w || v || u || t || s || r || q || p || o || n || m || l || k || j || i || h || g || f || e || d || c || b || a"]}
+{"fn": "search", "args": ["sum([z, y, x, w, v, u, t, s, r, q, p, o, n, m, l, k, j, i, h, g, f, e, d, c, b, a])", {"a": 0, "b": 1, "c": 2, "d": 3, "e": 4, "f": 5, "g": 6, "h": 7, "i": 8, "j": 9, "k": 10, "l": 11, "m": 12, "n": 13, "o": 14, "p": 15, "q": 16, "r": 17, "s": 18, "t": 19, "u": 20, "v": 21, "w": 22, "x": 23, "y": 24, "z": 25}]}
+{"fn": "compile", "args": ["sum([z, y, x, w, v, u, t, s, r, q, p, o, n, m, l, k, j, i, h, g, f, e, d, c, b, a])"]}
+{"fn": "search", "args": ["sum([z, sum([y, sum([x, sum([w, sum([v, sum([u, sum([t, sum([s, sum([r, sum([q, sum([p, sum([o, sum([n, sum([m, sum([l, sum([k, sum([j, sum([i, sum([h, sum([g, sum([f, sum([e, sum([d, sum([c, sum([b, a])])])])])])])])])])])])])])])])])])])])])])])])])", {"a": 0, "b": 1, "c": 2, "d": 3, "e": 4, "f": 5, "g": 6, "h": 7, "i": 8, "j": 9, "k": 10, "l": 11, "m": 12, "n": 13, "o": 14, "p": 15, "q": 16, "r": 17, "s": 18, "t": 19, "u": 20, "v": 21, "w": 22, "x": 23, "y": 24, "z": 25}]}
+{"fn": "compile", "args": ["sum([z, sum([y, sum([x, sum([w, sum([v, sum([u, sum([t, sum([s, sum([r, sum([q, sum([p, sum([o, sum([n, sum([m, sum([l, sum([k, sum([j, sum([i, sum([h, sum([g, sum([f, sum([e, sum([d, sum([c, sum([b, a])])])])])])])])])])])])])])])])])])])])])])])])])"]}
+{"fn": "search", "args": ["[z, y, x, w, v, u, t, s, r, q, p, o, n, m, l, k, j, i, h, g, f, e, d, c, b, a]", {"a": 0, "b": 1, "c": 2, "d": 3, "e": 4, "f": 5, "g": 6, "h": 7, "i": 8, "j": 9, "k": 10, "l": 11, "m": 12, "n": 13, "o": 14, "p": 15, "q": 16, "r": 17, "s": 18, "t": 19, "u": 20, "v": 21, "w": 22, "x": 23, "y": 24, "z": 25}]}
+{"fn": "compile", "args": ["[z, y, x, w, v, u, t, s, r, q, p, o, n, m, l, k, j, i, h, g, f, e, d, c, b, a]"]}
+{"fn": "search", "args": ["j49.j48.j47.j46.j45.j44.j43.j42.j41.j40.j39.j38.j37.j36.j35.j34.j33.j32.j31.j30.j29.j28.j27.j26.j25.j24.j23.j22.j21.j20.j19.j18.j17.j16.j15.j14.j13.j12.j11.j10.j9.j8.j7.j6.j5.j4.j3.j2.j1.j0", {}]}
+{"fn": "compile", "args": ["j49.j48.j47.j46.j45.j44.j43.j42.j41.j40.j39.j38.j37.j36.j35.j34.j33.j32.j31.j30.j29.j28.j27.j26.j25.j24.j23.j22.j21.j20.j19.j18.j17.j16.j15.j14.j13.j12.j11.j10.j9.j8.j7.j6.j5.j4.j3.j2.j1.j0"]}
+{"fn": "search", "args": ["j49|j48|j47|j46|j45|j44|j43|j42|j41|j40|j39|j38|j37|j36|j35|j34|j33|j32|j31|j30|j29|j28|j27|j26|j25|j24|j23|j22|j21|j20|j19|j18|j17|j16|j15|j14|j13|j12|j11|j10|j9|j8|j7|j6|j5|j4|j3|j2|j1|j0", {}]}
+{"fn": "compile", "args": ["j49|j48|j47|j46|j45|j44|j43|j42|j41|j40|j39|j38|j37|j36|j35|j34|j33|j32|j31|j30|j29|j28|j27|j26|j25|j24|j23|j22|j21|j20|j19|j18|j17|j16|j15|j14|j13|j12|j11|j10|j9|j8|j7|j6|j5|j4|j3|j2|j1|j0"]}
+{"fn": "search", "args": ["[49][48][47][46][45][44][43][42][41][40][39][38][37][36][35][34][33][32][31][30][29][28][27][26][25][24][23][22][21][20][19][18][17][16][15][14][13][12][11][10][9][8][7][6][5][4][3][2][1][0]", {}]}
+{"fn": "compile", "args": ["[49][48][47][46][45][44][43][42][41][40][39][38][37][36][35][34][33][32][31][30][29][28][27][26][25][24][23][22][21][20][19][18][17][16][15][14][13][12][11][10][9][8][7][6][5][4][3][2][1][0]"]}
+{"fn": "search", "args": ["'abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz'", {}]}
+{"fn": "compile", "args": ["'abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz'"]}
+{"fn": "search", "args": ["a[*].b[*].c[*].d[*].e[*].f[*].g[*].h[*].i[*].j[*].k[*].l[*].m[*].n[*].o[*].p[*].q[*].r[*].s[*].t[*].u[*].v[*].w[*].x[*].y[*].z[*].a[*].b[*].c[*].d[*].e[*].f[*].g[*].h[*].i[*].j[*].k[*].l[*].m[*].n[*].o[*].p[*].q[*].r[*].s[*].t[*].u[*].v[*].w[*].x[*].y[*].z[*].a[*].b[*].c[*].d[*].e[*].f[*].g[*].h[*].i[*].j[*].k[*].l[*].m[*].n[*].o[*].p[*].q[*].r[*].s[*].t[*].u[*].v[*].w[*].x[*].y[*].z[*].a[*].b[*].c[*].d[*].e[*].f[*].g[*].h[*].i[*].j[*].k[*].l[*].m[*].n[*].o[*].p[*].q[*].r[*].s[*].t[*].u[*].v[*].w[*].x[*].y[*].z[*]", {}]}
+{"fn": "compile", "args": ["a[*].b[*].c[*].d[*].e[*].f[*].g[*].h[*].i[*].j[*].k[*].l[*].m[*].n[*].o[*].p[*].q[*].r[*].s[*].t[*].u[*].v[*].w[*].x[*].y[*].z[*].a[*].b[*].c[*].d[*].e[*].f[*].g[*].h[*].i[*].j[*].k[*].l[*].m[*].n[*].o[*].p[*].q[*].r[*].s[*].t[*].u[*].v[*].w[*].x[*].y[*].z[*].a[*].b[*].c[*].d[*].e[*].f[*].g[*].h[*].i[*].j[*].k[*].l[*].m[*].n[*].o[*].p[*].q[*].r[*].s[*].t[*].u[*].v[*].w[*].x[*].y[*].z[*].a[*].b[*].c[*].d[*].e[*].f[*].g[*].h[*].i[*].j[*].k[*].l[*].m[*].n[*].o[*].p[*].q[*].r[*].s[*].t[*].u[*].v[*].w[*].x[*].y[*].z[*]"]}
+{"fn": "search", "args": ["foo[?bar > baz][?qux > baz]", {}]}
+{"fn": "compile", "args": ["foo[?bar > baz][?qux > baz]"]}
+{"fn": "search", "args": ["outer.foo || outer.bar", {"outer": {"foo": "foo", "bar": "bar", "baz": "baz"}}]}
+{"fn": "compile", "args": ["outer.foo || outer.bar"]}
+{"fn": "search", "args": ["outer.foo||outer.bar", {"outer": {"foo": "foo", "bar": "bar", "baz": "baz"}}]}
+{"fn": "compile", "args": ["outer.foo||outer.bar"]}
+{"fn": "search", "args": ["outer.bar || outer.baz", {"outer": {"foo": "foo", "bar": "bar", "baz": "baz"}}]}
+{"fn": "compile", "args": ["outer.bar || outer.baz"]}
+{"fn": "search", "args": ["outer.bar||outer.baz", {"outer": {"foo": "foo", "bar": "bar", "baz": "baz"}}]}
+{"fn": "compile", "args": ["outer.bar||outer.baz"]}
+{"fn": "search", "args": ["outer.bad || outer.foo", {"outer": {"foo": "foo", "bar": "bar", "baz": "baz"}}]}
+{"fn": "compile", "args": ["outer.bad || outer.foo"]}
+{"fn": "search", "args": ["outer.bad||outer.foo", {"outer": {"foo": "foo", "bar": "bar", "baz": "baz"}}]}
+{"fn": "compile", "args": ["outer.bad||outer.foo"]}
+{"fn": "search", "args": ["outer.foo || outer.bad", {"outer": {"foo": "foo", "bar": "bar", "baz": "baz"}}]}
+{"fn": "compile", "args": ["outer.foo || outer.bad"]}
+{"fn": "search", "args": ["outer.foo||outer.bad", {"outer": {"foo": "foo", "bar": "bar", "baz": "baz"}}]}
+{"fn": "compile", "args": ["outer.foo||outer.bad"]}
+{"fn": "search", "args": ["outer.bad || outer.alsobad", {"outer": {"foo": "foo", "bar": "bar", "baz": "baz"}}]}
+{"fn": "compile", "args": ["outer.bad || outer.alsobad"]}
+{"fn": "search", "args": ["outer.bad||outer.alsobad", {"outer": {"foo": "foo", "bar": "bar", "baz": "baz"}}]}
+{"fn": "compile", "args": ["outer.bad||outer.alsobad"]}
+{"fn": "search", "args": ["outer.empty_string || outer.foo", {"outer": {"foo": "foo", "bool": false, "empty_list": [], "empty_string": ""}}]}
+{"fn": "compile", "args": ["outer.empty_string || outer.foo"]}
+{"fn": "search", "args": ["outer.nokey || outer.bool || outer.empty_list || outer.empty_string || outer.foo", {"outer": {"foo": "foo", "bool": false, "empty_list": [], "empty_string": ""}}]}
+{"fn": "compile", "args": ["outer.nokey || outer.bool || outer.empty_list || outer.empty_string || outer.foo"]}
+{"fn": "search", "args": ["True && False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["True && False"]}
+{"fn": "search", "args": ["False && True", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["False && True"]}
+{"fn": "search", "args": ["True && True", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["True && True"]}
+{"fn": "search", "args": ["False && False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["False && False"]}
+{"fn": "search", "args": ["True && Number", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["True && Number"]}
+{"fn": "search", "args": ["Number && True", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["Number && True"]}
+{"fn": "search", "args": ["Number && False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["Number && False"]}
+{"fn": "search", "args": ["Number && EmptyList", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["Number && EmptyList"]}
+{"fn": "search", "args": ["EmptyList && True", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["EmptyList && True"]}
+{"fn": "search", "args": ["EmptyList && False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["EmptyList && False"]}
+{"fn": "search", "args": ["True || False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["True || False"]}
+{"fn": "search", "args": ["True || True", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["True || True"]}
+{"fn": "search", "args": ["False || True", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["False || True"]}
+{"fn": "search", "args": ["False || False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["False || False"]}
+{"fn": "search", "args": ["Number || EmptyList", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["Number || EmptyList"]}
+{"fn": "search", "args": ["Number || True", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["Number || True"]}
+{"fn": "search", "args": ["Number || True && False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["Number || True && False"]}
+{"fn": "search", "args": ["(Number || True) && False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["(Number || True) && False"]}
+{"fn": "search", "args": ["Number || (True && False)", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["Number || (True && False)"]}
+{"fn": "search", "args": ["!True", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["!True"]}
+{"fn": "search", "args": ["!False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["!False"]}
+{"fn": "search", "args": ["!Number", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["!Number"]}
+{"fn": "search", "args": ["!EmptyList", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["!EmptyList"]}
+{"fn": "search", "args": ["True && !False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["True && !False"]}
+{"fn": "search", "args": ["True && !EmptyList", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["True && !EmptyList"]}
+{"fn": "search", "args": ["!False && !EmptyList", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["!False && !EmptyList"]}
+{"fn": "search", "args": ["!True && False", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["!True && False"]}
+{"fn": "search", "args": ["!(True && False)", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["!(True && False)"]}
+{"fn": "search", "args": ["!Zero", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["!Zero"]}
+{"fn": "search", "args": ["!!Zero", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["!!Zero"]}
+{"fn": "search", "args": ["Zero || Number", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["Zero || Number"]}
+{"fn": "search", "args": ["ZeroFloat || Number", {"True": true, "False": false, "Number": 5, "EmptyList": [], "Zero": 0, "ZeroFloat": 0.0}]}
+{"fn": "compile", "args": ["ZeroFloat || Number"]}
+{"fn": "search", "args": ["one < two", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one < two"]}
+{"fn": "search", "args": ["one <= two", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one <= two"]}
+{"fn": "search", "args": ["one == one", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one == one"]}
+{"fn": "search", "args": ["one == two", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one == two"]}
+{"fn": "search", "args": ["one > two", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one > two"]}
+{"fn": "search", "args": ["one >= two", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one >= two"]}
+{"fn": "search", "args": ["one != two", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one != two"]}
+{"fn": "search", "args": ["emptylist < one", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["emptylist < one"]}
+{"fn": "search", "args": ["emptylist < nullvalue", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["emptylist < nullvalue"]}
+{"fn": "search", "args": ["emptylist < boolvalue", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["emptylist < boolvalue"]}
+{"fn": "search", "args": ["one < boolvalue", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one < boolvalue"]}
+{"fn": "search", "args": ["one < two && three > one", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one < two && three > one"]}
+{"fn": "search", "args": ["one < two || three > one", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one < two || three > one"]}
+{"fn": "search", "args": ["one < two || three < one", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["one < two || three < one"]}
+{"fn": "search", "args": ["two < one || three < one", {"one": 1, "two": 2, "three": 3, "emptylist": [], "boolvalue": false}]}
+{"fn": "compile", "args": ["two < one || three < one"]}
+{"fn": "search", "args": ["@", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["@"]}
+{"fn": "search", "args": ["@.bar", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["@.bar"]}
+{"fn": "search", "args": ["@.foo[0]", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["@.foo[0]"]}
+{"fn": "search", "args": ["\"foo.bar\"", {"foo.bar": "dot", "foo bar": "space", "foo\nbar": "newline", "foo\"bar": "doublequote", "c:\\\\windows\\path": "windows", "/unix/path": "unix", "\"\"\"": "threequotes", "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["\"foo.bar\""]}
+{"fn": "search", "args": ["\"foo bar\"", {"foo.bar": "dot", "foo bar": "space", "foo\nbar": "newline", "foo\"bar": "doublequote", "c:\\\\windows\\path": "windows", "/unix/path": "unix", "\"\"\"": "threequotes", "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["\"foo bar\""]}
+{"fn": "search", "args": ["\"foo\\nbar\"", {"foo.bar": "dot", "foo bar": "space", "foo\nbar": "newline", "foo\"bar": "doublequote", "c:\\\\windows\\path": "windows", "/unix/path": "unix", "\"\"\"": "threequotes", "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["\"foo\\nbar\""]}
+{"fn": "search", "args": ["\"foo\\\"bar\"", {"foo.bar": "dot", "foo bar": "space", "foo\nbar": "newline", "foo\"bar": "doublequote", "c:\\\\windows\\path": "windows", "/unix/path": "unix", "\"\"\"": "threequotes", "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["\"foo\\\"bar\""]}
+{"fn": "search", "args": ["\"c:\\\\\\\\windows\\\\path\"", {"foo.bar": "dot", "foo bar": "space", "foo\nbar": "newline", "foo\"bar": "doublequote", "c:\\\\windows\\path": "windows", "/unix/path": "unix", "\"\"\"": "threequotes", "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["\"c:\\\\\\\\windows\\\\path\""]}
+{"fn": "search", "args": ["\"/unix/path\"", {"foo.bar": "dot", "foo bar": "space", "foo\nbar": "newline", "foo\"bar": "doublequote", "c:\\\\windows\\path": "windows", "/unix/path": "unix", "\"\"\"": "threequotes", "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["\"/unix/path\""]}
+{"fn": "search", "args": ["\"\\\"\\\"\\\"\"", {"foo.bar": "dot", "foo bar": "space", "foo\nbar": "newline", "foo\"bar": "doublequote", "c:\\\\windows\\path": "windows", "/unix/path": "unix", "\"\"\"": "threequotes", "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["\"\\\"\\\"\\\"\""]}
+{"fn": "search", "args": ["\"bar\".\"baz\"", {"foo.bar": "dot", "foo bar": "space", "foo\nbar": "newline", "foo\"bar": "doublequote", "c:\\\\windows\\path": "windows", "/unix/path": "unix", "\"\"\"": "threequotes", "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["\"bar\".\"baz\""]}
+{"fn": "search", "args": ["foo[?name == 'a']", {"foo": [{"name": "a"}, {"name": "b"}]}]}
+{"fn": "compile", "args": ["foo[?name == 'a']"]}
+{"fn": "search", "args": ["*[?[0] == `0`]", {"foo": [0, 1], "bar": [2, 3]}]}
+{"fn": "compile", "args": ["*[?[0] == `0`]"]}
+{"fn": "search", "args": ["foo[?first == last]", {"foo": [{"first": "foo", "last": "bar"}, {"first": "foo", "last": "foo"}, {"first": "foo", "last": "baz"}]}]}
+{"fn": "compile", "args": ["foo[?first == last]"]}
+{"fn": "search", "args": ["foo[?first == last].first", {"foo": [{"first": "foo", "last": "bar"}, {"first": "foo", "last": "foo"}, {"first": "foo", "last": "baz"}]}]}
+{"fn": "compile", "args": ["foo[?first == last].first"]}
+{"fn": "search", "args": ["foo[?age > `25`]", {"foo": [{"age": 20}, {"age": 25}, {"age": 30}]}]}
+{"fn": "compile", "args": ["foo[?age > `25`]"]}
+{"fn": "search", "args": ["foo[?age >= `25`]", {"foo": [{"age": 20}, {"age": 25}, {"age": 30}]}]}
+{"fn": "compile", "args": ["foo[?age >= `25`]"]}
+{"fn": "search", "args": ["foo[?age > `30`]", {"foo": [{"age": 20}, {"age": 25}, {"age": 30}]}]}
+{"fn": "compile", "args": ["foo[?age > `30`]"]}
+{"fn": "search", "args": ["foo[?age < `25`]", {"foo": [{"age": 20}, {"age": 25}, {"age": 30}]}]}
+{"fn": "compile", "args": ["foo[?age < `25`]"]}
+{"fn": "search", "args": ["foo[?age <= `25`]", {"foo": [{"age": 20}, {"age": 25}, {"age": 30}]}]}
+{"fn": "compile", "args": ["foo[?age <= `25`]"]}
+{"fn": "search", "args": ["foo[?age < `20`]", {"foo": [{"age": 20}, {"age": 25}, {"age": 30}]}]}
+{"fn": "compile", "args": ["foo[?age < `20`]"]}
+{"fn": "search", "args": ["foo[?age == `20`]", {"foo": [{"age": 20}, {"age": 25}, {"age": 30}]}]}
+{"fn": "compile", "args": ["foo[?age == `20`]"]}
+{"fn": "search", "args": ["foo[?age != `20`]", {"foo": [{"age": 20}, {"age": 25}, {"age": 30}]}]}
+{"fn": "compile", "args": ["foo[?age != `20`]"]}
+{"fn": "search", "args": ["foo[?weight > `44.4`]", {"foo": [{"weight": 33.3}, {"weight": 44.4}, {"weight": 55.5}]}]}
+{"fn": "compile", "args": ["foo[?weight > `44.4`]"]}
+{"fn": "search", "args": ["foo[?weight >= `44.4`]", {"foo": [{"weight": 33.3}, {"weight": 44.4}, {"weight": 55.5}]}]}
+{"fn": "compile", "args": ["foo[?weight >= `44.4`]"]}
+{"fn": "search", "args": ["foo[?weight > `55.5`]", {"foo": [{"weight": 33.3}, {"weight": 44.4}, {"weight": 55.5}]}]}
+{"fn": "compile", "args": ["foo[?weight > `55.5`]"]}
+{"fn": "search", "args": ["foo[?weight < `44.4`]", {"foo": [{"weight": 33.3}, {"weight": 44.4}, {"weight": 55.5}]}]}
+{"fn": "compile", "args": ["foo[?weight < `44.4`]"]}
+{"fn": "search", "args": ["foo[?weight <= `44.4`]", {"foo": [{"weight": 33.3}, {"weight": 44.4}, {"weight": 55.5}]}]}
+{"fn": "compile", "args": ["foo[?weight <= `44.4`]"]}
+{"fn": "search", "args": ["foo[?weight < `33.3`]", {"foo": [{"weight": 33.3}, {"weight": 44.4}, {"weight": 55.5}]}]}
+{"fn": "compile", "args": ["foo[?weight < `33.3`]"]}
+{"fn": "search", "args": ["foo[?weight == `33.3`]", {"foo": [{"weight": 33.3}, {"weight": 44.4}, {"weight": 55.5}]}]}
+{"fn": "compile", "args": ["foo[?weight == `33.3`]"]}
+{"fn": "search", "args": ["foo[?weight != `33.3`]", {"foo": [{"weight": 33.3}, {"weight": 44.4}, {"weight": 55.5}]}]}
+{"fn": "compile", "args": ["foo[?weight != `33.3`]"]}
+{"fn": "search", "args": ["foo[?top.name == 'a']", {"foo": [{"top": {"name": "a"}}, {"top": {"name": "b"}}]}]}
+{"fn": "compile", "args": ["foo[?top.name == 'a']"]}
+{"fn": "search", "args": ["foo[?top.first == top.last]", {"foo": [{"top": {"first": "foo", "last": "bar"}}, {"top": {"first": "foo", "last": "foo"}}, {"top": {"first": "foo", "last": "baz"}}]}]}
+{"fn": "compile", "args": ["foo[?top.first == top.last]"]}
+{"fn": "search", "args": ["foo[?top == `{\"first\": \"foo\", \"last\": \"bar\"}`]", {"foo": [{"top": {"first": "foo", "last": "bar"}}, {"top": {"first": "foo", "last": "foo"}}, {"top": {"first": "foo", "last": "baz"}}]}]}
+{"fn": "compile", "args": ["foo[?top == `{\"first\": \"foo\", \"last\": \"bar\"}`]"]}
+{"fn": "search", "args": ["foo[?key == `true`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key == `true`]"]}
+{"fn": "search", "args": ["foo[?key == `false`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key == `false`]"]}
+{"fn": "search", "args": ["foo[?key == `0`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key == `0`]"]}
+{"fn": "search", "args": ["foo[?key == `1`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key == `1`]"]}
+{"fn": "search", "args": ["foo[?key == `[0]`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key == `[0]`]"]}
+{"fn": "search", "args": ["foo[?key == `{\"bar\": [0]}`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key == `{\"bar\": [0]}`]"]}
+{"fn": "search", "args": ["foo[?key == `null`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key == `null`]"]}
+{"fn": "search", "args": ["foo[?key == `[1]`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key == `[1]`]"]}
+{"fn": "search", "args": ["foo[?key == `{\"a\":2}`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key == `{\"a\":2}`]"]}
+{"fn": "search", "args": ["foo[?`true` == key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`true` == key]"]}
+{"fn": "search", "args": ["foo[?`false` == key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`false` == key]"]}
+{"fn": "search", "args": ["foo[?`0` == key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`0` == key]"]}
+{"fn": "search", "args": ["foo[?`1` == key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`1` == key]"]}
+{"fn": "search", "args": ["foo[?`[0]` == key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`[0]` == key]"]}
+{"fn": "search", "args": ["foo[?`{\"bar\": [0]}` == key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`{\"bar\": [0]}` == key]"]}
+{"fn": "search", "args": ["foo[?`null` == key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`null` == key]"]}
+{"fn": "search", "args": ["foo[?`[1]` == key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`[1]` == key]"]}
+{"fn": "search", "args": ["foo[?`{\"a\":2}` == key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`{\"a\":2}` == key]"]}
+{"fn": "search", "args": ["foo[?key != `true`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key != `true`]"]}
+{"fn": "search", "args": ["foo[?key != `false`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key != `false`]"]}
+{"fn": "search", "args": ["foo[?key != `0`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key != `0`]"]}
+{"fn": "search", "args": ["foo[?key != `1`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key != `1`]"]}
+{"fn": "search", "args": ["foo[?key != `null`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key != `null`]"]}
+{"fn": "search", "args": ["foo[?key != `[1]`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key != `[1]`]"]}
+{"fn": "search", "args": ["foo[?key != `{\"a\":2}`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key != `{\"a\":2}`]"]}
+{"fn": "search", "args": ["foo[?`true` != key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`true` != key]"]}
+{"fn": "search", "args": ["foo[?`false` != key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`false` != key]"]}
+{"fn": "search", "args": ["foo[?`0` != key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`0` != key]"]}
+{"fn": "search", "args": ["foo[?`1` != key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`1` != key]"]}
+{"fn": "search", "args": ["foo[?`null` != key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`null` != key]"]}
+{"fn": "search", "args": ["foo[?`[1]` != key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`[1]` != key]"]}
+{"fn": "search", "args": ["foo[?`{\"a\":2}` != key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 1}, {"key": [0]}, {"key": {"bar": [0]}}, {"key": null}, {"key": [1]}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?`{\"a\":2}` != key]"]}
+{"fn": "search", "args": ["foo[?key == `true`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 0.0}, {"key": 1}, {"key": 1.0}, {"key": [0]}, {"key": null}, {"key": [1]}, {"key": []}, {"key": {}}, {"key": {"a": 2}}]}]}
+{"fn": "search", "args": ["foo[?key == `false`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 0.0}, {"key": 1}, {"key": 1.0}, {"key": [0]}, {"key": null}, {"key": [1]}, {"key": []}, {"key": {}}, {"key": {"a": 2}}]}]}
+{"fn": "search", "args": ["foo[?key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 0.0}, {"key": 1}, {"key": 1.0}, {"key": [0]}, {"key": null}, {"key": [1]}, {"key": []}, {"key": {}}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[?key]"]}
+{"fn": "search", "args": ["foo[? !key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 0.0}, {"key": 1}, {"key": 1.0}, {"key": [0]}, {"key": null}, {"key": [1]}, {"key": []}, {"key": {}}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[? !key]"]}
+{"fn": "search", "args": ["foo[? !!key]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 0.0}, {"key": 1}, {"key": 1.0}, {"key": [0]}, {"key": null}, {"key": [1]}, {"key": []}, {"key": {}}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[? !!key]"]}
+{"fn": "search", "args": ["foo[? `true`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 0.0}, {"key": 1}, {"key": 1.0}, {"key": [0]}, {"key": null}, {"key": [1]}, {"key": []}, {"key": {}}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[? `true`]"]}
+{"fn": "search", "args": ["foo[? `false`]", {"foo": [{"key": true}, {"key": false}, {"key": 0}, {"key": 0.0}, {"key": 1}, {"key": 1.0}, {"key": [0]}, {"key": null}, {"key": [1]}, {"key": []}, {"key": {}}, {"key": {"a": 2}}]}]}
+{"fn": "compile", "args": ["foo[? `false`]"]}
+{"fn": "search", "args": ["reservations[].instances[?bar==`1`]", {"reservations": [{"instances": [{"foo": 1, "bar": 2}, {"foo": 1, "bar": 3}, {"foo": 1, "bar": 2}, {"foo": 2, "bar": 1}]}]}]}
+{"fn": "compile", "args": ["reservations[].instances[?bar==`1`]"]}
+{"fn": "search", "args": ["reservations[*].instances[?bar==`1`]", {"reservations": [{"instances": [{"foo": 1, "bar": 2}, {"foo": 1, "bar": 3}, {"foo": 1, "bar": 2}, {"foo": 2, "bar": 1}]}]}]}
+{"fn": "compile", "args": ["reservations[*].instances[?bar==`1`]"]}
+{"fn": "search", "args": ["reservations[].instances[?bar==`1`][]", {"reservations": [{"instances": [{"foo": 1, "bar": 2}, {"foo": 1, "bar": 3}, {"foo": 1, "bar": 2}, {"foo": 2, "bar": 1}]}]}]}
+{"fn": "compile", "args": ["reservations[].instances[?bar==`1`][]"]}
+{"fn": "search", "args": ["foo[?bar==`1`].bar[0]", {"baz": "other", "foo": [{"bar": 1}, {"bar": 2}, {"bar": 3}, {"bar": 4}, {"bar": 1, "baz": 2}]}]}
+{"fn": "compile", "args": ["foo[?bar==`1`].bar[0]"]}
+{"fn": "search", "args": ["foo[?a==`1`].b.c", {"foo": [{"a": 1, "b": {"c": "x"}}, {"a": 1, "b": {"c": "y"}}, {"a": 1, "b": {"c": "z"}}, {"a": 2, "b": {"c": "z"}}, {"a": 1, "baz": 2}]}]}
+{"fn": "compile", "args": ["foo[?a==`1`].b.c"]}
+{"fn": "search", "args": ["foo[?name == 'a' || name == 'b']", {"foo": [{"name": "a"}, {"name": "b"}, {"name": "c"}]}]}
+{"fn": "compile", "args": ["foo[?name == 'a' || name == 'b']"]}
+{"fn": "search", "args": ["foo[?name == 'a' || name == 'e']", {"foo": [{"name": "a"}, {"name": "b"}, {"name": "c"}]}]}
+{"fn": "compile", "args": ["foo[?name == 'a' || name == 'e']"]}
+{"fn": "search", "args": ["foo[?name == 'a' || name == 'b' || name == 'c']", {"foo": [{"name": "a"}, {"name": "b"}, {"name": "c"}]}]}
+{"fn": "compile", "args": ["foo[?name == 'a' || name == 'b' || name == 'c']"]}
+{"fn": "search", "args": ["foo[?a == `1` && b == `2`]", {"foo": [{"a": 1, "b": 2}, {"a": 1, "b": 3}]}]}
+{"fn": "compile", "args": ["foo[?a == `1` && b == `2`]"]}
+{"fn": "search", "args": ["foo[?a == `1` && b == `4`]", {"foo": [{"a": 1, "b": 2}, {"a": 1, "b": 3}]}]}
+{"fn": "compile", "args": ["foo[?a == `1` && b == `4`]"]}
+{"fn": "search", "args": ["foo[?c == `3` || a == `1` && b == `4`]", {"foo": [{"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 4}]}]}
+{"fn": "compile", "args": ["foo[?c == `3` || a == `1` && b == `4`]"]}
+{"fn": "search", "args": ["foo[?b == `2` || a == `3` && b == `4`]", {"foo": [{"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 4}]}]}
+{"fn": "compile", "args": ["foo[?b == `2` || a == `3` && b == `4`]"]}
+{"fn": "search", "args": ["foo[?a == `3` && b == `4` || b == `2`]", {"foo": [{"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 4}]}]}
+{"fn": "compile", "args": ["foo[?a == `3` && b == `4` || b == `2`]"]}
+{"fn": "search", "args": ["foo[?(a == `3` && b == `4`) || b == `2`]", {"foo": [{"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 4}]}]}
+{"fn": "compile", "args": ["foo[?(a == `3` && b == `4`) || b == `2`]"]}
+{"fn": "search", "args": ["foo[?((a == `3` && b == `4`)) || b == `2`]", {"foo": [{"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 4}]}]}
+{"fn": "compile", "args": ["foo[?((a == `3` && b == `4`)) || b == `2`]"]}
+{"fn": "search", "args": ["foo[?a == `3` && (b == `4` || b == `2`)]", {"foo": [{"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 4}]}]}
+{"fn": "compile", "args": ["foo[?a == `3` && (b == `4` || b == `2`)]"]}
+{"fn": "search", "args": ["foo[?a == `3` && ((b == `4` || b == `2`))]", {"foo": [{"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 4}]}]}
+{"fn": "compile", "args": ["foo[?a == `3` && ((b == `4` || b == `2`))]"]}
+{"fn": "search", "args": ["foo[?a == `1` || b ==`2` && c == `5`]", {"foo": [{"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 4}]}]}
+{"fn": "compile", "args": ["foo[?a == `1` || b ==`2` && c == `5`]"]}
+{"fn": "search", "args": ["foo[?(a == `1` || b ==`2`) && c == `5`]", {"foo": [{"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 4}]}]}
+{"fn": "compile", "args": ["foo[?(a == `1` || b ==`2`) && c == `5`]"]}
+{"fn": "search", "args": ["foo[?!(a == `1` || b ==`2`)]", {"foo": [{"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 4}]}]}
+{"fn": "compile", "args": ["foo[?!(a == `1` || b ==`2`)]"]}
+{"fn": "search", "args": ["foo[?key]", {"foo": [{"key": true}, {"key": false}, {"key": []}, {"key": {}}, {"key": [0]}, {"key": {"a": "b"}}, {"key": 0}, {"key": 1}, {"key": null}, {"notkey": true}]}]}
+{"fn": "search", "args": ["foo[?!key]", {"foo": [{"key": true}, {"key": false}, {"key": []}, {"key": {}}, {"key": [0]}, {"key": {"a": "b"}}, {"key": 0}, {"key": 1}, {"key": null}, {"notkey": true}]}]}
+{"fn": "compile", "args": ["foo[?!key]"]}
+{"fn": "search", "args": ["foo[?key == `null`]", {"foo": [{"key": true}, {"key": false}, {"key": []}, {"key": {}}, {"key": [0]}, {"key": {"a": "b"}}, {"key": 0}, {"key": 1}, {"key": null}, {"notkey": true}]}]}
+{"fn": "search", "args": ["foo[?@ < `5`]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}]}
+{"fn": "compile", "args": ["foo[?@ < `5`]"]}
+{"fn": "search", "args": ["foo[?`5` > @]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}]}
+{"fn": "compile", "args": ["foo[?`5` > @]"]}
+{"fn": "search", "args": ["foo[?@ == @]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}]}
+{"fn": "compile", "args": ["foo[?@ == @]"]}
+{"fn": "search", "args": ["abs(foo)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["abs(foo)"]}
+{"fn": "search", "args": ["abs(str)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["abs(str)"]}
+{"fn": "search", "args": ["abs(array[1])", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["abs(array[1])"]}
+{"fn": "search", "args": ["abs(`false`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["abs(`false`)"]}
+{"fn": "search", "args": ["abs(`-24`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["abs(`-24`)"]}
+{"fn": "search", "args": ["abs(`1`, `2`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["abs(`1`, `2`)"]}
+{"fn": "search", "args": ["abs()", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["abs()"]}
+{"fn": "search", "args": ["unknown_function(`1`, `2`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["unknown_function(`1`, `2`)"]}
+{"fn": "search", "args": ["avg(numbers)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["avg(numbers)"]}
+{"fn": "search", "args": ["avg(array)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["avg(array)"]}
+{"fn": "search", "args": ["avg('abc')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["avg('abc')"]}
+{"fn": "search", "args": ["avg(foo)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["avg(foo)"]}
+{"fn": "search", "args": ["avg(@)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["avg(@)"]}
+{"fn": "search", "args": ["avg(strings)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["avg(strings)"]}
+{"fn": "search", "args": ["avg(empty_list)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["avg(empty_list)"]}
+{"fn": "search", "args": ["ceil(`1.2`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ceil(`1.2`)"]}
+{"fn": "search", "args": ["ceil(decimals[0])", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ceil(decimals[0])"]}
+{"fn": "search", "args": ["ceil(decimals[1])", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ceil(decimals[1])"]}
+{"fn": "search", "args": ["ceil(decimals[2])", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ceil(decimals[2])"]}
+{"fn": "search", "args": ["ceil('string')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ceil('string')"]}
+{"fn": "search", "args": ["contains('abc', 'a')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["contains('abc', 'a')"]}
+{"fn": "search", "args": ["contains('abc', 'd')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["contains('abc', 'd')"]}
+{"fn": "search", "args": ["contains(`false`, 'd')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["contains(`false`, 'd')"]}
+{"fn": "search", "args": ["contains(strings, 'a')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["contains(strings, 'a')"]}
+{"fn": "search", "args": ["contains(decimals, `1.2`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["contains(decimals, `1.2`)"]}
+{"fn": "search", "args": ["contains(decimals, `false`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["contains(decimals, `false`)"]}
+{"fn": "search", "args": ["ends_with(str, 'r')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ends_with(str, 'r')"]}
+{"fn": "search", "args": ["ends_with(str, 'tr')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ends_with(str, 'tr')"]}
+{"fn": "search", "args": ["ends_with(str, 'Str')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ends_with(str, 'Str')"]}
+{"fn": "search", "args": ["ends_with(str, 'SStr')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ends_with(str, 'SStr')"]}
+{"fn": "search", "args": ["ends_with(str, 'foo')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ends_with(str, 'foo')"]}
+{"fn": "search", "args": ["ends_with(str, `0`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["ends_with(str, `0`)"]}
+{"fn": "search", "args": ["floor(`1.2`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["floor(`1.2`)"]}
+{"fn": "search", "args": ["floor('string')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["floor('string')"]}
+{"fn": "search", "args": ["floor(decimals[0])", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["floor(decimals[0])"]}
+{"fn": "search", "args": ["floor(foo)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["floor(foo)"]}
+{"fn": "search", "args": ["floor(str)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["floor(str)"]}
+{"fn": "search", "args": ["length('abc')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["length('abc')"]}
+{"fn": "search", "args": ["length('✓foo')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["length('✓foo')"]}
+{"fn": "search", "args": ["length('')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["length('')"]}
+{"fn": "search", "args": ["length(@)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["length(@)"]}
+{"fn": "search", "args": ["length(strings[0])", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["length(strings[0])"]}
+{"fn": "search", "args": ["length(str)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["length(str)"]}
+{"fn": "search", "args": ["length(array)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["length(array)"]}
+{"fn": "search", "args": ["length(objects)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["length(objects)"]}
+{"fn": "search", "args": ["length(`false`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["length(`false`)"]}
+{"fn": "search", "args": ["length(foo)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["length(foo)"]}
+{"fn": "search", "args": ["max(numbers)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["max(numbers)"]}
+{"fn": "search", "args": ["max(decimals)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["max(decimals)"]}
+{"fn": "search", "args": ["max(strings)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["max(strings)"]}
+{"fn": "search", "args": ["max(abc)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["max(abc)"]}
+{"fn": "search", "args": ["max(array)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["max(array)"]}
+{"fn": "search", "args": ["max(empty_list)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["max(empty_list)"]}
+{"fn": "search", "args": ["merge(`{}`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["merge(`{}`)"]}
+{"fn": "search", "args": ["merge(`{}`, `{}`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["merge(`{}`, `{}`)"]}
+{"fn": "search", "args": ["merge(`{\"a\": 1}`, `{\"b\": 2}`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["merge(`{\"a\": 1}`, `{\"b\": 2}`)"]}
+{"fn": "search", "args": ["merge(`{\"a\": 1}`, `{\"a\": 2}`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["merge(`{\"a\": 1}`, `{\"a\": 2}`)"]}
+{"fn": "search", "args": ["merge(`{\"a\": 1, \"b\": 2}`, `{\"a\": 2, \"c\": 3}`, `{\"d\": 4}`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["merge(`{\"a\": 1, \"b\": 2}`, `{\"a\": 2, \"c\": 3}`, `{\"d\": 4}`)"]}
+{"fn": "search", "args": ["min(numbers)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["min(numbers)"]}
+{"fn": "search", "args": ["min(decimals)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["min(decimals)"]}
+{"fn": "search", "args": ["min(abc)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["min(abc)"]}
+{"fn": "search", "args": ["min(array)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["min(array)"]}
+{"fn": "search", "args": ["min(empty_list)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["min(empty_list)"]}
+{"fn": "search", "args": ["min(strings)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["min(strings)"]}
+{"fn": "search", "args": ["type('abc')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["type('abc')"]}
+{"fn": "search", "args": ["type(`1.0`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["type(`1.0`)"]}
+{"fn": "search", "args": ["type(`2`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["type(`2`)"]}
+{"fn": "search", "args": ["type(`true`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["type(`true`)"]}
+{"fn": "search", "args": ["type(`false`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["type(`false`)"]}
+{"fn": "search", "args": ["type(`null`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["type(`null`)"]}
+{"fn": "search", "args": ["type(`[0]`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["type(`[0]`)"]}
+{"fn": "search", "args": ["type(`{\"a\": \"b\"}`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["type(`{\"a\": \"b\"}`)"]}
+{"fn": "search", "args": ["type(@)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["type(@)"]}
+{"fn": "search", "args": ["sort(keys(objects))", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sort(keys(objects))"]}
+{"fn": "search", "args": ["keys(foo)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["keys(foo)"]}
+{"fn": "search", "args": ["keys(strings)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["keys(strings)"]}
+{"fn": "search", "args": ["keys(`false`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["keys(`false`)"]}
+{"fn": "search", "args": ["sort(values(objects))", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sort(values(objects))"]}
+{"fn": "search", "args": ["keys(empty_hash)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["keys(empty_hash)"]}
+{"fn": "search", "args": ["values(foo)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["values(foo)"]}
+{"fn": "search", "args": ["join(', ', strings)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["join(', ', strings)"]}
+{"fn": "search", "args": ["join(',', `[\"a\", \"b\"]`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["join(',', `[\"a\", \"b\"]`)"]}
+{"fn": "search", "args": ["join(',', `[\"a\", 0]`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["join(',', `[\"a\", 0]`)"]}
+{"fn": "search", "args": ["join(', ', str)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["join(', ', str)"]}
+{"fn": "search", "args": ["join('|', strings)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["join('|', strings)"]}
+{"fn": "search", "args": ["join(`2`, strings)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["join(`2`, strings)"]}
+{"fn": "search", "args": ["join('|', decimals)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["join('|', decimals)"]}
+{"fn": "search", "args": ["join('|', decimals[].to_string(@))", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["join('|', decimals[].to_string(@))"]}
+{"fn": "search", "args": ["join('|', empty_list)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["join('|', empty_list)"]}
+{"fn": "search", "args": ["reverse(numbers)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["reverse(numbers)"]}
+{"fn": "search", "args": ["reverse(array)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["reverse(array)"]}
+{"fn": "search", "args": ["reverse(`[]`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["reverse(`[]`)"]}
+{"fn": "search", "args": ["reverse('')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["reverse('')"]}
+{"fn": "search", "args": ["reverse('hello world')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["reverse('hello world')"]}
+{"fn": "search", "args": ["starts_with(str, 'S')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["starts_with(str, 'S')"]}
+{"fn": "search", "args": ["starts_with(str, 'St')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["starts_with(str, 'St')"]}
+{"fn": "search", "args": ["starts_with(str, 'Str')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["starts_with(str, 'Str')"]}
+{"fn": "search", "args": ["starts_with(str, 'String')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["starts_with(str, 'String')"]}
+{"fn": "search", "args": ["starts_with(str, `0`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["starts_with(str, `0`)"]}
+{"fn": "search", "args": ["sum(numbers)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sum(numbers)"]}
+{"fn": "search", "args": ["sum(decimals)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sum(decimals)"]}
+{"fn": "search", "args": ["sum(array)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sum(array)"]}
+{"fn": "search", "args": ["sum(array[].to_number(@))", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sum(array[].to_number(@))"]}
+{"fn": "search", "args": ["sum(`[]`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sum(`[]`)"]}
+{"fn": "search", "args": ["to_array('foo')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_array('foo')"]}
+{"fn": "search", "args": ["to_array(`0`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_array(`0`)"]}
+{"fn": "search", "args": ["to_array(objects)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_array(objects)"]}
+{"fn": "search", "args": ["to_array(`[1, 2, 3]`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_array(`[1, 2, 3]`)"]}
+{"fn": "search", "args": ["to_array(false)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_array(false)"]}
+{"fn": "search", "args": ["to_string('foo')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_string('foo')"]}
+{"fn": "search", "args": ["to_string(`1.2`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_string(`1.2`)"]}
+{"fn": "search", "args": ["to_string(`[0, 1]`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_string(`[0, 1]`)"]}
+{"fn": "search", "args": ["to_number('1.0')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_number('1.0')"]}
+{"fn": "search", "args": ["to_number('1e21')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_number('1e21')"]}
+{"fn": "search", "args": ["to_number('1.1')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_number('1.1')"]}
+{"fn": "search", "args": ["to_number('4')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_number('4')"]}
+{"fn": "search", "args": ["to_number('notanumber')", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_number('notanumber')"]}
+{"fn": "search", "args": ["to_number(`false`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_number(`false`)"]}
+{"fn": "search", "args": ["to_number(`null`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_number(`null`)"]}
+{"fn": "search", "args": ["to_number(`[0]`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_number(`[0]`)"]}
+{"fn": "search", "args": ["to_number(`{\"foo\": 0}`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["to_number(`{\"foo\": 0}`)"]}
+{"fn": "search", "args": ["\"to_string\"(`1.0`)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["\"to_string\"(`1.0`)"]}
+{"fn": "search", "args": ["sort(numbers)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sort(numbers)"]}
+{"fn": "search", "args": ["sort(strings)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sort(strings)"]}
+{"fn": "search", "args": ["sort(decimals)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sort(decimals)"]}
+{"fn": "search", "args": ["sort(array)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sort(array)"]}
+{"fn": "search", "args": ["sort(abc)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sort(abc)"]}
+{"fn": "search", "args": ["sort(empty_list)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sort(empty_list)"]}
+{"fn": "search", "args": ["sort(@)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["sort(@)"]}
+{"fn": "search", "args": ["not_null(unknown_key, str)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["not_null(unknown_key, str)"]}
+{"fn": "search", "args": ["not_null(unknown_key, foo.bar, empty_list, str)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["not_null(unknown_key, foo.bar, empty_list, str)"]}
+{"fn": "search", "args": ["not_null(unknown_key, null_key, empty_list, str)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["not_null(unknown_key, null_key, empty_list, str)"]}
+{"fn": "search", "args": ["not_null(all, expressions, are_null)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["not_null(all, expressions, are_null)"]}
+{"fn": "search", "args": ["not_null()", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["not_null()"]}
+{"fn": "search", "args": ["numbers[].to_string(@)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["numbers[].to_string(@)"]}
+{"fn": "search", "args": ["array[].to_number(@)", {"foo": -1, "zero": 0, "numbers": [-1, 3, 4, 5], "array": [-1, 3, 4, 5, "a", "100"], "strings": ["a", "b", "c"], "decimals": [1.01, 1.2, -1.5], "str": "Str", "false": false, "empty_list": [], "empty_hash": {}, "objects": {"foo": "bar", "bar": "baz"}, "null_key": null}]}
+{"fn": "compile", "args": ["array[].to_number(@)"]}
+{"fn": "search", "args": ["foo[].not_null(f, e, d, c, b, a)", {"foo": [{"b": "b", "a": "a"}, {"c": "c", "b": "b"}, {"d": "d", "c": "c"}, {"e": "e", "d": "d"}, {"f": "f", "e": "e"}]}]}
+{"fn": "compile", "args": ["foo[].not_null(f, e, d, c, b, a)"]}
+{"fn": "search", "args": ["sort_by(people, &age)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["sort_by(people, &age)"]}
+{"fn": "search", "args": ["sort_by(people, &age_str)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["sort_by(people, &age_str)"]}
+{"fn": "search", "args": ["sort_by(people, &to_number(age_str))", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["sort_by(people, &to_number(age_str))"]}
+{"fn": "search", "args": ["sort_by(people, &age)[].name", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["sort_by(people, &age)[].name"]}
+{"fn": "search", "args": ["sort_by(people, &extra)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["sort_by(people, &extra)"]}
+{"fn": "search", "args": ["sort_by(people, &bool)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["sort_by(people, &bool)"]}
+{"fn": "search", "args": ["sort_by(people, &name)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["sort_by(people, &name)"]}
+{"fn": "search", "args": ["sort_by(people, name)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["sort_by(people, name)"]}
+{"fn": "search", "args": ["sort_by(people, &age)[].extra", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["sort_by(people, &age)[].extra"]}
+{"fn": "search", "args": ["sort_by(`[]`, &age)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["sort_by(`[]`, &age)"]}
+{"fn": "search", "args": ["max_by(people, &age)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["max_by(people, &age)"]}
+{"fn": "search", "args": ["max_by(people, &age_str)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["max_by(people, &age_str)"]}
+{"fn": "search", "args": ["max_by(people, &bool)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["max_by(people, &bool)"]}
+{"fn": "search", "args": ["max_by(people, &extra)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["max_by(people, &extra)"]}
+{"fn": "search", "args": ["max_by(people, &to_number(age_str))", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["max_by(people, &to_number(age_str))"]}
+{"fn": "search", "args": ["max_by(`[]`, &age)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["max_by(`[]`, &age)"]}
+{"fn": "search", "args": ["min_by(people, &age)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["min_by(people, &age)"]}
+{"fn": "search", "args": ["min_by(people, &age_str)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["min_by(people, &age_str)"]}
+{"fn": "search", "args": ["min_by(people, &bool)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["min_by(people, &bool)"]}
+{"fn": "search", "args": ["min_by(people, &extra)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["min_by(people, &extra)"]}
+{"fn": "search", "args": ["min_by(people, &to_number(age_str))", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["min_by(people, &to_number(age_str))"]}
+{"fn": "search", "args": ["min_by(`[]`, &age)", {"people": [{"age": 20, "age_str": "20", "bool": true, "name": "a", "extra": "foo"}, {"age": 40, "age_str": "40", "bool": false, "name": "b", "extra": "bar"}, {"age": 30, "age_str": "30", "bool": true, "name": "c"}, {"age": 50, "age_str": "50", "bool": false, "name": "d"}, {"age": 10, "age_str": "10", "bool": true, "name": 3}]}]}
+{"fn": "compile", "args": ["min_by(`[]`, &age)"]}
+{"fn": "search", "args": ["sort_by(people, &age)", {"people": [{"age": 10, "order": "1"}, {"age": 10, "order": "2"}, {"age": 10, "order": "3"}, {"age": 10, "order": "4"}, {"age": 10, "order": "5"}, {"age": 10, "order": "6"}, {"age": 10, "order": "7"}, {"age": 10, "order": "8"}, {"age": 10, "order": "9"}, {"age": 10, "order": "10"}, {"age": 10, "order": "11"}]}]}
+{"fn": "search", "args": ["map(&a, people)", {"people": [{"a": 10, "b": 1, "c": "z"}, {"a": 10, "b": 2, "c": null}, {"a": 10, "b": 3}, {"a": 10, "b": 4, "c": "z"}, {"a": 10, "b": 5, "c": null}, {"a": 10, "b": 6}, {"a": 10, "b": 7, "c": "z"}, {"a": 10, "b": 8, "c": null}, {"a": 10, "b": 9}], "empty": []}]}
+{"fn": "compile", "args": ["map(&a, people)"]}
+{"fn": "search", "args": ["map(&c, people)", {"people": [{"a": 10, "b": 1, "c": "z"}, {"a": 10, "b": 2, "c": null}, {"a": 10, "b": 3}, {"a": 10, "b": 4, "c": "z"}, {"a": 10, "b": 5, "c": null}, {"a": 10, "b": 6}, {"a": 10, "b": 7, "c": "z"}, {"a": 10, "b": 8, "c": null}, {"a": 10, "b": 9}], "empty": []}]}
+{"fn": "compile", "args": ["map(&c, people)"]}
+{"fn": "search", "args": ["map(&a, badkey)", {"people": [{"a": 10, "b": 1, "c": "z"}, {"a": 10, "b": 2, "c": null}, {"a": 10, "b": 3}, {"a": 10, "b": 4, "c": "z"}, {"a": 10, "b": 5, "c": null}, {"a": 10, "b": 6}, {"a": 10, "b": 7, "c": "z"}, {"a": 10, "b": 8, "c": null}, {"a": 10, "b": 9}], "empty": []}]}
+{"fn": "compile", "args": ["map(&a, badkey)"]}
+{"fn": "search", "args": ["map(&foo, empty)", {"people": [{"a": 10, "b": 1, "c": "z"}, {"a": 10, "b": 2, "c": null}, {"a": 10, "b": 3}, {"a": 10, "b": 4, "c": "z"}, {"a": 10, "b": 5, "c": null}, {"a": 10, "b": 6}, {"a": 10, "b": 7, "c": "z"}, {"a": 10, "b": 8, "c": null}, {"a": 10, "b": 9}], "empty": []}]}
+{"fn": "compile", "args": ["map(&foo, empty)"]}
+{"fn": "search", "args": ["map(&foo.bar, array)", {"array": [{"foo": {"bar": "yes1"}}, {"foo": {"bar": "yes2"}}, {"foo1": {"bar": "no"}}]}]}
+{"fn": "compile", "args": ["map(&foo.bar, array)"]}
+{"fn": "search", "args": ["map(&foo1.bar, array)", {"array": [{"foo": {"bar": "yes1"}}, {"foo": {"bar": "yes2"}}, {"foo1": {"bar": "no"}}]}]}
+{"fn": "compile", "args": ["map(&foo1.bar, array)"]}
+{"fn": "search", "args": ["map(&foo.bar.baz, array)", {"array": [{"foo": {"bar": "yes1"}}, {"foo": {"bar": "yes2"}}, {"foo1": {"bar": "no"}}]}]}
+{"fn": "compile", "args": ["map(&foo.bar.baz, array)"]}
+{"fn": "search", "args": ["map(&[], array)", {"array": [[1, 2, 3, [4]], [5, 6, 7, [8, 9]]]}]}
+{"fn": "compile", "args": ["map(&[], array)"]}
+{"fn": "search", "args": ["__L", {"__L": true}]}
+{"fn": "compile", "args": ["__L"]}
+{"fn": "search", "args": ["\"!\\r\"", {"!\r": true}]}
+{"fn": "compile", "args": ["\"!\\r\""]}
+{"fn": "search", "args": ["Y_1623", {"Y_1623": true}]}
+{"fn": "compile", "args": ["Y_1623"]}
+{"fn": "search", "args": ["x", {"x": true}]}
+{"fn": "compile", "args": ["x"]}
+{"fn": "search", "args": ["\"\\tF\\uCebb\"", {"\tF캻": true}]}
+{"fn": "compile", "args": ["\"\\tF\\uCebb\""]}
+{"fn": "search", "args": ["\" \\t\"", {" \t": true}]}
+{"fn": "compile", "args": ["\" \\t\""]}
+{"fn": "search", "args": ["\" \"", {" ": true}]}
+{"fn": "compile", "args": ["\" \""]}
+{"fn": "search", "args": ["v2", {"v2": true}]}
+{"fn": "compile", "args": ["v2"]}
+{"fn": "search", "args": ["\"\\t\"", {"\t": true}]}
+{"fn": "compile", "args": ["\"\\t\""]}
+{"fn": "search", "args": ["_X", {"_X": true}]}
+{"fn": "compile", "args": ["_X"]}
+{"fn": "search", "args": ["\"\\t4\\ud9da\\udd15\"", {"\t4򆤕": true}]}
+{"fn": "compile", "args": ["\"\\t4\\ud9da\\udd15\""]}
+{"fn": "search", "args": ["v24_W", {"v24_W": true}]}
+{"fn": "compile", "args": ["v24_W"]}
+{"fn": "search", "args": ["\"H\"", {"H": true}]}
+{"fn": "compile", "args": ["\"H\""]}
+{"fn": "search", "args": ["\"\\f\"", {"\f": true}]}
+{"fn": "compile", "args": ["\"\\f\""]}
+{"fn": "search", "args": ["\"E4\"", {"E4": true}]}
+{"fn": "compile", "args": ["\"E4\""]}
+{"fn": "search", "args": ["\"!\"", {"!": true}]}
+{"fn": "compile", "args": ["\"!\""]}
+{"fn": "search", "args": ["tM", {"tM": true}]}
+{"fn": "compile", "args": ["tM"]}
+{"fn": "search", "args": ["\" [\"", {" [": true}]}
+{"fn": "compile", "args": ["\" [\""]}
+{"fn": "search", "args": ["\"R!\"", {"R!": true}]}
+{"fn": "compile", "args": ["\"R!\""]}
+{"fn": "search", "args": ["_6W", {"_6W": true}]}
+{"fn": "compile", "args": ["_6W"]}
+{"fn": "search", "args": ["\"\\uaBA1\\r\"", {"ꮡ\r": true}]}
+{"fn": "compile", "args": ["\"\\uaBA1\\r\""]}
+{"fn": "search", "args": ["tL7", {"tL7": true}]}
+{"fn": "compile", "args": ["tL7"]}
+{"fn": "search", "args": ["\"<<U\\t\"", {"<<U\t": true}]}
+{"fn": "compile", "args": ["\"<<U\\t\""]}
+{"fn": "search", "args": ["\"\\ubBcE\\ufAfB\"", {"믎﫻": true}]}
+{"fn": "compile", "args": ["\"\\ubBcE\\ufAfB\""]}
+{"fn": "search", "args": ["sNA_", {"sNA_": true}]}
+{"fn": "compile", "args": ["sNA_"]}
+{"fn": "search", "args": ["\"9\"", {"9": true}]}
+{"fn": "compile", "args": ["\"9\""]}
+{"fn": "search", "args": ["\"\\\\\\b\\ud8cb\\udc83\"", {"\\\b񂲃": true}]}
+{"fn": "compile", "args": ["\"\\\\\\b\\ud8cb\\udc83\""]}
+{"fn": "search", "args": ["\"r\"", {"r": true}]}
+{"fn": "compile", "args": ["\"r\""]}
+{"fn": "search", "args": ["Q", {"Q": true}]}
+{"fn": "compile", "args": ["Q"]}
+{"fn": "search", "args": ["_Q__7GL8", {"_Q__7GL8": true}]}
+{"fn": "compile", "args": ["_Q__7GL8"]}
+{"fn": "search", "args": ["\"\\\\\"", {"\\": true}]}
+{"fn": "compile", "args": ["\"\\\\\""]}
+{"fn": "search", "args": ["RR9_", {"RR9_": true}]}
+{"fn": "compile", "args": ["RR9_"]}
+{"fn": "search", "args": ["\"\\r\\f:\"", {"\r\f:": true}]}
+{"fn": "compile", "args": ["\"\\r\\f:\""]}
+{"fn": "search", "args": ["r7", {"r7": true}]}
+{"fn": "compile", "args": ["r7"]}
+{"fn": "search", "args": ["\"-\"", {"-": true}]}
+{"fn": "compile", "args": ["\"-\""]}
+{"fn": "search", "args": ["p9", {"p9": true}]}
+{"fn": "compile", "args": ["p9"]}
+{"fn": "search", "args": ["__", {"__": true}]}
+{"fn": "compile", "args": ["__"]}
+{"fn": "search", "args": ["\"\\b\\t\"", {"\b\t": true}]}
+{"fn": "compile", "args": ["\"\\b\\t\""]}
+{"fn": "search", "args": ["O_", {"O_": true}]}
+{"fn": "compile", "args": ["O_"]}
+{"fn": "search", "args": ["_r_8", {"_r_8": true}]}
+{"fn": "compile", "args": ["_r_8"]}
+{"fn": "search", "args": ["_j", {"_j": true}]}
+{"fn": "compile", "args": ["_j"]}
+{"fn": "search", "args": ["\":\"", {":": true}]}
+{"fn": "compile", "args": ["\":\""]}
+{"fn": "search", "args": ["\"\\rB\"", {"\rB": true}]}
+{"fn": "compile", "args": ["\"\\rB\""]}
+{"fn": "search", "args": ["Obf", {"Obf": true}]}
+{"fn": "compile", "args": ["Obf"]}
+{"fn": "search", "args": ["\"\\n\"", {"\n": true}]}
+{"fn": "compile", "args": ["\"\\n\""]}
+{"fn": "search", "args": ["\"\\f󥌳\"", {"\f󥌳": true}]}
+{"fn": "compile", "args": ["\"\\f󥌳\""]}
+{"fn": "search", "args": ["\"\\\\\\u4FDc\"", {"\\俜": true}]}
+{"fn": "compile", "args": ["\"\\\\\\u4FDc\""]}
+{"fn": "search", "args": ["\"\\r\"", {"\r": true}]}
+{"fn": "compile", "args": ["\"\\r\""]}
+{"fn": "search", "args": ["m_", {"m_": true}]}
+{"fn": "compile", "args": ["m_"]}
+{"fn": "search", "args": ["\"\\r\\fB \"", {"\r\fB ": true}]}
+{"fn": "compile", "args": ["\"\\r\\fB \""]}
+{"fn": "search", "args": ["\"+\\\"\\\"\"", {"+\"\"": true}]}
+{"fn": "compile", "args": ["\"+\\\"\\\"\""]}
+{"fn": "search", "args": ["Mg", {"Mg": true}]}
+{"fn": "compile", "args": ["Mg"]}
+{"fn": "search", "args": ["\"\\\"!\\/\"", {"\"!/": true}]}
+{"fn": "compile", "args": ["\"\\\"!\\/\""]}
+{"fn": "search", "args": ["\"7\\\"\"", {"7\"": true}]}
+{"fn": "compile", "args": ["\"7\\\"\""]}
+{"fn": "search", "args": ["\"\\\\󞢤S\"", {"\\󞢤S": true}]}
+{"fn": "compile", "args": ["\"\\\\󞢤S\""]}
+{"fn": "search", "args": ["\"\\\"\"", {"\"": true}]}
+{"fn": "compile", "args": ["\"\\\"\""]}
+{"fn": "search", "args": ["Kl", {"Kl": true}]}
+{"fn": "compile", "args": ["Kl"]}
+{"fn": "search", "args": ["\"\\b\\b\"", {"\b\b": true}]}
+{"fn": "compile", "args": ["\"\\b\\b\""]}
+{"fn": "search", "args": ["\">\"", {">": true}]}
+{"fn": "compile", "args": ["\">\""]}
+{"fn": "search", "args": ["hvu", {"hvu": true}]}
+{"fn": "compile", "args": ["hvu"]}
+{"fn": "search", "args": ["\"; !\"", {"; !": true}]}
+{"fn": "compile", "args": ["\"; !\""]}
+{"fn": "search", "args": ["hU", {"hU": true}]}
+{"fn": "compile", "args": ["hU"]}
+{"fn": "search", "args": ["\"!I\\n\\/\"", {"!I\n/": true}]}
+{"fn": "compile", "args": ["\"!I\\n\\/\""]}
+{"fn": "search", "args": ["\"\\uEEbF\"", {"": true}]}
+{"fn": "compile", "args": ["\"\\uEEbF\""]}
+{"fn": "search", "args": ["\"U)\\t\"", {"U)\t": true}]}
+{"fn": "compile", "args": ["\"U)\\t\""]}
+{"fn": "search", "args": ["fa0_9", {"fa0_9": true}]}
+{"fn": "compile", "args": ["fa0_9"]}
+{"fn": "search", "args": ["\"/\"", {"/": true}]}
+{"fn": "compile", "args": ["\"/\""]}
+{"fn": "search", "args": ["Gy", {"Gy": true}]}
+{"fn": "compile", "args": ["Gy"]}
+{"fn": "search", "args": ["\"\\b\"", {"\b": true}]}
+{"fn": "compile", "args": ["\"\\b\""]}
+{"fn": "search", "args": ["\"<\"", {"<": true}]}
+{"fn": "compile", "args": ["\"<\""]}
+{"fn": "search", "args": ["\"\\t&\\\\\\r\"", {"\t&\\\r": true}]}
+{"fn": "compile", "args": ["\"\\t&\\\\\\r\""]}
+{"fn": "search", "args": ["\"#\"", {"#": true}]}
+{"fn": "compile", "args": ["\"#\""]}
+{"fn": "search", "args": ["B__", {"B__": true}]}
+{"fn": "compile", "args": ["B__"]}
+{"fn": "search", "args": ["\"\\nS \\n\"", {"\nS \n": true}]}
+{"fn": "compile", "args": ["\"\\nS \\n\""]}
+{"fn": "search", "args": ["Bp", {"Bp": true}]}
+{"fn": "compile", "args": ["Bp"]}
+{"fn": "search", "args": ["\",\\t;\"", {",\t;": true}]}
+{"fn": "compile", "args": ["\",\\t;\""]}
+{"fn": "search", "args": ["B_q", {"B_q": true}]}
+{"fn": "compile", "args": ["B_q"]}
+{"fn": "search", "args": ["\"\\/+\\t\\n\\b!Z\"", {"/+\t\n\b!Z": true}]}
+{"fn": "compile", "args": ["\"\\/+\\t\\n\\b!Z\""]}
+{"fn": "search", "args": ["\"󇟇\\\\ueFAc\"", {"󇟇\\ueFAc": true}]}
+{"fn": "compile", "args": ["\"󇟇\\\\ueFAc\""]}
+{"fn": "search", "args": ["\":\\f\"", {":\f": true}]}
+{"fn": "compile", "args": ["\":\\f\""]}
+{"fn": "search", "args": ["\"\\/\"", {"/": true}]}
+{"fn": "compile", "args": ["\"\\/\""]}
+{"fn": "search", "args": ["_BW_6Hg_Gl", {"_BW_6Hg_Gl": true}]}
+{"fn": "compile", "args": ["_BW_6Hg_Gl"]}
+{"fn": "search", "args": ["\"􃰂\"", {"􃰂": true}]}
+{"fn": "compile", "args": ["\"􃰂\""]}
+{"fn": "search", "args": ["zs1DC", {"zs1DC": true}]}
+{"fn": "compile", "args": ["zs1DC"]}
+{"fn": "search", "args": ["__434", {"__434": true}]}
+{"fn": "compile", "args": ["__434"]}
+{"fn": "search", "args": ["\"󵅁\"", {"󵅁": true}]}
+{"fn": "compile", "args": ["\"󵅁\""]}
+{"fn": "search", "args": ["Z_5", {"Z_5": true}]}
+{"fn": "compile", "args": ["Z_5"]}
+{"fn": "search", "args": ["z_M_", {"z_M_": true}]}
+{"fn": "compile", "args": ["z_M_"]}
+{"fn": "search", "args": ["YU_2", {"YU_2": true}]}
+{"fn": "compile", "args": ["YU_2"]}
+{"fn": "search", "args": ["_0", {"_0": true}]}
+{"fn": "compile", "args": ["_0"]}
+{"fn": "search", "args": ["\"\\b+\"", {"\b+": true}]}
+{"fn": "compile", "args": ["\"\\b+\""]}
+{"fn": "search", "args": ["D7", {"D7": true}]}
+{"fn": "compile", "args": ["D7"]}
+{"fn": "search", "args": ["_62L", {"_62L": true}]}
+{"fn": "compile", "args": ["_62L"]}
+{"fn": "search", "args": ["\"\\tK\\t\"", {"\tK\t": true}]}
+{"fn": "compile", "args": ["\"\\tK\\t\""]}
+{"fn": "search", "args": ["\"\\n\\\\\\f\"", {"\n\\\f": true}]}
+{"fn": "compile", "args": ["\"\\n\\\\\\f\""]}
+{"fn": "search", "args": ["I_", {"I_": true}]}
+{"fn": "compile", "args": ["I_"]}
+{"fn": "search", "args": ["W_a0_", {"W_a0_": true}]}
+{"fn": "compile", "args": ["W_a0_"]}
+{"fn": "search", "args": ["BQ", {"BQ": true}]}
+{"fn": "compile", "args": ["BQ"]}
+{"fn": "search", "args": ["\"\\tX$\\uABBb\"", {"\tX$ꮻ": true}]}
+{"fn": "compile", "args": ["\"\\tX$\\uABBb\""]}
+{"fn": "search", "args": ["Z9", {"Z9": true}]}
+{"fn": "compile", "args": ["Z9"]}
+{"fn": "search", "args": ["\"\\b%\\\"򞄏\"", {"\b%\"򞄏": true}]}
+{"fn": "compile", "args": ["\"\\b%\\\"򞄏\""]}
+{"fn": "search", "args": ["_F", {"_F": true}]}
+{"fn": "compile", "args": ["_F"]}
+{"fn": "search", "args": ["\"!,\"", {"!,": true}]}
+{"fn": "compile", "args": ["\"!,\""]}
+{"fn": "search", "args": ["\"\\\"!\"", {"\"!": true}]}
+{"fn": "compile", "args": ["\"\\\"!\""]}
+{"fn": "search", "args": ["Hh", {"Hh": true}]}
+{"fn": "compile", "args": ["Hh"]}
+{"fn": "search", "args": ["\"&\"", {"&": true}]}
+{"fn": "compile", "args": ["\"&\""]}
+{"fn": "search", "args": ["\"9\\r\\\\R\"", {"9\r\\R": true}]}
+{"fn": "compile", "args": ["\"9\\r\\\\R\""]}
+{"fn": "search", "args": ["M_k", {"M_k": true}]}
+{"fn": "compile", "args": ["M_k"]}
+{"fn": "search", "args": ["\"!\\b\\n󑩒\\\"\\\"\"", {"!\b\n󑩒\"\"": true}]}
+{"fn": "compile", "args": ["\"!\\b\\n󑩒\\\"\\\"\""]}
+{"fn": "search", "args": ["\"6\"", {"6": true}]}
+{"fn": "compile", "args": ["\"6\""]}
+{"fn": "search", "args": ["_7", {"_7": true}]}
+{"fn": "compile", "args": ["_7"]}
+{"fn": "search", "args": ["\"0\"", {"0": true}]}
+{"fn": "compile", "args": ["\"0\""]}
+{"fn": "search", "args": ["\"\\\\8\\\\\"", {"\\8\\": true}]}
+{"fn": "compile", "args": ["\"\\\\8\\\\\""]}
+{"fn": "search", "args": ["b7eo", {"b7eo": true}]}
+{"fn": "compile", "args": ["b7eo"]}
+{"fn": "search", "args": ["xIUo9", {"xIUo9": true}]}
+{"fn": "compile", "args": ["xIUo9"]}
+{"fn": "search", "args": ["\"5\"", {"5": true}]}
+{"fn": "compile", "args": ["\"5\""]}
+{"fn": "search", "args": ["\"?\"", {"?": true}]}
+{"fn": "compile", "args": ["\"?\""]}
+{"fn": "search", "args": ["sU", {"sU": true}]}
+{"fn": "compile", "args": ["sU"]}
+{"fn": "search", "args": ["\"VH2&H\\\\\\/\"", {"VH2&H\\/": true}]}
+{"fn": "compile", "args": ["\"VH2&H\\\\\\/\""]}
+{"fn": "search", "args": ["_C", {"_C": true}]}
+{"fn": "compile", "args": ["_C"]}
+{"fn": "search", "args": ["_", {"_": true}]}
+{"fn": "compile", "args": ["_"]}
+{"fn": "search", "args": ["\"<\\t\"", {"<\t": true}]}
+{"fn": "compile", "args": ["\"<\\t\""]}
+{"fn": "search", "args": ["\"\\uD834\\uDD1E\"", {"𝄞": true}]}
+{"fn": "compile", "args": ["\"\\uD834\\uDD1E\""]}
+{"fn": "search", "args": ["foo.bar[0]", {"foo": {"bar": ["zero", "one", "two"]}}]}
+{"fn": "compile", "args": ["foo.bar[0]"]}
+{"fn": "search", "args": ["foo.bar[1]", {"foo": {"bar": ["zero", "one", "two"]}}]}
+{"fn": "compile", "args": ["foo.bar[1]"]}
+{"fn": "search", "args": ["foo.bar[2]", {"foo": {"bar": ["zero", "one", "two"]}}]}
+{"fn": "compile", "args": ["foo.bar[2]"]}
+{"fn": "search", "args": ["foo.bar[3]", {"foo": {"bar": ["zero", "one", "two"]}}]}
+{"fn": "compile", "args": ["foo.bar[3]"]}
+{"fn": "search", "args": ["foo.bar[-1]", {"foo": {"bar": ["zero", "one", "two"]}}]}
+{"fn": "compile", "args": ["foo.bar[-1]"]}
+{"fn": "search", "args": ["foo.bar[-2]", {"foo": {"bar": ["zero", "one", "two"]}}]}
+{"fn": "compile", "args": ["foo.bar[-2]"]}
+{"fn": "search", "args": ["foo.bar[-3]", {"foo": {"bar": ["zero", "one", "two"]}}]}
+{"fn": "compile", "args": ["foo.bar[-3]"]}
+{"fn": "search", "args": ["foo.bar[-4]", {"foo": {"bar": ["zero", "one", "two"]}}]}
+{"fn": "compile", "args": ["foo.bar[-4]"]}
+{"fn": "search", "args": ["foo.bar", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "search", "args": ["foo[0].bar", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[0].bar"]}
+{"fn": "search", "args": ["foo[1].bar", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[1].bar"]}
+{"fn": "search", "args": ["foo[2].bar", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[2].bar"]}
+{"fn": "search", "args": ["foo[3].notbar", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[3].notbar"]}
+{"fn": "search", "args": ["foo[3].bar", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[3].bar"]}
+{"fn": "search", "args": ["foo[0]", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[0]"]}
+{"fn": "search", "args": ["foo[1]", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[1]"]}
+{"fn": "search", "args": ["foo[2]", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[2]"]}
+{"fn": "search", "args": ["foo[3]", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[3]"]}
+{"fn": "search", "args": ["foo[4]", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[4]"]}
+{"fn": "search", "args": ["[0]", ["one", "two", "three"]]}
+{"fn": "compile", "args": ["[0]"]}
+{"fn": "search", "args": ["[1]", ["one", "two", "three"]]}
+{"fn": "compile", "args": ["[1]"]}
+{"fn": "search", "args": ["[2]", ["one", "two", "three"]]}
+{"fn": "compile", "args": ["[2]"]}
+{"fn": "search", "args": ["[-1]", ["one", "two", "three"]]}
+{"fn": "compile", "args": ["[-1]"]}
+{"fn": "search", "args": ["[-2]", ["one", "two", "three"]]}
+{"fn": "compile", "args": ["[-2]"]}
+{"fn": "search", "args": ["[-3]", ["one", "two", "three"]]}
+{"fn": "compile", "args": ["[-3]"]}
+{"fn": "search", "args": ["reservations[].instances[].foo", {"reservations": [{"instances": [{"foo": 1}, {"foo": 2}]}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].foo"]}
+{"fn": "search", "args": ["reservations[].instances[].bar", {"reservations": [{"instances": [{"foo": 1}, {"foo": 2}]}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].bar"]}
+{"fn": "search", "args": ["reservations[].notinstances[].foo", {"reservations": [{"instances": [{"foo": 1}, {"foo": 2}]}]}]}
+{"fn": "compile", "args": ["reservations[].notinstances[].foo"]}
+{"fn": "search", "args": ["reservations[].instances[].foo[].bar", {"reservations": [{"instances": [{"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"foo": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"foo": "bar"}, {"notfoo": [{"bar": 20}, {"bar": 21}, {"notbar": [7]}, {"bar": 22}]}, {"bar": [{"baz": [1]}, {"baz": [2]}, {"baz": [3]}, {"baz": [4]}]}, {"baz": [{"baz": [1, 2]}, {"baz": []}, {"baz": []}, {"baz": [3, 4]}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}, {"instances": [{"a": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"b": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"c": "bar"}, {"notfoo": [{"bar": 23}, {"bar": 24}, {"notbar": [7]}, {"bar": 25}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].foo[].bar"]}
+{"fn": "search", "args": ["reservations[].instances[].foo[].baz", {"reservations": [{"instances": [{"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"foo": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"foo": "bar"}, {"notfoo": [{"bar": 20}, {"bar": 21}, {"notbar": [7]}, {"bar": 22}]}, {"bar": [{"baz": [1]}, {"baz": [2]}, {"baz": [3]}, {"baz": [4]}]}, {"baz": [{"baz": [1, 2]}, {"baz": []}, {"baz": []}, {"baz": [3, 4]}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}, {"instances": [{"a": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"b": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"c": "bar"}, {"notfoo": [{"bar": 23}, {"bar": 24}, {"notbar": [7]}, {"bar": 25}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].foo[].baz"]}
+{"fn": "search", "args": ["reservations[].instances[].notfoo[].bar", {"reservations": [{"instances": [{"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"foo": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"foo": "bar"}, {"notfoo": [{"bar": 20}, {"bar": 21}, {"notbar": [7]}, {"bar": 22}]}, {"bar": [{"baz": [1]}, {"baz": [2]}, {"baz": [3]}, {"baz": [4]}]}, {"baz": [{"baz": [1, 2]}, {"baz": []}, {"baz": []}, {"baz": [3, 4]}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}, {"instances": [{"a": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"b": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"c": "bar"}, {"notfoo": [{"bar": 23}, {"bar": 24}, {"notbar": [7]}, {"bar": 25}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].notfoo[].bar"]}
+{"fn": "search", "args": ["reservations[].instances[].notfoo[].notbar", {"reservations": [{"instances": [{"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"foo": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"foo": "bar"}, {"notfoo": [{"bar": 20}, {"bar": 21}, {"notbar": [7]}, {"bar": 22}]}, {"bar": [{"baz": [1]}, {"baz": [2]}, {"baz": [3]}, {"baz": [4]}]}, {"baz": [{"baz": [1, 2]}, {"baz": []}, {"baz": []}, {"baz": [3, 4]}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}, {"instances": [{"a": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"b": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"c": "bar"}, {"notfoo": [{"bar": 23}, {"bar": 24}, {"notbar": [7]}, {"bar": 25}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].notfoo[].notbar"]}
+{"fn": "search", "args": ["reservations[].notinstances[].foo", {"reservations": [{"instances": [{"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"foo": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"foo": "bar"}, {"notfoo": [{"bar": 20}, {"bar": 21}, {"notbar": [7]}, {"bar": 22}]}, {"bar": [{"baz": [1]}, {"baz": [2]}, {"baz": [3]}, {"baz": [4]}]}, {"baz": [{"baz": [1, 2]}, {"baz": []}, {"baz": []}, {"baz": [3, 4]}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}, {"instances": [{"a": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"b": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"c": "bar"}, {"notfoo": [{"bar": 23}, {"bar": 24}, {"notbar": [7]}, {"bar": 25}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}]}]}
+{"fn": "search", "args": ["reservations[].instances[].foo[].notbar", {"reservations": [{"instances": [{"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"foo": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"foo": "bar"}, {"notfoo": [{"bar": 20}, {"bar": 21}, {"notbar": [7]}, {"bar": 22}]}, {"bar": [{"baz": [1]}, {"baz": [2]}, {"baz": [3]}, {"baz": [4]}]}, {"baz": [{"baz": [1, 2]}, {"baz": []}, {"baz": []}, {"baz": [3, 4]}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}, {"instances": [{"a": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"b": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"c": "bar"}, {"notfoo": [{"bar": 23}, {"bar": 24}, {"notbar": [7]}, {"bar": 25}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].foo[].notbar"]}
+{"fn": "search", "args": ["reservations[].instances[].bar[].baz", {"reservations": [{"instances": [{"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"foo": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"foo": "bar"}, {"notfoo": [{"bar": 20}, {"bar": 21}, {"notbar": [7]}, {"bar": 22}]}, {"bar": [{"baz": [1]}, {"baz": [2]}, {"baz": [3]}, {"baz": [4]}]}, {"baz": [{"baz": [1, 2]}, {"baz": []}, {"baz": []}, {"baz": [3, 4]}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}, {"instances": [{"a": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"b": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"c": "bar"}, {"notfoo": [{"bar": 23}, {"bar": 24}, {"notbar": [7]}, {"bar": 25}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].bar[].baz"]}
+{"fn": "search", "args": ["reservations[].instances[].baz[].baz", {"reservations": [{"instances": [{"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"foo": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"foo": "bar"}, {"notfoo": [{"bar": 20}, {"bar": 21}, {"notbar": [7]}, {"bar": 22}]}, {"bar": [{"baz": [1]}, {"baz": [2]}, {"baz": [3]}, {"baz": [4]}]}, {"baz": [{"baz": [1, 2]}, {"baz": []}, {"baz": []}, {"baz": [3, 4]}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}, {"instances": [{"a": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"b": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"c": "bar"}, {"notfoo": [{"bar": 23}, {"bar": 24}, {"notbar": [7]}, {"bar": 25}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].baz[].baz"]}
+{"fn": "search", "args": ["reservations[].instances[].qux[].baz", {"reservations": [{"instances": [{"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"foo": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"foo": "bar"}, {"notfoo": [{"bar": 20}, {"bar": 21}, {"notbar": [7]}, {"bar": 22}]}, {"bar": [{"baz": [1]}, {"baz": [2]}, {"baz": [3]}, {"baz": [4]}]}, {"baz": [{"baz": [1, 2]}, {"baz": []}, {"baz": []}, {"baz": [3, 4]}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}, {"instances": [{"a": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"b": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"c": "bar"}, {"notfoo": [{"bar": 23}, {"bar": 24}, {"notbar": [7]}, {"bar": 25}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].qux[].baz"]}
+{"fn": "search", "args": ["reservations[].instances[].qux[].baz[]", {"reservations": [{"instances": [{"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"foo": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"foo": "bar"}, {"notfoo": [{"bar": 20}, {"bar": 21}, {"notbar": [7]}, {"bar": 22}]}, {"bar": [{"baz": [1]}, {"baz": [2]}, {"baz": [3]}, {"baz": [4]}]}, {"baz": [{"baz": [1, 2]}, {"baz": []}, {"baz": []}, {"baz": [3, 4]}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}, {"instances": [{"a": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}, {"b": [{"bar": 5}, {"bar": 6}, {"notbar": [7]}, {"bar": 8}]}, {"c": "bar"}, {"notfoo": [{"bar": 23}, {"bar": 24}, {"notbar": [7]}, {"bar": 25}]}, {"qux": [{"baz": []}, {"baz": [1, 2, 3]}, {"baz": [4]}, {"baz": []}]}], "otherkey": {"foo": [{"bar": 1}, {"bar": 2}, {"notbar": 3}, {"bar": 4}]}}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].qux[].baz[]"]}
+{"fn": "search", "args": ["foo[]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[]"]}
+{"fn": "search", "args": ["foo[][0]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[][0]"]}
+{"fn": "search", "args": ["foo[][1]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[][1]"]}
+{"fn": "search", "args": ["foo[][0][0]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[][0][0]"]}
+{"fn": "search", "args": ["foo[][2][2]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[][2][2]"]}
+{"fn": "search", "args": ["foo[][0][0][100]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[][0][0][100]"]}
+{"fn": "search", "args": ["foo", {"foo": [{"bar": [{"qux": 2, "baz": 1}, {"qux": 4, "baz": 3}]}, {"bar": [{"qux": 6, "baz": 5}, {"qux": 8, "baz": 7}]}]}]}
+{"fn": "search", "args": ["foo[]", {"foo": [{"bar": [{"qux": 2, "baz": 1}, {"qux": 4, "baz": 3}]}, {"bar": [{"qux": 6, "baz": 5}, {"qux": 8, "baz": 7}]}]}]}
+{"fn": "search", "args": ["foo[].bar", {"foo": [{"bar": [{"qux": 2, "baz": 1}, {"qux": 4, "baz": 3}]}, {"bar": [{"qux": 6, "baz": 5}, {"qux": 8, "baz": 7}]}]}]}
+{"fn": "compile", "args": ["foo[].bar"]}
+{"fn": "search", "args": ["foo[].bar[]", {"foo": [{"bar": [{"qux": 2, "baz": 1}, {"qux": 4, "baz": 3}]}, {"bar": [{"qux": 6, "baz": 5}, {"qux": 8, "baz": 7}]}]}]}
+{"fn": "compile", "args": ["foo[].bar[]"]}
+{"fn": "search", "args": ["foo[].bar[].baz", {"foo": [{"bar": [{"qux": 2, "baz": 1}, {"qux": 4, "baz": 3}]}, {"bar": [{"qux": 6, "baz": 5}, {"qux": 8, "baz": 7}]}]}]}
+{"fn": "compile", "args": ["foo[].bar[].baz"]}
+{"fn": "search", "args": ["string[]", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["string[]"]}
+{"fn": "search", "args": ["hash[]", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["hash[]"]}
+{"fn": "search", "args": ["number[]", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["number[]"]}
+{"fn": "search", "args": ["nullvalue[]", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["nullvalue[]"]}
+{"fn": "search", "args": ["string[].foo", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["string[].foo"]}
+{"fn": "search", "args": ["hash[].foo", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["hash[].foo"]}
+{"fn": "search", "args": ["number[].foo", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["number[].foo"]}
+{"fn": "search", "args": ["nullvalue[].foo", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["nullvalue[].foo"]}
+{"fn": "search", "args": ["nullvalue[].foo[].bar", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["nullvalue[].foo[].bar"]}
+{"fn": "search", "args": ["`\"foo\"`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`\"foo\"`"]}
+{"fn": "search", "args": ["`\"\\u03a6\"`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`\"\\u03a6\"`"]}
+{"fn": "search", "args": ["`\"✓\"`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`\"✓\"`"]}
+{"fn": "search", "args": ["`[1, 2, 3]`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`[1, 2, 3]`"]}
+{"fn": "search", "args": ["`{\"a\": \"b\"}`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`{\"a\": \"b\"}`"]}
+{"fn": "search", "args": ["`true`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`true`"]}
+{"fn": "search", "args": ["`false`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`false`"]}
+{"fn": "search", "args": ["`null`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`null`"]}
+{"fn": "search", "args": ["`0`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`0`"]}
+{"fn": "search", "args": ["`1`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`1`"]}
+{"fn": "search", "args": ["`2`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`2`"]}
+{"fn": "search", "args": ["`3`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`3`"]}
+{"fn": "search", "args": ["`4`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`4`"]}
+{"fn": "search", "args": ["`5`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`5`"]}
+{"fn": "search", "args": ["`6`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`6`"]}
+{"fn": "search", "args": ["`7`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`7`"]}
+{"fn": "search", "args": ["`8`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`8`"]}
+{"fn": "search", "args": ["`9`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`9`"]}
+{"fn": "search", "args": ["`\"foo\\`bar\"`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`\"foo\\`bar\"`"]}
+{"fn": "search", "args": ["`\"foo\\\"bar\"`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`\"foo\\\"bar\"`"]}
+{"fn": "search", "args": ["`\"1\\`\"`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`\"1\\`\"`"]}
+{"fn": "search", "args": ["`\"\\\\\"`.{a:`\"b\"`}", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`\"\\\\\"`.{a:`\"b\"`}"]}
+{"fn": "search", "args": ["`{\"a\": \"b\"}`.a", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`{\"a\": \"b\"}`.a"]}
+{"fn": "search", "args": ["`{\"a\": {\"b\": \"c\"}}`.a.b", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`{\"a\": {\"b\": \"c\"}}`.a.b"]}
+{"fn": "search", "args": ["`[0, 1, 2]`[1]", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`[0, 1, 2]`[1]"]}
+{"fn": "search", "args": ["`  {\"foo\": true}`", {"type": "object"}]}
+{"fn": "compile", "args": ["`  {\"foo\": true}`"]}
+{"fn": "search", "args": ["`{\"foo\": true}   `", {"type": "object"}]}
+{"fn": "compile", "args": ["`{\"foo\": true}   `"]}
+{"fn": "search", "args": ["foo.`\"bar\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.`\"bar\"`"]}
+{"fn": "search", "args": ["'foo'", {}]}
+{"fn": "compile", "args": ["'foo'"]}
+{"fn": "search", "args": ["'  foo  '", {}]}
+{"fn": "compile", "args": ["'  foo  '"]}
+{"fn": "search", "args": ["'0'", {}]}
+{"fn": "compile", "args": ["'0'"]}
+{"fn": "search", "args": ["'newline\n'", {}]}
+{"fn": "compile", "args": ["'newline\n'"]}
+{"fn": "search", "args": ["'\n'", {}]}
+{"fn": "compile", "args": ["'\n'"]}
+{"fn": "search", "args": ["'✓'", {}]}
+{"fn": "compile", "args": ["'✓'"]}
+{"fn": "search", "args": ["'𝄞'", {}]}
+{"fn": "compile", "args": ["'𝄞'"]}
+{"fn": "search", "args": ["'  [foo]  '", {}]}
+{"fn": "compile", "args": ["'  [foo]  '"]}
+{"fn": "search", "args": ["'[foo]'", {}]}
+{"fn": "compile", "args": ["'[foo]'"]}
+{"fn": "search", "args": ["'\\u03a6'", {}]}
+{"fn": "compile", "args": ["'\\u03a6'"]}
+{"fn": "search", "args": ["'foo\\'bar'", {}]}
+{"fn": "compile", "args": ["'foo\\'bar'"]}
+{"fn": "search", "args": ["'\\z'", {}]}
+{"fn": "compile", "args": ["'\\z'"]}
+{"fn": "search", "args": ["'\\\\'", {}]}
+{"fn": "compile", "args": ["'\\\\'"]}
+{"fn": "search", "args": ["foo.{bar: bar}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.{bar: bar}"]}
+{"fn": "search", "args": ["foo.{\"bar\": bar}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.{\"bar\": bar}"]}
+{"fn": "search", "args": ["foo.{\"foo.bar\": bar}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.{\"foo.bar\": bar}"]}
+{"fn": "search", "args": ["foo.{bar: bar, baz: baz}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.{bar: bar, baz: baz}"]}
+{"fn": "search", "args": ["foo.{\"bar\": bar, \"baz\": baz}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.{\"bar\": bar, \"baz\": baz}"]}
+{"fn": "search", "args": ["{\"baz\": baz, \"qux\\\"\": \"qux\\\"\"}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["{\"baz\": baz, \"qux\\\"\": \"qux\\\"\"}"]}
+{"fn": "search", "args": ["foo.{bar:bar,baz:baz}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.{bar:bar,baz:baz}"]}
+{"fn": "search", "args": ["foo.{bar: bar,qux: qux}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.{bar: bar,qux: qux}"]}
+{"fn": "search", "args": ["foo.{bar: bar, noexist: noexist}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.{bar: bar, noexist: noexist}"]}
+{"fn": "search", "args": ["foo.{noexist: noexist, alsonoexist: alsonoexist}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.{noexist: noexist, alsonoexist: alsonoexist}"]}
+{"fn": "search", "args": ["foo.badkey.{nokey: nokey, alsonokey: alsonokey}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.badkey.{nokey: nokey, alsonokey: alsonokey}"]}
+{"fn": "search", "args": ["foo.nested.*.{a: a,b: b}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.nested.*.{a: a,b: b}"]}
+{"fn": "search", "args": ["foo.nested.three.{a: a, cinner: c.inner}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.nested.three.{a: a, cinner: c.inner}"]}
+{"fn": "search", "args": ["foo.nested.three.{a: a, c: c.inner.bad.key}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.nested.three.{a: a, c: c.inner.bad.key}"]}
+{"fn": "search", "args": ["foo.{a: nested.one.a, b: nested.two.b}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.{a: nested.one.a, b: nested.two.b}"]}
+{"fn": "search", "args": ["{bar: bar, baz: baz}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["{bar: bar, baz: baz}"]}
+{"fn": "search", "args": ["{bar: bar}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["{bar: bar}"]}
+{"fn": "search", "args": ["{otherkey: bar}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["{otherkey: bar}"]}
+{"fn": "search", "args": ["{no: no, exist: exist}", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["{no: no, exist: exist}"]}
+{"fn": "search", "args": ["foo.[bar]", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.[bar]"]}
+{"fn": "search", "args": ["foo.[bar,baz]", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.[bar,baz]"]}
+{"fn": "search", "args": ["foo.[bar,qux]", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.[bar,qux]"]}
+{"fn": "search", "args": ["foo.[bar,noexist]", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.[bar,noexist]"]}
+{"fn": "search", "args": ["foo.[noexist,alsonoexist]", {"foo": {"bar": "bar", "baz": "baz", "qux": "qux", "nested": {"one": {"a": "first", "b": "second", "c": "third"}, "two": {"a": "first", "b": "second", "c": "third"}, "three": {"a": "first", "b": "second", "c": {"inner": "third"}}}}, "bar": 1, "baz": 2, "qux\"": 3}]}
+{"fn": "compile", "args": ["foo.[noexist,alsonoexist]"]}
+{"fn": "search", "args": ["foo.{bar:bar,baz:baz}", {"foo": {"bar": 1, "baz": [2, 3, 4]}}]}
+{"fn": "search", "args": ["foo.[bar,baz[0]]", {"foo": {"bar": 1, "baz": [2, 3, 4]}}]}
+{"fn": "compile", "args": ["foo.[bar,baz[0]]"]}
+{"fn": "search", "args": ["foo.[bar,baz[1]]", {"foo": {"bar": 1, "baz": [2, 3, 4]}}]}
+{"fn": "compile", "args": ["foo.[bar,baz[1]]"]}
+{"fn": "search", "args": ["foo.[bar,baz[2]]", {"foo": {"bar": 1, "baz": [2, 3, 4]}}]}
+{"fn": "compile", "args": ["foo.[bar,baz[2]]"]}
+{"fn": "search", "args": ["foo.[bar,baz[3]]", {"foo": {"bar": 1, "baz": [2, 3, 4]}}]}
+{"fn": "compile", "args": ["foo.[bar,baz[3]]"]}
+{"fn": "search", "args": ["foo.[bar[0],baz[3]]", {"foo": {"bar": 1, "baz": [2, 3, 4]}}]}
+{"fn": "compile", "args": ["foo.[bar[0],baz[3]]"]}
+{"fn": "search", "args": ["foo.{bar: bar, baz: baz}", {"foo": {"bar": 1, "baz": 2}}]}
+{"fn": "search", "args": ["foo.[bar,baz]", {"foo": {"bar": 1, "baz": 2}}]}
+{"fn": "search", "args": ["foo.{bar: bar.baz[1],includeme: includeme}", {"foo": {"bar": {"baz": [{"common": "first", "one": 1}, {"common": "second", "two": 2}]}, "ignoreme": 1, "includeme": true}}]}
+{"fn": "compile", "args": ["foo.{bar: bar.baz[1],includeme: includeme}"]}
+{"fn": "search", "args": ["foo.{\"bar.baz.two\": bar.baz[1].two, includeme: includeme}", {"foo": {"bar": {"baz": [{"common": "first", "one": 1}, {"common": "second", "two": 2}]}, "ignoreme": 1, "includeme": true}}]}
+{"fn": "compile", "args": ["foo.{\"bar.baz.two\": bar.baz[1].two, includeme: includeme}"]}
+{"fn": "search", "args": ["foo.[includeme, bar.baz[*].common]", {"foo": {"bar": {"baz": [{"common": "first", "one": 1}, {"common": "second", "two": 2}]}, "ignoreme": 1, "includeme": true}}]}
+{"fn": "compile", "args": ["foo.[includeme, bar.baz[*].common]"]}
+{"fn": "search", "args": ["foo.[includeme, bar.baz[*].none]", {"foo": {"bar": {"baz": [{"common": "first", "one": 1}, {"common": "second", "two": 2}]}, "ignoreme": 1, "includeme": true}}]}
+{"fn": "compile", "args": ["foo.[includeme, bar.baz[*].none]"]}
+{"fn": "search", "args": ["foo.[includeme, bar.baz[].common]", {"foo": {"bar": {"baz": [{"common": "first", "one": 1}, {"common": "second", "two": 2}]}, "ignoreme": 1, "includeme": true}}]}
+{"fn": "compile", "args": ["foo.[includeme, bar.baz[].common]"]}
+{"fn": "search", "args": ["reservations[*].instances[*].{id: id, name: name}", {"reservations": [{"instances": [{"id": "id1", "name": "first"}, {"id": "id2", "name": "second"}]}, {"instances": [{"id": "id3", "name": "third"}, {"id": "id4", "name": "fourth"}]}]}]}
+{"fn": "compile", "args": ["reservations[*].instances[*].{id: id, name: name}"]}
+{"fn": "search", "args": ["reservations[].instances[].{id: id, name: name}", {"reservations": [{"instances": [{"id": "id1", "name": "first"}, {"id": "id2", "name": "second"}]}, {"instances": [{"id": "id3", "name": "third"}, {"id": "id4", "name": "fourth"}]}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].{id: id, name: name}"]}
+{"fn": "search", "args": ["reservations[].instances[].[id, name]", {"reservations": [{"instances": [{"id": "id1", "name": "first"}, {"id": "id2", "name": "second"}]}, {"instances": [{"id": "id3", "name": "third"}, {"id": "id4", "name": "fourth"}]}]}]}
+{"fn": "compile", "args": ["reservations[].instances[].[id, name]"]}
+{"fn": "search", "args": ["foo[].bar[].[baz, qux]", {"foo": [{"bar": [{"qux": 2, "baz": 1}, {"qux": 4, "baz": 3}]}, {"bar": [{"qux": 6, "baz": 5}, {"qux": 8, "baz": 7}]}]}]}
+{"fn": "compile", "args": ["foo[].bar[].[baz, qux]"]}
+{"fn": "search", "args": ["foo[].bar[].[baz]", {"foo": [{"bar": [{"qux": 2, "baz": 1}, {"qux": 4, "baz": 3}]}, {"bar": [{"qux": 6, "baz": 5}, {"qux": 8, "baz": 7}]}]}]}
+{"fn": "compile", "args": ["foo[].bar[].[baz]"]}
+{"fn": "search", "args": ["foo[].bar[].[baz, qux][]", {"foo": [{"bar": [{"qux": 2, "baz": 1}, {"qux": 4, "baz": 3}]}, {"bar": [{"qux": 6, "baz": 5}, {"qux": 8, "baz": 7}]}]}]}
+{"fn": "compile", "args": ["foo[].bar[].[baz, qux][]"]}
+{"fn": "search", "args": ["foo.[baz[*].bar, qux[0]]", {"foo": {"baz": [{"bar": "abc"}, {"bar": "def"}], "qux": ["zero"]}}]}
+{"fn": "compile", "args": ["foo.[baz[*].bar, qux[0]]"]}
+{"fn": "search", "args": ["foo.[baz[*].[bar, boo], qux[0]]", {"foo": {"baz": [{"bar": "a", "bam": "b", "boo": "c"}, {"bar": "d", "bam": "e", "boo": "f"}], "qux": ["zero"]}}]}
+{"fn": "compile", "args": ["foo.[baz[*].[bar, boo], qux[0]]"]}
+{"fn": "search", "args": ["foo.[baz[*].not_there || baz[*].bar, qux[0]]", {"foo": {"baz": [{"bar": "a", "bam": "b", "boo": "c"}, {"bar": "d", "bam": "e", "boo": "f"}], "qux": ["zero"]}}]}
+{"fn": "compile", "args": ["foo.[baz[*].not_there || baz[*].bar, qux[0]]"]}
+{"fn": "search", "args": ["[[*],*]", {"type": "object"}]}
+{"fn": "compile", "args": ["[[*],*]"]}
+{"fn": "search", "args": ["[[*]]", []]}
+{"fn": "compile", "args": ["[[*]]"]}
+{"fn": "search", "args": ["missing.{foo: bar}", []]}
+{"fn": "compile", "args": ["missing.{foo: bar}"]}
+{"fn": "search", "args": ["foo.*.baz | [0]", {"foo": {"bar": {"baz": "subkey"}, "other": {"baz": "subkey"}, "other2": {"baz": "subkey"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}}}]}
+{"fn": "compile", "args": ["foo.*.baz | [0]"]}
+{"fn": "search", "args": ["foo.*.baz | [1]", {"foo": {"bar": {"baz": "subkey"}, "other": {"baz": "subkey"}, "other2": {"baz": "subkey"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}}}]}
+{"fn": "compile", "args": ["foo.*.baz | [1]"]}
+{"fn": "search", "args": ["foo.*.baz | [2]", {"foo": {"bar": {"baz": "subkey"}, "other": {"baz": "subkey"}, "other2": {"baz": "subkey"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}}}]}
+{"fn": "compile", "args": ["foo.*.baz | [2]"]}
+{"fn": "search", "args": ["foo.bar.* | [0]", {"foo": {"bar": {"baz": "subkey"}, "other": {"baz": "subkey"}, "other2": {"baz": "subkey"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}}}]}
+{"fn": "compile", "args": ["foo.bar.* | [0]"]}
+{"fn": "search", "args": ["foo.*.notbaz | [*]", {"foo": {"bar": {"baz": "subkey"}, "other": {"baz": "subkey"}, "other2": {"baz": "subkey"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}}}]}
+{"fn": "compile", "args": ["foo.*.notbaz | [*]"]}
+{"fn": "search", "args": ["{\"a\": foo.bar, \"b\": foo.other} | *.baz", {"foo": {"bar": {"baz": "subkey"}, "other": {"baz": "subkey"}, "other2": {"baz": "subkey"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}}}]}
+{"fn": "compile", "args": ["{\"a\": foo.bar, \"b\": foo.other} | *.baz"]}
+{"fn": "search", "args": ["foo | bar", {"foo": {"bar": {"baz": "one"}, "other": {"baz": "two"}, "other2": {"baz": "three"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["d", "e", "f"]}}}]}
+{"fn": "compile", "args": ["foo | bar"]}
+{"fn": "search", "args": ["foo | bar | baz", {"foo": {"bar": {"baz": "one"}, "other": {"baz": "two"}, "other2": {"baz": "three"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["d", "e", "f"]}}}]}
+{"fn": "compile", "args": ["foo | bar | baz"]}
+{"fn": "search", "args": ["foo|bar| baz", {"foo": {"bar": {"baz": "one"}, "other": {"baz": "two"}, "other2": {"baz": "three"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["d", "e", "f"]}}}]}
+{"fn": "compile", "args": ["foo|bar| baz"]}
+{"fn": "search", "args": ["not_there | [0]", {"foo": {"bar": {"baz": "one"}, "other": {"baz": "two"}, "other2": {"baz": "three"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["d", "e", "f"]}}}]}
+{"fn": "compile", "args": ["not_there | [0]"]}
+{"fn": "search", "args": ["[foo.bar, foo.other] | [0]", {"foo": {"bar": {"baz": "one"}, "other": {"baz": "two"}, "other2": {"baz": "three"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["d", "e", "f"]}}}]}
+{"fn": "compile", "args": ["[foo.bar, foo.other] | [0]"]}
+{"fn": "search", "args": ["{\"a\": foo.bar, \"b\": foo.other} | a", {"foo": {"bar": {"baz": "one"}, "other": {"baz": "two"}, "other2": {"baz": "three"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["d", "e", "f"]}}}]}
+{"fn": "compile", "args": ["{\"a\": foo.bar, \"b\": foo.other} | a"]}
+{"fn": "search", "args": ["{\"a\": foo.bar, \"b\": foo.other} | b", {"foo": {"bar": {"baz": "one"}, "other": {"baz": "two"}, "other2": {"baz": "three"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["d", "e", "f"]}}}]}
+{"fn": "compile", "args": ["{\"a\": foo.bar, \"b\": foo.other} | b"]}
+{"fn": "search", "args": ["foo.bam || foo.bar | baz", {"foo": {"bar": {"baz": "one"}, "other": {"baz": "two"}, "other2": {"baz": "three"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["d", "e", "f"]}}}]}
+{"fn": "compile", "args": ["foo.bam || foo.bar | baz"]}
+{"fn": "search", "args": ["foo | not_there || bar", {"foo": {"bar": {"baz": "one"}, "other": {"baz": "two"}, "other2": {"baz": "three"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["d", "e", "f"]}}}]}
+{"fn": "compile", "args": ["foo | not_there || bar"]}
+{"fn": "search", "args": ["foo[*].bar[*] | [0][0]", {"foo": [{"bar": [{"baz": "one"}, {"baz": "two"}]}, {"bar": [{"baz": "three"}, {"baz": "four"}]}]}]}
+{"fn": "compile", "args": ["foo[*].bar[*] | [0][0]"]}
+{"fn": "search", "args": ["bar[0:10]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["bar[0:10]"]}
+{"fn": "search", "args": ["foo[0:10:1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[0:10:1]"]}
+{"fn": "search", "args": ["foo[0:10]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[0:10]"]}
+{"fn": "search", "args": ["foo[0:10:]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[0:10:]"]}
+{"fn": "search", "args": ["foo[0::1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[0::1]"]}
+{"fn": "search", "args": ["foo[0::]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[0::]"]}
+{"fn": "search", "args": ["foo[0:]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[0:]"]}
+{"fn": "search", "args": ["foo[:10:1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[:10:1]"]}
+{"fn": "search", "args": ["foo[::1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[::1]"]}
+{"fn": "search", "args": ["foo[:10:]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[:10:]"]}
+{"fn": "search", "args": ["foo[::]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[::]"]}
+{"fn": "search", "args": ["foo[:]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[:]"]}
+{"fn": "search", "args": ["foo[1:9]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[1:9]"]}
+{"fn": "search", "args": ["foo[0:10:2]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[0:10:2]"]}
+{"fn": "search", "args": ["foo[5:]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[5:]"]}
+{"fn": "search", "args": ["foo[5::2]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[5::2]"]}
+{"fn": "search", "args": ["foo[::2]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[::2]"]}
+{"fn": "search", "args": ["foo[::-1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[::-1]"]}
+{"fn": "search", "args": ["foo[1::2]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[1::2]"]}
+{"fn": "search", "args": ["foo[10:0:-1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[10:0:-1]"]}
+{"fn": "search", "args": ["foo[10:5:-1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[10:5:-1]"]}
+{"fn": "search", "args": ["foo[8:2:-2]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[8:2:-2]"]}
+{"fn": "search", "args": ["foo[0:20]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[0:20]"]}
+{"fn": "search", "args": ["foo[10:-20:-1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[10:-20:-1]"]}
+{"fn": "search", "args": ["foo[10:-20]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[10:-20]"]}
+{"fn": "search", "args": ["foo[-4:-1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[-4:-1]"]}
+{"fn": "search", "args": ["foo[:-5:-1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[:-5:-1]"]}
+{"fn": "search", "args": ["foo[8:2:0]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[8:2:0]"]}
+{"fn": "search", "args": ["foo[8:2:0:1]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[8:2:0:1]"]}
+{"fn": "search", "args": ["foo[8:2&]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[8:2&]"]}
+{"fn": "search", "args": ["foo[2:a:3]", {"foo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "bar": {"baz": 1}}]}
+{"fn": "compile", "args": ["foo[2:a:3]"]}
+{"fn": "search", "args": ["foo[:2].a", {"foo": [{"a": 1}, {"a": 2}, {"a": 3}], "bar": [{"a": {"b": 1}}, {"a": {"b": 2}}, {"a": {"b": 3}}], "baz": 50}]}
+{"fn": "compile", "args": ["foo[:2].a"]}
+{"fn": "search", "args": ["foo[:2].b", {"foo": [{"a": 1}, {"a": 2}, {"a": 3}], "bar": [{"a": {"b": 1}}, {"a": {"b": 2}}, {"a": {"b": 3}}], "baz": 50}]}
+{"fn": "compile", "args": ["foo[:2].b"]}
+{"fn": "search", "args": ["foo[:2].a.b", {"foo": [{"a": 1}, {"a": 2}, {"a": 3}], "bar": [{"a": {"b": 1}}, {"a": {"b": 2}}, {"a": {"b": 3}}], "baz": 50}]}
+{"fn": "compile", "args": ["foo[:2].a.b"]}
+{"fn": "search", "args": ["bar[::-1].a.b", {"foo": [{"a": 1}, {"a": 2}, {"a": 3}], "bar": [{"a": {"b": 1}}, {"a": {"b": 2}}, {"a": {"b": 3}}], "baz": 50}]}
+{"fn": "compile", "args": ["bar[::-1].a.b"]}
+{"fn": "search", "args": ["bar[:2].a.b", {"foo": [{"a": 1}, {"a": 2}, {"a": 3}], "bar": [{"a": {"b": 1}}, {"a": {"b": 2}}, {"a": {"b": 3}}], "baz": 50}]}
+{"fn": "compile", "args": ["bar[:2].a.b"]}
+{"fn": "search", "args": ["baz[:2].a", {"foo": [{"a": 1}, {"a": 2}, {"a": 3}], "bar": [{"a": {"b": 1}}, {"a": {"b": 2}}, {"a": {"b": 3}}], "baz": 50}]}
+{"fn": "compile", "args": ["baz[:2].a"]}
+{"fn": "search", "args": ["[:]", [{"a": 1}, {"a": 2}, {"a": 3}]]}
+{"fn": "compile", "args": ["[:]"]}
+{"fn": "search", "args": ["[:2].a", [{"a": 1}, {"a": 2}, {"a": 3}]]}
+{"fn": "compile", "args": ["[:2].a"]}
+{"fn": "search", "args": ["[::-1].a", [{"a": 1}, {"a": 2}, {"a": 3}]]}
+{"fn": "compile", "args": ["[::-1].a"]}
+{"fn": "search", "args": ["[:2].b", [{"a": 1}, {"a": 2}, {"a": 3}]]}
+{"fn": "compile", "args": ["[:2].b"]}
+{"fn": "search", "args": ["foo.bar", {"type": "object"}]}
+{"fn": "search", "args": ["foo", {"type": "object"}]}
+{"fn": "search", "args": ["foo.1", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.1"]}
+{"fn": "search", "args": ["foo.-11", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.-11"]}
+{"fn": "search", "args": ["foo.", {"type": "object"}]}
+{"fn": "compile", "args": ["foo."]}
+{"fn": "search", "args": [".foo", {"type": "object"}]}
+{"fn": "compile", "args": [".foo"]}
+{"fn": "search", "args": ["foo..bar", {"type": "object"}]}
+{"fn": "compile", "args": ["foo..bar"]}
+{"fn": "search", "args": ["foo.bar.", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.bar."]}
+{"fn": "search", "args": ["foo[.]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[.]"]}
+{"fn": "search", "args": [".", {"type": "object"}]}
+{"fn": "compile", "args": ["."]}
+{"fn": "search", "args": [":", {"type": "object"}]}
+{"fn": "compile", "args": [":"]}
+{"fn": "search", "args": [",", {"type": "object"}]}
+{"fn": "compile", "args": [","]}
+{"fn": "search", "args": ["]", {"type": "object"}]}
+{"fn": "compile", "args": ["]"]}
+{"fn": "search", "args": ["[", {"type": "object"}]}
+{"fn": "compile", "args": ["["]}
+{"fn": "search", "args": ["}", {"type": "object"}]}
+{"fn": "compile", "args": ["}"]}
+{"fn": "search", "args": ["{", {"type": "object"}]}
+{"fn": "compile", "args": ["{"]}
+{"fn": "search", "args": [")", {"type": "object"}]}
+{"fn": "compile", "args": [")"]}
+{"fn": "search", "args": ["(", {"type": "object"}]}
+{"fn": "compile", "args": ["("]}
+{"fn": "search", "args": ["((&", {"type": "object"}]}
+{"fn": "compile", "args": ["((&"]}
+{"fn": "search", "args": ["a[", {"type": "object"}]}
+{"fn": "compile", "args": ["a["]}
+{"fn": "search", "args": ["a]", {"type": "object"}]}
+{"fn": "compile", "args": ["a]"]}
+{"fn": "search", "args": ["a][", {"type": "object"}]}
+{"fn": "compile", "args": ["a]["]}
+{"fn": "search", "args": ["!", {"type": "object"}]}
+{"fn": "compile", "args": ["!"]}
+{"fn": "search", "args": ["@=", {"type": "object"}]}
+{"fn": "compile", "args": ["@="]}
+{"fn": "search", "args": ["@``", {"type": "object"}]}
+{"fn": "compile", "args": ["@``"]}
+{"fn": "search", "args": ["![!(!", {"type": "object"}]}
+{"fn": "compile", "args": ["![!(!"]}
+{"fn": "search", "args": ["(@", {}]}
+{"fn": "compile", "args": ["(@"]}
+{"fn": "search", "args": ["@(foo)", {}]}
+{"fn": "compile", "args": ["@(foo)"]}
+{"fn": "search", "args": ["\"foo\"(bar)", {}]}
+{"fn": "compile", "args": ["\"foo\"(bar)"]}
+{"fn": "search", "args": ["*", {"type": "object"}]}
+{"fn": "compile", "args": ["*"]}
+{"fn": "search", "args": ["*.*", {"type": "object"}]}
+{"fn": "compile", "args": ["*.*"]}
+{"fn": "search", "args": ["*.foo", {"type": "object"}]}
+{"fn": "compile", "args": ["*.foo"]}
+{"fn": "search", "args": ["*[0]", {"type": "object"}]}
+{"fn": "compile", "args": ["*[0]"]}
+{"fn": "search", "args": [".*", {"type": "object"}]}
+{"fn": "compile", "args": [".*"]}
+{"fn": "search", "args": ["*foo", {"type": "object"}]}
+{"fn": "compile", "args": ["*foo"]}
+{"fn": "search", "args": ["*0", {"type": "object"}]}
+{"fn": "compile", "args": ["*0"]}
+{"fn": "search", "args": ["foo[*]bar", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[*]bar"]}
+{"fn": "search", "args": ["foo[*]*", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[*]*"]}
+{"fn": "search", "args": ["[]", {"type": "object"}]}
+{"fn": "compile", "args": ["[]"]}
+{"fn": "search", "args": ["[0]", {"type": "object"}]}
+{"fn": "search", "args": ["[*]", {"type": "object"}]}
+{"fn": "compile", "args": ["[*]"]}
+{"fn": "search", "args": ["*.[0]", {"type": "object"}]}
+{"fn": "compile", "args": ["*.[0]"]}
+{"fn": "search", "args": ["*.[\"0\"]", {"type": "object"}]}
+{"fn": "compile", "args": ["*.[\"0\"]"]}
+{"fn": "search", "args": ["[*].bar", {"type": "object"}]}
+{"fn": "compile", "args": ["[*].bar"]}
+{"fn": "search", "args": ["[*][0]", {"type": "object"}]}
+{"fn": "compile", "args": ["[*][0]"]}
+{"fn": "search", "args": ["foo[#]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[#]"]}
+{"fn": "search", "args": ["led[*", {"type": "object"}]}
+{"fn": "compile", "args": ["led[*"]}
+{"fn": "search", "args": ["[:@]", {}]}
+{"fn": "compile", "args": ["[:@]"]}
+{"fn": "search", "args": ["[:::]", {}]}
+{"fn": "compile", "args": ["[:::]"]}
+{"fn": "search", "args": ["[:@:]", {}]}
+{"fn": "compile", "args": ["[:@:]"]}
+{"fn": "search", "args": ["[:1@]", {}]}
+{"fn": "compile", "args": ["[:1@]"]}
+{"fn": "search", "args": ["foo[0]", {"type": "object"}]}
+{"fn": "search", "args": ["foo[0, 1]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[0, 1]"]}
+{"fn": "search", "args": ["foo.[0]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[0]"]}
+{"fn": "search", "args": ["foo.[*]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[*]"]}
+{"fn": "search", "args": ["foo[0, ]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[0, ]"]}
+{"fn": "search", "args": ["foo[0,", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[0,"]}
+{"fn": "search", "args": ["foo.[a", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[a"]}
+{"fn": "search", "args": ["foo[0,, 1]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[0,, 1]"]}
+{"fn": "search", "args": ["foo[abc]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[abc]"]}
+{"fn": "search", "args": ["foo[abc, def]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[abc, def]"]}
+{"fn": "search", "args": ["foo[abc, 1]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[abc, 1]"]}
+{"fn": "search", "args": ["foo[abc, ]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[abc, ]"]}
+{"fn": "search", "args": ["foo.[abc]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[abc]"]}
+{"fn": "search", "args": ["foo.[abc, def]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[abc, def]"]}
+{"fn": "search", "args": ["foo.[abc, 1]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[abc, 1]"]}
+{"fn": "search", "args": ["foo.[abc, ]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[abc, ]"]}
+{"fn": "search", "args": ["foo.[abc,, def]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[abc,, def]"]}
+{"fn": "search", "args": ["foo.[0, 1]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[0, 1]"]}
+{"fn": "search", "args": ["a{}", {"type": "object"}]}
+{"fn": "compile", "args": ["a{}"]}
+{"fn": "search", "args": ["a{", {"type": "object"}]}
+{"fn": "compile", "args": ["a{"]}
+{"fn": "search", "args": ["a{foo}", {"type": "object"}]}
+{"fn": "compile", "args": ["a{foo}"]}
+{"fn": "search", "args": ["a{foo:", {"type": "object"}]}
+{"fn": "compile", "args": ["a{foo:"]}
+{"fn": "search", "args": ["a{foo: 0", {"type": "object"}]}
+{"fn": "compile", "args": ["a{foo: 0"]}
+{"fn": "search", "args": ["a{foo:}", {"type": "object"}]}
+{"fn": "compile", "args": ["a{foo:}"]}
+{"fn": "search", "args": ["a{foo: 0, ", {"type": "object"}]}
+{"fn": "compile", "args": ["a{foo: 0, "]}
+{"fn": "search", "args": ["a{foo: ,}", {"type": "object"}]}
+{"fn": "compile", "args": ["a{foo: ,}"]}
+{"fn": "search", "args": ["a{foo: bar}", {"type": "object"}]}
+{"fn": "compile", "args": ["a{foo: bar}"]}
+{"fn": "search", "args": ["a{foo: 0}", {"type": "object"}]}
+{"fn": "compile", "args": ["a{foo: 0}"]}
+{"fn": "search", "args": ["a.{}", {"type": "object"}]}
+{"fn": "compile", "args": ["a.{}"]}
+{"fn": "search", "args": ["a.{foo}", {"type": "object"}]}
+{"fn": "compile", "args": ["a.{foo}"]}
+{"fn": "search", "args": ["a.{foo:}", {"type": "object"}]}
+{"fn": "compile", "args": ["a.{foo:}"]}
+{"fn": "search", "args": ["a.{foo: ,}", {"type": "object"}]}
+{"fn": "compile", "args": ["a.{foo: ,}"]}
+{"fn": "search", "args": ["a.{foo: bar}", {"type": "object"}]}
+{"fn": "compile", "args": ["a.{foo: bar}"]}
+{"fn": "search", "args": ["a.{foo: bar, baz: bam}", {"type": "object"}]}
+{"fn": "compile", "args": ["a.{foo: bar, baz: bam}"]}
+{"fn": "search", "args": ["a.{foo: bar, }", {"type": "object"}]}
+{"fn": "compile", "args": ["a.{foo: bar, }"]}
+{"fn": "search", "args": ["a.{foo: bar, baz}", {"type": "object"}]}
+{"fn": "compile", "args": ["a.{foo: bar, baz}"]}
+{"fn": "search", "args": ["a.{foo: bar, baz:}", {"type": "object"}]}
+{"fn": "compile", "args": ["a.{foo: bar, baz:}"]}
+{"fn": "search", "args": ["a.{foo: bar, baz: bam, }", {"type": "object"}]}
+{"fn": "compile", "args": ["a.{foo: bar, baz: bam, }"]}
+{"fn": "search", "args": ["{\"\\\\\":{\" \":*}}", {"type": "object"}]}
+{"fn": "compile", "args": ["{\"\\\\\":{\" \":*}}"]}
+{"fn": "search", "args": ["{a: @", {"type": "object"}]}
+{"fn": "compile", "args": ["{a: @"]}
+{"fn": "search", "args": ["foo || bar", {"type": "object"}]}
+{"fn": "compile", "args": ["foo || bar"]}
+{"fn": "search", "args": ["foo ||", {"type": "object"}]}
+{"fn": "compile", "args": ["foo ||"]}
+{"fn": "search", "args": ["foo.|| bar", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.|| bar"]}
+{"fn": "search", "args": [" || foo", {"type": "object"}]}
+{"fn": "compile", "args": [" || foo"]}
+{"fn": "search", "args": ["foo || || foo", {"type": "object"}]}
+{"fn": "compile", "args": ["foo || || foo"]}
+{"fn": "search", "args": ["foo.[a || b]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[a || b]"]}
+{"fn": "search", "args": ["foo.[a ||]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.[a ||]"]}
+{"fn": "search", "args": ["\"foo", {"type": "object"}]}
+{"fn": "compile", "args": ["\"foo"]}
+{"fn": "search", "args": ["foo[?bar==`\"baz\"`]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?bar==`\"baz\"`]"]}
+{"fn": "search", "args": ["foo[? bar == `\"baz\"` ]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[? bar == `\"baz\"` ]"]}
+{"fn": "search", "args": ["foo[ ?bar==`\"baz\"`]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[ ?bar==`\"baz\"`]"]}
+{"fn": "search", "args": ["foo[?bar==]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?bar==]"]}
+{"fn": "search", "args": ["foo[?==]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?==]"]}
+{"fn": "search", "args": ["foo[?==bar]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?==bar]"]}
+{"fn": "search", "args": ["foo[?bar==baz?]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?bar==baz?]"]}
+{"fn": "search", "args": ["foo[?a.b.c==d.e.f]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?a.b.c==d.e.f]"]}
+{"fn": "search", "args": ["foo[?bar==`[0, 1, 2]`]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?bar==`[0, 1, 2]`]"]}
+{"fn": "search", "args": ["foo[?bar==`[\"a\", \"b\", \"c\"]`]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?bar==`[\"a\", \"b\", \"c\"]`]"]}
+{"fn": "search", "args": ["foo[?bar==`[\"foo`bar\"]`]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?bar==`[\"foo`bar\"]`]"]}
+{"fn": "search", "args": ["foo[?bar==`[\"foo\\`bar\"]`]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?bar==`[\"foo\\`bar\"]`]"]}
+{"fn": "search", "args": ["foo[?bar<>baz]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?bar<>baz]"]}
+{"fn": "search", "args": ["foo[?bar^baz]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[?bar^baz]"]}
+{"fn": "search", "args": ["foo[bar==baz]", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[bar==baz]"]}
+{"fn": "search", "args": ["[?\"\\\\\">`\"foo\"`]", {"type": "object"}]}
+{"fn": "compile", "args": ["[?\"\\\\\">`\"foo\"`]"]}
+{"fn": "search", "args": ["[?\"\\\\\" > `\"foo\"`]", {"type": "object"}]}
+{"fn": "compile", "args": ["[?\"\\\\\" > `\"foo\"`]"]}
+{"fn": "search", "args": ["bar.`\"anything\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["bar.`\"anything\"`"]}
+{"fn": "search", "args": ["bar.baz.noexists.`\"literal\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["bar.baz.noexists.`\"literal\"`"]}
+{"fn": "search", "args": ["foo[*].`\"literal\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[*].`\"literal\"`"]}
+{"fn": "search", "args": ["foo[*].name.`\"literal\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[*].name.`\"literal\"`"]}
+{"fn": "search", "args": ["foo[].name.`\"literal\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[].name.`\"literal\"`"]}
+{"fn": "search", "args": ["foo[].name.`\"literal\"`.`\"subliteral\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[].name.`\"literal\"`.`\"subliteral\"`"]}
+{"fn": "search", "args": ["foo[*].name.noexist.`\"literal\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[*].name.noexist.`\"literal\"`"]}
+{"fn": "search", "args": ["foo[].name.noexist.`\"literal\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[].name.noexist.`\"literal\"`"]}
+{"fn": "search", "args": ["twolen[*].`\"foo\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["twolen[*].`\"foo\"`"]}
+{"fn": "search", "args": ["twolen[*].threelen[*].`\"bar\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["twolen[*].threelen[*].`\"bar\"`"]}
+{"fn": "search", "args": ["twolen[].threelen[].`\"bar\"`", {"type": "object"}]}
+{"fn": "compile", "args": ["twolen[].threelen[].`\"bar\"`"]}
+{"fn": "search", "args": ["foo[? @ | @", {"type": "object"}]}
+{"fn": "compile", "args": ["foo[? @ | @"]}
+{"fn": "search", "args": ["\"foo\"", {"type": "object"}]}
+{"fn": "compile", "args": ["\"foo\""]}
+{"fn": "search", "args": ["\"\\\\\"", {"type": "object"}]}
+{"fn": "search", "args": ["\"\\u\"", {"type": "object"}]}
+{"fn": "compile", "args": ["\"\\u\""]}
+{"fn": "search", "args": ["*||*|*|*", []]}
+{"fn": "compile", "args": ["*||*|*|*"]}
+{"fn": "search", "args": ["*[]||[*]", []]}
+{"fn": "compile", "args": ["*[]||[*]"]}
+{"fn": "search", "args": ["[*.*]", []]}
+{"fn": "compile", "args": ["[*.*]"]}
+{"fn": "search", "args": ["foo[].\"✓\"", {"foo": [{"✓": "✓"}, {"✓": "✗"}]}]}
+{"fn": "compile", "args": ["foo[].\"✓\""]}
+{"fn": "search", "args": ["\"☯\"", {"☯": true}]}
+{"fn": "compile", "args": ["\"☯\""]}
+{"fn": "search", "args": ["\"♪♫•*¨*•.¸¸❤¸¸.•*¨*•♫♪\"", {"♪♫•*¨*•.¸¸❤¸¸.•*¨*•♫♪": true}]}
+{"fn": "compile", "args": ["\"♪♫•*¨*•.¸¸❤¸¸.•*¨*•♫♪\""]}
+{"fn": "search", "args": ["\"☃\"", {"☃": true}]}
+{"fn": "compile", "args": ["\"☃\""]}
+{"fn": "search", "args": ["foo.*.baz", {"foo": {"bar": {"baz": "val"}, "other": {"baz": "val"}, "other2": {"baz": "val"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}, "other5": {"other": {"a": 1, "b": 1, "c": 1}}}}]}
+{"fn": "compile", "args": ["foo.*.baz"]}
+{"fn": "search", "args": ["foo.bar.*", {"foo": {"bar": {"baz": "val"}, "other": {"baz": "val"}, "other2": {"baz": "val"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}, "other5": {"other": {"a": 1, "b": 1, "c": 1}}}}]}
+{"fn": "compile", "args": ["foo.bar.*"]}
+{"fn": "search", "args": ["foo.*.notbaz", {"foo": {"bar": {"baz": "val"}, "other": {"baz": "val"}, "other2": {"baz": "val"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}, "other5": {"other": {"a": 1, "b": 1, "c": 1}}}}]}
+{"fn": "compile", "args": ["foo.*.notbaz"]}
+{"fn": "search", "args": ["foo.*.notbaz[0]", {"foo": {"bar": {"baz": "val"}, "other": {"baz": "val"}, "other2": {"baz": "val"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}, "other5": {"other": {"a": 1, "b": 1, "c": 1}}}}]}
+{"fn": "compile", "args": ["foo.*.notbaz[0]"]}
+{"fn": "search", "args": ["foo.*.notbaz[-1]", {"foo": {"bar": {"baz": "val"}, "other": {"baz": "val"}, "other2": {"baz": "val"}, "other3": {"notbaz": ["a", "b", "c"]}, "other4": {"notbaz": ["a", "b", "c"]}, "other5": {"other": {"a": 1, "b": 1, "c": 1}}}}]}
+{"fn": "compile", "args": ["foo.*.notbaz[-1]"]}
+{"fn": "search", "args": ["foo.*", {"foo": {"first-1": {"second-1": "val"}, "first-2": {"second-1": "val"}, "first-3": {"second-1": "val"}}}]}
+{"fn": "compile", "args": ["foo.*"]}
+{"fn": "search", "args": ["foo.*.*", {"foo": {"first-1": {"second-1": "val"}, "first-2": {"second-1": "val"}, "first-3": {"second-1": "val"}}}]}
+{"fn": "compile", "args": ["foo.*.*"]}
+{"fn": "search", "args": ["foo.*.*.*", {"foo": {"first-1": {"second-1": "val"}, "first-2": {"second-1": "val"}, "first-3": {"second-1": "val"}}}]}
+{"fn": "compile", "args": ["foo.*.*.*"]}
+{"fn": "search", "args": ["foo.*.*.*.*", {"foo": {"first-1": {"second-1": "val"}, "first-2": {"second-1": "val"}, "first-3": {"second-1": "val"}}}]}
+{"fn": "compile", "args": ["foo.*.*.*.*"]}
+{"fn": "search", "args": ["*.bar", {"foo": {"bar": "one"}, "other": {"bar": "one"}, "nomatch": {"notbar": "three"}}]}
+{"fn": "compile", "args": ["*.bar"]}
+{"fn": "search", "args": ["*", {"top1": {"sub1": {"foo": "one"}}, "top2": {"sub1": {"foo": "one"}}}]}
+{"fn": "search", "args": ["*.sub1", {"top1": {"sub1": {"foo": "one"}}, "top2": {"sub1": {"foo": "one"}}}]}
+{"fn": "compile", "args": ["*.sub1"]}
+{"fn": "search", "args": ["*.*", {"top1": {"sub1": {"foo": "one"}}, "top2": {"sub1": {"foo": "one"}}}]}
+{"fn": "search", "args": ["*.*.foo[]", {"top1": {"sub1": {"foo": "one"}}, "top2": {"sub1": {"foo": "one"}}}]}
+{"fn": "compile", "args": ["*.*.foo[]"]}
+{"fn": "search", "args": ["*.sub1.foo", {"top1": {"sub1": {"foo": "one"}}, "top2": {"sub1": {"foo": "one"}}}]}
+{"fn": "compile", "args": ["*.sub1.foo"]}
+{"fn": "search", "args": ["foo[*].bar", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[*].bar"]}
+{"fn": "search", "args": ["foo[*].notbar", {"foo": [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]}]}
+{"fn": "compile", "args": ["foo[*].notbar"]}
+{"fn": "search", "args": ["[*]", [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]]}
+{"fn": "search", "args": ["[*].bar", [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]]}
+{"fn": "search", "args": ["[*].notbar", [{"bar": "one"}, {"bar": "two"}, {"bar": "three"}, {"notbar": "four"}]]}
+{"fn": "compile", "args": ["[*].notbar"]}
+{"fn": "search", "args": ["foo.bar[*].baz", {"foo": {"bar": [{"baz": ["one", "two", "three"]}, {"baz": ["four", "five", "six"]}, {"baz": ["seven", "eight", "nine"]}]}}]}
+{"fn": "compile", "args": ["foo.bar[*].baz"]}
+{"fn": "search", "args": ["foo.bar[*].baz[0]", {"foo": {"bar": [{"baz": ["one", "two", "three"]}, {"baz": ["four", "five", "six"]}, {"baz": ["seven", "eight", "nine"]}]}}]}
+{"fn": "compile", "args": ["foo.bar[*].baz[0]"]}
+{"fn": "search", "args": ["foo.bar[*].baz[1]", {"foo": {"bar": [{"baz": ["one", "two", "three"]}, {"baz": ["four", "five", "six"]}, {"baz": ["seven", "eight", "nine"]}]}}]}
+{"fn": "compile", "args": ["foo.bar[*].baz[1]"]}
+{"fn": "search", "args": ["foo.bar[*].baz[2]", {"foo": {"bar": [{"baz": ["one", "two", "three"]}, {"baz": ["four", "five", "six"]}, {"baz": ["seven", "eight", "nine"]}]}}]}
+{"fn": "compile", "args": ["foo.bar[*].baz[2]"]}
+{"fn": "search", "args": ["foo.bar[*].baz[3]", {"foo": {"bar": [{"baz": ["one", "two", "three"]}, {"baz": ["four", "five", "six"]}, {"baz": ["seven", "eight", "nine"]}]}}]}
+{"fn": "compile", "args": ["foo.bar[*].baz[3]"]}
+{"fn": "search", "args": ["foo.bar[*]", {"foo": {"bar": [["one", "two"], ["three", "four"]]}}]}
+{"fn": "compile", "args": ["foo.bar[*]"]}
+{"fn": "search", "args": ["foo.bar[0]", {"foo": {"bar": [["one", "two"], ["three", "four"]]}}]}
+{"fn": "search", "args": ["foo.bar[0][0]", {"foo": {"bar": [["one", "two"], ["three", "four"]]}}]}
+{"fn": "compile", "args": ["foo.bar[0][0]"]}
+{"fn": "search", "args": ["foo.bar[0][0][0]", {"foo": {"bar": [["one", "two"], ["three", "four"]]}}]}
+{"fn": "compile", "args": ["foo.bar[0][0][0]"]}
+{"fn": "search", "args": ["foo.bar[0][0][0][0]", {"foo": {"bar": [["one", "two"], ["three", "four"]]}}]}
+{"fn": "compile", "args": ["foo.bar[0][0][0][0]"]}
+{"fn": "search", "args": ["foo[0][0]", {"foo": {"bar": [["one", "two"], ["three", "four"]]}}]}
+{"fn": "compile", "args": ["foo[0][0]"]}
+{"fn": "search", "args": ["foo[*].bar[*].kind", {"foo": [{"bar": [{"kind": "basic"}, {"kind": "intermediate"}]}, {"bar": [{"kind": "advanced"}, {"kind": "expert"}]}, {"bar": "string"}]}]}
+{"fn": "compile", "args": ["foo[*].bar[*].kind"]}
+{"fn": "search", "args": ["foo[*].bar[0].kind", {"foo": [{"bar": [{"kind": "basic"}, {"kind": "intermediate"}]}, {"bar": [{"kind": "advanced"}, {"kind": "expert"}]}, {"bar": "string"}]}]}
+{"fn": "compile", "args": ["foo[*].bar[0].kind"]}
+{"fn": "search", "args": ["foo[*].bar.kind", {"foo": [{"bar": {"kind": "basic"}}, {"bar": {"kind": "intermediate"}}, {"bar": {"kind": "advanced"}}, {"bar": {"kind": "expert"}}, {"bar": "string"}]}]}
+{"fn": "compile", "args": ["foo[*].bar.kind"]}
+{"fn": "search", "args": ["foo[*].bar[0]", {"foo": [{"bar": ["one", "two"]}, {"bar": ["three", "four"]}, {"bar": ["five"]}]}]}
+{"fn": "compile", "args": ["foo[*].bar[0]"]}
+{"fn": "search", "args": ["foo[*].bar[1]", {"foo": [{"bar": ["one", "two"]}, {"bar": ["three", "four"]}, {"bar": ["five"]}]}]}
+{"fn": "compile", "args": ["foo[*].bar[1]"]}
+{"fn": "search", "args": ["foo[*].bar[2]", {"foo": [{"bar": ["one", "two"]}, {"bar": ["three", "four"]}, {"bar": ["five"]}]}]}
+{"fn": "compile", "args": ["foo[*].bar[2]"]}
+{"fn": "search", "args": ["foo[*].bar[0]", {"foo": [{"bar": []}, {"bar": []}, {"bar": []}]}]}
+{"fn": "search", "args": ["foo[*][0]", {"foo": [["one", "two"], ["three", "four"], ["five"]]}]}
+{"fn": "compile", "args": ["foo[*][0]"]}
+{"fn": "search", "args": ["foo[*][1]", {"foo": [["one", "two"], ["three", "four"], ["five"]]}]}
+{"fn": "compile", "args": ["foo[*][1]"]}
+{"fn": "search", "args": ["foo[*][0]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "search", "args": ["foo[*][1]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "search", "args": ["foo[*][0][0]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[*][0][0]"]}
+{"fn": "search", "args": ["foo[*][1][0]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[*][1][0]"]}
+{"fn": "search", "args": ["foo[*][0][1]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[*][0][1]"]}
+{"fn": "search", "args": ["foo[*][1][1]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[*][1][1]"]}
+{"fn": "search", "args": ["foo[*][2]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[*][2]"]}
+{"fn": "search", "args": ["foo[*][2][2]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["foo[*][2][2]"]}
+{"fn": "search", "args": ["bar[*]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["bar[*]"]}
+{"fn": "search", "args": ["bar[*].baz[*]", {"foo": [[["one", "two"], ["three", "four"]], [["five", "six"], ["seven", "eight"]], [["nine"], ["ten"]]]}]}
+{"fn": "compile", "args": ["bar[*].baz[*]"]}
+{"fn": "search", "args": ["string[*]", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["string[*]"]}
+{"fn": "search", "args": ["hash[*]", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["hash[*]"]}
+{"fn": "search", "args": ["number[*]", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["number[*]"]}
+{"fn": "search", "args": ["nullvalue[*]", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["nullvalue[*]"]}
+{"fn": "search", "args": ["string[*].foo", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["string[*].foo"]}
+{"fn": "search", "args": ["hash[*].foo", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["hash[*].foo"]}
+{"fn": "search", "args": ["number[*].foo", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["number[*].foo"]}
+{"fn": "search", "args": ["nullvalue[*].foo", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["nullvalue[*].foo"]}
+{"fn": "search", "args": ["nullvalue[*].foo[*].bar", {"string": "string", "hash": {"foo": "bar", "bar": "baz"}, "number": 23, "nullvalue": null}]}
+{"fn": "compile", "args": ["nullvalue[*].foo[*].bar"]}
+{"fn": "search", "args": ["string.*", {"string": "string", "hash": {"foo": "val", "bar": "val"}, "number": 23, "array": [1, 2, 3], "nullvalue": null}]}
+{"fn": "compile", "args": ["string.*"]}
+{"fn": "search", "args": ["hash.*", {"string": "string", "hash": {"foo": "val", "bar": "val"}, "number": 23, "array": [1, 2, 3], "nullvalue": null}]}
+{"fn": "compile", "args": ["hash.*"]}
+{"fn": "search", "args": ["number.*", {"string": "string", "hash": {"foo": "val", "bar": "val"}, "number": 23, "array": [1, 2, 3], "nullvalue": null}]}
+{"fn": "compile", "args": ["number.*"]}
+{"fn": "search", "args": ["array.*", {"string": "string", "hash": {"foo": "val", "bar": "val"}, "number": 23, "array": [1, 2, 3], "nullvalue": null}]}
+{"fn": "compile", "args": ["array.*"]}
+{"fn": "search", "args": ["nullvalue.*", {"string": "string", "hash": {"foo": "val", "bar": "val"}, "number": 23, "array": [1, 2, 3], "nullvalue": null}]}
+{"fn": "compile", "args": ["nullvalue.*"]}
+{"fn": "search", "args": ["*[0]", {"a": [0, 1, 2], "b": [0, 1, 2]}]}
+{"fn": "search", "args": ["`foo`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`foo`"]}
+{"fn": "search", "args": ["`foo\\\"quote`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`foo\\\"quote`"]}
+{"fn": "search", "args": ["`✓`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`✓`"]}
+{"fn": "search", "args": ["`foo\\\"bar`", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`foo\\\"bar`"]}
+{"fn": "search", "args": ["`1\\``", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`1\\``"]}
+{"fn": "search", "args": ["`\\\\`.{a:`b`}", {"foo": [{"name": "a"}, {"name": "b"}], "bar": {"baz": "qux"}}]}
+{"fn": "compile", "args": ["`\\\\`.{a:`b`}"]}
+{"fn": "search", "args": ["`foo`", {"type": "object"}]}
+{"fn": "search", "args": ["`      foo`", {"type": "object"}]}
+{"fn": "compile", "args": ["`      foo`"]}
+{"fn": "search", "args": ["foo.`bar`", {"type": "object"}]}
+{"fn": "compile", "args": ["foo.`bar`"]}

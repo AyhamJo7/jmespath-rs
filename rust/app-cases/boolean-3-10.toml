@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["one < boolvalue"]
+status.code = 0
+fs.sandbox = true

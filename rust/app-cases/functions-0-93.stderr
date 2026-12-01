@@ -1,0 +1,1 @@
+invalid-type: In function join(), invalid type for value: 1.01, expected one of: ['array-string'], received: "float"

@@ -1,0 +1,2 @@
+usage: jp.py [-h] [-f FILENAME] [--ast] expression
+jp.py: error: the following arguments are required: expression

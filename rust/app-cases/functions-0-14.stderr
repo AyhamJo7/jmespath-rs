@@ -1,0 +1,1 @@
+invalid-type: In function avg(), invalid type for value: -1, expected one of: ['array-number'], received: "number"

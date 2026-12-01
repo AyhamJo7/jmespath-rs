@@ -1,0 +1,1 @@
+invalid-type: In function keys(), invalid type for value: ['a', 'b', 'c'], expected one of: ['object'], received: "array"

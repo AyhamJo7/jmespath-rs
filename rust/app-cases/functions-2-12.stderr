@@ -1,0 +1,1 @@
+invalid-type: In function max_by(), invalid type for value: True, expected one of: ['number', 'string'], received: "boolean"

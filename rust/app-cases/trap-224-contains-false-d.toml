@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["contains(`false`, 'd')"]
+status.code = 1
+fs.sandbox = true

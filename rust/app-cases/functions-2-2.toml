@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["sort_by(people, &to_number(age_str))"]
+status.code = 0
+fs.sandbox = true

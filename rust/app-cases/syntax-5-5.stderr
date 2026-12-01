@@ -1,0 +1,3 @@
+syntax-error: Unexpected token: foo: Parse error at column 1, token "foo" (UNQUOTED_IDENTIFIER), for expression:
+"*foo"
+  ^

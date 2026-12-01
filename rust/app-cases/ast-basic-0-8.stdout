@@ -1,0 +1,4 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'bad'},
+              {'children': [], 'type': 'field', 'value': 'morebad'},
+              {'children': [], 'type': 'field', 'value': 'morebad'}],
+ 'type': 'subexpression'}

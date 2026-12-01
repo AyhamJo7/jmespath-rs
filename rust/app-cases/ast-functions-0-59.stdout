@@ -1,0 +1,4 @@
+{'children': [{'children': [], 'type': 'literal', 'value': {}},
+              {'children': [], 'type': 'literal', 'value': {}}],
+ 'type': 'function_expression',
+ 'value': 'merge'}

@@ -1,0 +1,4 @@
+{'children': [{'children': [{'children': [], 'type': 'identity'},
+                            {'children': [], 'type': 'identity'}],
+               'type': 'projection'}],
+ 'type': 'multi_select_list'}

@@ -1,0 +1,7 @@
+{'children': [{'children': [{'children': [],
+                             'type': 'field',
+                             'value': 'decimals'},
+                            {'children': [], 'type': 'index', 'value': 2}],
+               'type': 'index_expression'}],
+ 'type': 'function_expression',
+ 'value': 'ceil'}

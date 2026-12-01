@@ -1,0 +1,3 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'numbers'}],
+ 'type': 'function_expression',
+ 'value': 'max'}

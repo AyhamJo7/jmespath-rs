@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", "foo[?name == 'a' || name == 'b' || name == 'c']"]
+status.code = 0
+fs.sandbox = true

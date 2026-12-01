@@ -1,0 +1,3 @@
+syntax-error: invalid token: Parse error at column 7, token "||" (OR), for expression:
+"foo || || foo"
+        ^

@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["foo.badkey.{nokey: nokey, alsonokey: alsonokey}"]
+status.code = 0
+fs.sandbox = true

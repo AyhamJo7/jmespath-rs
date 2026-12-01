@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["starts_with(str, 'S')"]
+status.code = 1
+fs.sandbox = true

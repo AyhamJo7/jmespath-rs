@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["max(array)"]
+status.code = 1
+fs.sandbox = true

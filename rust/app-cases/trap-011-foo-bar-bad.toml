@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["foo.bar.bad"]
+status.code = 0
+fs.sandbox = true

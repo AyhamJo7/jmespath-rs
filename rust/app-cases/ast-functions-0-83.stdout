@@ -1,0 +1,7 @@
+{'children': [{'children': [{'children': [],
+                             'type': 'field',
+                             'value': 'objects'}],
+               'type': 'function_expression',
+               'value': 'values'}],
+ 'type': 'function_expression',
+ 'value': 'sort'}

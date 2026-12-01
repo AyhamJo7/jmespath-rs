@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["map(&foo1.bar, array)"]
+status.code = 0
+fs.sandbox = true

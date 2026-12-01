@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["sort(keys(objects))"]
+status.code = 0
+fs.sandbox = true

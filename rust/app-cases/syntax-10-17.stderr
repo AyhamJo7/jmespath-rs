@@ -1,0 +1,3 @@
+syntax-error: Expecting: colon, got: rbrace: Parse error at column 16, token "}" (RBRACE), for expression:
+"a.{foo: bar, baz}"
+                 ^

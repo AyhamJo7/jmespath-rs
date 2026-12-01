@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["foo[?weight == `33.3`]"]
+status.code = 0
+fs.sandbox = true

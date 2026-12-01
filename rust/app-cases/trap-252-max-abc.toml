@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["max(abc)"]
+status.code = 1
+fs.sandbox = true

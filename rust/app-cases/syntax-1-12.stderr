@@ -1,0 +1,3 @@
+syntax-error: Unexpected token: ]: Parse error at column 1, token "]" (RBRACKET), for expression:
+"a]["
+  ^

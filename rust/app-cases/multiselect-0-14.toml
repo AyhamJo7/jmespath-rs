@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["foo.{a: nested.one.a, b: nested.two.b}"]
+status.code = 0
+fs.sandbox = true

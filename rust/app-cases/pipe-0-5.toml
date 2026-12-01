@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ['{"a": foo.bar, "b": foo.other} | *.baz']
+status.code = 0
+fs.sandbox = true

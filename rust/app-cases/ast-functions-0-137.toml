@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", "not_null(unknown_key, foo.bar, empty_list, str)"]
+status.code = 0
+fs.sandbox = true

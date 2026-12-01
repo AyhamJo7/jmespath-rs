@@ -1,0 +1,4 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'one'},
+              {'children': [], 'type': 'field', 'value': 'boolvalue'}],
+ 'type': 'comparator',
+ 'value': 'lt'}

@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["join('|', decimals[].to_string(@))"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["to_array(objects)"]
+status.code = 0
+fs.sandbox = true

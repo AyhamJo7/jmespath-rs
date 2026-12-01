@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["ceil('string')"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["map(&a, badkey)"]
+status.code = 1
+fs.sandbox = true

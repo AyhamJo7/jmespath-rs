@@ -1,0 +1,9 @@
+{'children': [{'children': [{'children': [{'children': [{'children': [],
+                                                         'type': 'identity'}],
+                                           'type': 'flatten'},
+                                          {'children': [], 'type': 'identity'}],
+                             'type': 'projection'}],
+               'type': 'expref'},
+              {'children': [], 'type': 'field', 'value': 'array'}],
+ 'type': 'function_expression',
+ 'value': 'map'}

@@ -1,0 +1,5 @@
+{'children': [{'children': [{'children': [], 'type': 'field', 'value': 'c'}],
+               'type': 'expref'},
+              {'children': [], 'type': 'field', 'value': 'people'}],
+ 'type': 'function_expression',
+ 'value': 'map'}

@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["{no: no, exist: exist}"]
+status.code = 0
+fs.sandbox = true

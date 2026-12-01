@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["outer.empty_string || outer.foo"]
+status.code = 0
+fs.sandbox = true

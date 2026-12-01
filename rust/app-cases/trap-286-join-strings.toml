@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["join('|', strings)"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,7 @@
+{
+    "bar": {
+        "common": "second",
+        "two": 2
+    },
+    "includeme": true
+}

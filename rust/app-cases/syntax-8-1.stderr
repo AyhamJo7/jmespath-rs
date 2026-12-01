@@ -1,0 +1,3 @@
+syntax-error: syntax error: Parse error at column 3, token ":" (COLON), for expression:
+"[:::]"
+    ^

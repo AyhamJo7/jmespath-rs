@@ -1,0 +1,17 @@
+[
+    {
+        "key": false
+    },
+    {
+        "key": []
+    },
+    {
+        "key": {}
+    },
+    {
+        "key": null
+    },
+    {
+        "notkey": true
+    }
+]

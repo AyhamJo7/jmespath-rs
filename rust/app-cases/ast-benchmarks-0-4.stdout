@@ -1,0 +1,3 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'not_there'},
+              {'children': [], 'type': 'field', 'value': 'b'}],
+ 'type': 'or_expression'}

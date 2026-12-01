@@ -1,0 +1,5 @@
+{'children': [{'children': [{'children': [], 'type': 'identity'},
+                            {'children': [None, None, None], 'type': 'slice'}],
+               'type': 'index_expression'},
+              {'children': [], 'type': 'identity'}],
+ 'type': 'projection'}

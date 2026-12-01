@@ -1,0 +1,1 @@
+invalid-type: In function sort(), invalid type for value: a, expected one of: ['array-string', 'array-number'], received: "str"

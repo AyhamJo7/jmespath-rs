@@ -1,0 +1,9 @@
+{'children': [{'children': [{'children': [], 'type': 'field', 'value': 'two'},
+                            {'children': [], 'type': 'field', 'value': 'one'}],
+               'type': 'comparator',
+               'value': 'lt'},
+              {'children': [{'children': [], 'type': 'field', 'value': 'three'},
+                            {'children': [], 'type': 'field', 'value': 'one'}],
+               'type': 'comparator',
+               'value': 'lt'}],
+ 'type': 'or_expression'}

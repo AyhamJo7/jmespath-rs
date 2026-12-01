@@ -1,0 +1,3 @@
+syntax-error: invalid token: Parse error at column 10, token "]" (RBRACKET), for expression:
+"foo.[abc, ]"
+           ^

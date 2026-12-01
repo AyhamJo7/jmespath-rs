@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", '"VH2&H\\\/"']
+status.code = 0
+fs.sandbox = true

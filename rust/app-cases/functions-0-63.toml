@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["min(numbers)"]
+status.code = 0
+fs.sandbox = true

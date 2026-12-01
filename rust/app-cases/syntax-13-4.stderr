@@ -1,0 +1,3 @@
+syntax-error: Expecting: ['quoted_identifier', 'unquoted_identifier', 'lbracket', 'lbrace'], got: literal: Parse error at column 11, token "literal" (LITERAL), for expression:
+"foo[].name.`"literal"`"
+            ^

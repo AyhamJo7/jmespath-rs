@@ -1,0 +1,11 @@
+{'children': [{'children': [{'children': [{'children': [],
+                                           'type': 'field',
+                                           'value': 'foo1'},
+                                          {'children': [],
+                                           'type': 'field',
+                                           'value': 'bar'}],
+                             'type': 'subexpression'}],
+               'type': 'expref'},
+              {'children': [], 'type': 'field', 'value': 'array'}],
+ 'type': 'function_expression',
+ 'value': 'map'}

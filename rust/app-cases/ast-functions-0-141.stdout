@@ -1,0 +1,8 @@
+{'children': [{'children': [{'children': [],
+                             'type': 'field',
+                             'value': 'numbers'}],
+               'type': 'flatten'},
+              {'children': [{'children': [], 'type': 'current'}],
+               'type': 'function_expression',
+               'value': 'to_string'}],
+ 'type': 'projection'}

@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["sum(array)"]
+status.code = 1
+fs.sandbox = true

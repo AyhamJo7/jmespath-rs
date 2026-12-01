@@ -1,0 +1,3 @@
+syntax-error: Expecting: ['quoted_identifier', 'unquoted_identifier'], got: rbrace: Parse error at column 13, token "}" (RBRACE), for expression:
+"a.{foo: bar, }"
+              ^

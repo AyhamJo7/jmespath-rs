@@ -1,0 +1,3 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'foo'},
+              {'children': [], 'type': 'identity'}],
+ 'type': 'value_projection'}

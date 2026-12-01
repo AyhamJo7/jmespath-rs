@@ -1,0 +1,3 @@
+syntax-error: Quoted identifier not allowed for function names.: Parse error at column 0, token "(" (LPAREN), for expression:
+""foo"(bar)"
+ ^

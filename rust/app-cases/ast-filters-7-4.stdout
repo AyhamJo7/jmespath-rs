@@ -1,0 +1,7 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'foo'},
+              {'children': [], 'type': 'identity'},
+              {'children': [{'children': [], 'type': 'field', 'value': 'key'},
+                            {'children': [], 'type': 'literal', 'value': [0]}],
+               'type': 'comparator',
+               'value': 'eq'}],
+ 'type': 'filter_projection'}

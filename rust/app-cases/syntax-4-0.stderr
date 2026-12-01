@@ -1,0 +1,3 @@
+syntax-error: Invalid function name '@': Parse error at column 0, token "@" (CURRENT), for expression:
+"@(foo)"
+ ^

@@ -1,0 +1,1 @@
+invalid-type: In function max(), invalid type for value: a, expected one of: ['array-number', 'array-string'], received: "str"

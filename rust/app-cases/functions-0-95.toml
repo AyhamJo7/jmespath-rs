@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["join('|', empty_list)"]
+status.code = 0
+fs.sandbox = true

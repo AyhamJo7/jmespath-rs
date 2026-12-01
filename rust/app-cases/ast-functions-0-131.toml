@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", "sort(decimals)"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["avg('abc')"]
+status.code = 1
+fs.sandbox = true

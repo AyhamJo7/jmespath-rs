@@ -1,0 +1,3 @@
+syntax-error: Expecting: star, got: dot: Parse error at column 4, token "." (DOT), for expression:
+"foo[.]"
+     ^

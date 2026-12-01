@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", "sum(numbers)"]
+status.code = 0
+fs.sandbox = true

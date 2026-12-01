@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["min_by(people, &extra)"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,3 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'empty_list'}],
+ 'type': 'function_expression',
+ 'value': 'min'}

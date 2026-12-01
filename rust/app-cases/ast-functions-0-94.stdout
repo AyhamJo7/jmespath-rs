@@ -1,0 +1,11 @@
+{'children': [{'children': [], 'type': 'literal', 'value': '|'},
+              {'children': [{'children': [{'children': [],
+                                           'type': 'field',
+                                           'value': 'decimals'}],
+                             'type': 'flatten'},
+                            {'children': [{'children': [], 'type': 'current'}],
+                             'type': 'function_expression',
+                             'value': 'to_string'}],
+               'type': 'projection'}],
+ 'type': 'function_expression',
+ 'value': 'join'}

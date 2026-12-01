@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["foo[?top.first == top.last]"]
+status.code = 0
+fs.sandbox = true

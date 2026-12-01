@@ -1,0 +1,3 @@
+syntax-error: Expecting: ['quoted_identifier', 'unquoted_identifier', 'lbracket', 'lbrace'], got: or: Parse error at column 4, token "||" (OR), for expression:
+"foo.|| bar"
+     ^

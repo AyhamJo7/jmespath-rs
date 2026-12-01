@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["foo[?((a == `3` && b == `4`)) || b == `2`]"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,4 @@
+{'children': [{'children': [{'children': [], 'type': 'field', 'value': 'bar'}],
+               'type': 'key_val_pair',
+               'value': 'otherkey'}],
+ 'type': 'multi_select_dict'}

@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ['foo[?top == `{"first": "foo", "last": "bar"}`]']
+status.code = 0
+fs.sandbox = true

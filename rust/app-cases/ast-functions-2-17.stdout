@@ -1,0 +1,7 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'people'},
+              {'children': [{'children': [],
+                             'type': 'field',
+                             'value': 'age_str'}],
+               'type': 'expref'}],
+ 'type': 'function_expression',
+ 'value': 'min_by'}

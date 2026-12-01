@@ -1,0 +1,3 @@
+syntax-error: Expecting: ['quoted_identifier', 'unquoted_identifier', 'lbracket', 'lbrace'], got: literal: Parse error at column 4, token "anything" (LITERAL), for expression:
+"bar.`"anything"`"
+     ^

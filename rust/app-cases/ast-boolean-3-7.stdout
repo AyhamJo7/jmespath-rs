@@ -1,0 +1,4 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'emptylist'},
+              {'children': [], 'type': 'field', 'value': 'one'}],
+ 'type': 'comparator',
+ 'value': 'lt'}

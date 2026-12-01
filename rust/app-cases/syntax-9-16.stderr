@@ -1,0 +1,3 @@
+syntax-error: invalid token: Parse error at column 9, token "," (COMMA), for expression:
+"foo.[abc,, def]"
+          ^

@@ -1,0 +1,13 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'foo'},
+              {'children': [{'children': [{'children': [],
+                                           'type': 'field',
+                                           'value': 'noexist'}],
+                             'type': 'key_val_pair',
+                             'value': 'noexist'},
+                            {'children': [{'children': [],
+                                           'type': 'field',
+                                           'value': 'alsonoexist'}],
+                             'type': 'key_val_pair',
+                             'value': 'alsonoexist'}],
+               'type': 'multi_select_dict'}],
+ 'type': 'subexpression'}

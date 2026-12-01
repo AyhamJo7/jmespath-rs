@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["EmptyList && False"]
+status.code = 0
+fs.sandbox = true

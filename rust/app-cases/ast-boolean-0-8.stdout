@@ -1,0 +1,9 @@
+{'children': [{'children': [{'children': [], 'type': 'field', 'value': 'outer'},
+                            {'children': [], 'type': 'field', 'value': 'bad'}],
+               'type': 'subexpression'},
+              {'children': [{'children': [], 'type': 'field', 'value': 'outer'},
+                            {'children': [],
+                             'type': 'field',
+                             'value': 'alsobad'}],
+               'type': 'subexpression'}],
+ 'type': 'or_expression'}

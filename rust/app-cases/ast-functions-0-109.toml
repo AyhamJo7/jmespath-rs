@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", "sum(array[].to_number(@))"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", "min_by(`[]`, &age)"]
+status.code = 0
+fs.sandbox = true

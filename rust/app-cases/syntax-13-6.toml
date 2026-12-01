@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ['foo[*].name.noexist.`"literal"`']
+status.code = 1
+fs.sandbox = true

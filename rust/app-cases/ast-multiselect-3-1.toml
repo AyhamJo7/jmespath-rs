@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", 'foo.{"bar.baz.two": bar.baz[1].two, includeme: includeme}']
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,1 @@
+invalid-type: In function min_by(), invalid type for value: None, expected one of: ['number', 'string'], received: "null"

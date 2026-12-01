@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["bad.morebad.morebad"]
+status.code = 0
+fs.sandbox = true

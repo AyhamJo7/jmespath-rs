@@ -1,0 +1,12 @@
+{'children': [{'children': [{'children': [], 'type': 'field', 'value': 'foo'},
+                            {'children': [{'children': [],
+                                           'type': 'field',
+                                           'value': 'bar'},
+                                          {'children': [], 'type': 'identity'}],
+                             'type': 'projection'}],
+               'type': 'projection'},
+              {'children': [{'children': [], 'type': 'identity'},
+                            {'children': [], 'type': 'index', 'value': 0},
+                            {'children': [], 'type': 'index', 'value': 0}],
+               'type': 'index_expression'}],
+ 'type': 'pipe'}

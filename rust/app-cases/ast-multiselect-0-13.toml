@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", "foo.nested.three.{a: a, c: c.inner.bad.key}"]
+status.code = 0
+fs.sandbox = true

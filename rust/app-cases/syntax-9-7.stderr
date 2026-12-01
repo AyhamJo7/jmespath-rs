@@ -1,0 +1,3 @@
+syntax-error: Expecting: rbracket, got: comma: Parse error at column 5, token "," (COMMA), for expression:
+"foo[0,, 1]"
+      ^

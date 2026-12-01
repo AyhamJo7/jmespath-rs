@@ -1,0 +1,3 @@
+{'children': [{'children': [], 'type': 'literal', 'value': {'a': 'b'}}],
+ 'type': 'function_expression',
+ 'value': 'type'}

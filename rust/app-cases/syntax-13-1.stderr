@@ -1,0 +1,3 @@
+syntax-error: Expecting: ['quoted_identifier', 'unquoted_identifier', 'lbracket', 'lbrace'], got: literal: Parse error at column 17, token "literal" (LITERAL), for expression:
+"bar.baz.noexists.`"literal"`"
+                  ^

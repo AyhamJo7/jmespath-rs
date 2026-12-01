@@ -1,0 +1,11 @@
+{'children': [{'children': [{'children': [{'children': [{'children': [],
+                                                         'type': 'field',
+                                                         'value': 'reservations'}],
+                                           'type': 'flatten'},
+                                          {'children': [],
+                                           'type': 'field',
+                                           'value': 'instances'}],
+                             'type': 'projection'}],
+               'type': 'flatten'},
+              {'children': [], 'type': 'field', 'value': 'bar'}],
+ 'type': 'projection'}

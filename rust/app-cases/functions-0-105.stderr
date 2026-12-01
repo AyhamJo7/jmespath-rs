@@ -1,0 +1,1 @@
+invalid-type: In function starts_with(), invalid type for value: 0, expected one of: ['string'], received: "number"

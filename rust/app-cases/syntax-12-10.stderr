@@ -1,0 +1,3 @@
+syntax-error: Bad jmespath expression: Bad token ["foo:
+foo[?bar==`["foo`bar"]`]
+          ^

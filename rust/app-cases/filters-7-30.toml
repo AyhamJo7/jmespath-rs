@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["foo[?`[1]` != key]"]
+status.code = 0
+fs.sandbox = true

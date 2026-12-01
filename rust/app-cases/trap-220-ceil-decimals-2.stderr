@@ -1,0 +1,1 @@
+invalid-type: In function ceil(), invalid type for value: None, expected one of: ['number'], received: "null"

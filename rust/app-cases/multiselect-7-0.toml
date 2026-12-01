@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["foo.[baz[*].[bar, boo], qux[0]]"]
+status.code = 0
+fs.sandbox = true

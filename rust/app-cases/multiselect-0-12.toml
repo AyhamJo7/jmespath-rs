@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["foo.nested.three.{a: a, cinner: c.inner}"]
+status.code = 0
+fs.sandbox = true

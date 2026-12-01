@@ -1,0 +1,10 @@
+{'children': [{'children': [{'children': [{'children': [],
+                                           'type': 'field',
+                                           'value': 'array'}],
+                             'type': 'flatten'},
+                            {'children': [{'children': [], 'type': 'current'}],
+                             'type': 'function_expression',
+                             'value': 'to_number'}],
+               'type': 'projection'}],
+ 'type': 'function_expression',
+ 'value': 'sum'}

@@ -1,0 +1,1 @@
+invalid-type: In function sort_by(), invalid type for value: {'age': 20, 'age_str': '20', 'bool': True, 'name': 'a', 'extra': 'foo'}, expected one of: ['string', 'number'], received: "boolean"

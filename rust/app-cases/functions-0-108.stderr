@@ -1,0 +1,1 @@
+invalid-type: In function sum(), invalid type for value: a, expected one of: ['array-number'], received: "str"

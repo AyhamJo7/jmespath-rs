@@ -1,0 +1,5 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'foo'},
+              {'children': [{'children': [], 'type': 'field', 'value': 'abc'},
+                            {'children': [], 'type': 'field', 'value': 'def'}],
+               'type': 'multi_select_list'}],
+ 'type': 'subexpression'}

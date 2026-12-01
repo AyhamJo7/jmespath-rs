@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", '"\uD834\uDD1E"']
+status.code = 0
+fs.sandbox = true

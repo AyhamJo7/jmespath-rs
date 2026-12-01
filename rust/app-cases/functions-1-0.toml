@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["foo[].not_null(f, e, d, c, b, a)"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,4 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'str'},
+              {'children': [], 'type': 'literal', 'value': 'St'}],
+ 'type': 'function_expression',
+ 'value': 'starts_with'}

@@ -1,0 +1,12 @@
+{'children': [{'children': [{'children': [{'children': [{'children': [],
+                                                         'type': 'field',
+                                                         'value': 'foo'}],
+                                           'type': 'flatten'},
+                                          {'children': [],
+                                           'type': 'field',
+                                           'value': 'bar'}],
+                             'type': 'projection'}],
+               'type': 'flatten'},
+              {'children': [{'children': [], 'type': 'field', 'value': 'baz'}],
+               'type': 'multi_select_list'}],
+ 'type': 'projection'}

@@ -1,0 +1,5 @@
+bin.name = "jp"
+args = ["--filename", "data.json", "n"]
+status.code = 0
+fs.sandbox = true
+fs.base = "file-arg-long.in"

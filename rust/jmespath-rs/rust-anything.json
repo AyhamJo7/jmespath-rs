@@ -1,0 +1,678 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "jmespath/",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "jmespath-rs",
+  "exports": [
+    {
+      "name": "compile",
+      "file": "jmespath/__init__.py",
+      "line": 7,
+      "params": [
+        {
+          "name": "expression",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "search",
+      "file": "jmespath/__init__.py",
+      "line": 11,
+      "params": [
+        {
+          "name": "expression",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "data",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "comparator",
+      "file": "jmespath/ast.py",
+      "line": 5,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "first",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "second",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "current_node",
+      "file": "jmespath/ast.py",
+      "line": 9,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "expref",
+      "file": "jmespath/ast.py",
+      "line": 13,
+      "params": [
+        {
+          "name": "expression",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "function_expression",
+      "file": "jmespath/ast.py",
+      "line": 17,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "args",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "field",
+      "file": "jmespath/ast.py",
+      "line": 21,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "filter_projection",
+      "file": "jmespath/ast.py",
+      "line": 25,
+      "params": [
+        {
+          "name": "left",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "right",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "comparator",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "flatten",
+      "file": "jmespath/ast.py",
+      "line": 29,
+      "params": [
+        {
+          "name": "node",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "identity",
+      "file": "jmespath/ast.py",
+      "line": 33,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "index",
+      "file": "jmespath/ast.py",
+      "line": 37,
+      "params": [
+        {
+          "name": "index",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "index_expression",
+      "file": "jmespath/ast.py",
+      "line": 41,
+      "params": [
+        {
+          "name": "children",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "key_val_pair",
+      "file": "jmespath/ast.py",
+      "line": 45,
+      "params": [
+        {
+          "name": "key_name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "node",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "literal",
+      "file": "jmespath/ast.py",
+      "line": 49,
+      "params": [
+        {
+          "name": "literal_value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "multi_select_dict",
+      "file": "jmespath/ast.py",
+      "line": 53,
+      "params": [
+        {
+          "name": "nodes",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "multi_select_list",
+      "file": "jmespath/ast.py",
+      "line": 57,
+      "params": [
+        {
+          "name": "nodes",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "or_expression",
+      "file": "jmespath/ast.py",
+      "line": 61,
+      "params": [
+        {
+          "name": "left",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "right",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "and_expression",
+      "file": "jmespath/ast.py",
+      "line": 65,
+      "params": [
+        {
+          "name": "left",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "right",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "not_expression",
+      "file": "jmespath/ast.py",
+      "line": 69,
+      "params": [
+        {
+          "name": "expr",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "pipe",
+      "file": "jmespath/ast.py",
+      "line": 73,
+      "params": [
+        {
+          "name": "left",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "right",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "projection",
+      "file": "jmespath/ast.py",
+      "line": 77,
+      "params": [
+        {
+          "name": "left",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "right",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "subexpression",
+      "file": "jmespath/ast.py",
+      "line": 81,
+      "params": [
+        {
+          "name": "children",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "slice",
+      "file": "jmespath/ast.py",
+      "line": 85,
+      "params": [
+        {
+          "name": "start",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "end",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "step",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "value_projection",
+      "file": "jmespath/ast.py",
+      "line": 89,
+      "params": [
+        {
+          "name": "left",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "right",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "with_str_method",
+      "file": "jmespath/compat.py",
+      "line": 10,
+      "params": [
+        {
+          "name": "cls",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "with_repr_method",
+      "file": "jmespath/compat.py",
+      "line": 14,
+      "params": [
+        {
+          "name": "cls",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "get_methods",
+      "file": "jmespath/compat.py",
+      "line": 17,
+      "reason": "generator: returns a lazy iterator"
+    },
+    {
+      "name": "JMESPathError",
+      "file": "jmespath/exceptions.py",
+      "line": 4,
+      "reason": "class: inherits from ValueError"
+    },
+    {
+      "name": "ParseError",
+      "file": "jmespath/exceptions.py",
+      "line": 9,
+      "reason": "class: decorated with `@with_str_method`, inherits from JMESPathError, public attribute `expression`, public attribute `lex_position`, public attribute `msg`, public attribute `token_type`, public attribute `token_value`, special method `__str__`"
+    },
+    {
+      "name": "IncompleteExpressionError",
+      "file": "jmespath/exceptions.py",
+      "line": 32,
+      "reason": "class: decorated with `@with_str_method`, inherits from ParseError, special method `__str__`"
+    },
+    {
+      "name": "LexerError",
+      "file": "jmespath/exceptions.py",
+      "line": 48,
+      "reason": "class: decorated with `@with_str_method`, inherits from ParseError, public attribute `expression`, public attribute `lexer_position`, public attribute `lexer_value`, public attribute `message`, special method `__str__`"
+    },
+    {
+      "name": "ArityError",
+      "file": "jmespath/exceptions.py",
+      "line": 66,
+      "reason": "class: decorated with `@with_str_method`, inherits from ParseError, public attribute `actual_arity`, public attribute `expected_arity`, public attribute `expression`, public attribute `function_name`, special method `__str__`"
+    },
+    {
+      "name": "VariadictArityError",
+      "file": "jmespath/exceptions.py",
+      "line": 89,
+      "reason": "class: decorated with `@with_str_method`, inherits from ArityError, special method `__str__`"
+    },
+    {
+      "name": "JMESPathTypeError",
+      "file": "jmespath/exceptions.py",
+      "line": 100,
+      "reason": "class: decorated with `@with_str_method`, inherits from JMESPathError, public attribute `actual_type`, public attribute `current_value`, public attribute `expected_types`, public attribute `function_name`, special method `__str__`"
+    },
+    {
+      "name": "EmptyExpressionError",
+      "file": "jmespath/exceptions.py",
+      "line": 115,
+      "reason": "class: inherits from JMESPathError"
+    },
+    {
+      "name": "UnknownFunctionError",
+      "file": "jmespath/exceptions.py",
+      "line": 121,
+      "reason": "class: inherits from JMESPathError"
+    },
+    {
+      "name": "signature",
+      "file": "jmespath/functions.py",
+      "line": 38,
+      "reason": "takes `*args`"
+    },
+    {
+      "name": "FunctionRegistry",
+      "file": "jmespath/functions.py",
+      "line": 45,
+      "reason": "class: inherits from type"
+    },
+    {
+      "name": "Functions",
+      "file": "jmespath/functions.py",
+      "line": 67,
+      "reason": "class: inherits from metaclass=FunctionRegistry, public class attribute `FUNCTION_TABLE`"
+    },
+    {
+      "name": "Lexer",
+      "file": "jmespath/lexer.py",
+      "line": 8,
+      "reason": "class: async or generator method `tokenize`, public class attribute `SIMPLE_TOKENS`, public class attribute `START_IDENTIFIER`, public class attribute `VALID_IDENTIFIER`, public class attribute `VALID_NUMBER`, public class attribute `WHITESPACE`"
+    },
+    {
+      "name": "Parser",
+      "file": "jmespath/parser.py",
+      "line": 35,
+      "reason": "class: `@classmethod` method `purge`, public attribute `tokenizer`, public class attribute `BINDING_POWER`"
+    },
+    {
+      "name": "ParsedResult",
+      "file": "jmespath/parser.py",
+      "line": 509,
+      "reason": "class: decorated with `@with_repr_method`, public attribute `expression`, public attribute `parsed`, special method `__repr__`"
+    },
+    {
+      "name": "Options",
+      "file": "jmespath/visitor.py",
+      "line": 59,
+      "reason": "class: public attribute `custom_functions`, public attribute `dict_cls`"
+    },
+    {
+      "name": "Visitor",
+      "file": "jmespath/visitor.py",
+      "line": 83,
+      "reason": "class: `visit`: takes `**kwargs`"
+    },
+    {
+      "name": "TreeInterpreter",
+      "file": "jmespath/visitor.py",
+      "line": 100,
+      "reason": "class: inherits from Visitor, public class attribute `COMPARATOR_FUNC`, public class attribute `MAP_TYPE`"
+    },
+    {
+      "name": "GraphvizVisitor",
+      "file": "jmespath/visitor.py",
+      "line": 307,
+      "reason": "class: inherits from Visitor"
+    }
+  ]
+}

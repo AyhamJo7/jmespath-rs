@@ -1,0 +1,12 @@
+{'children': [{'children': [{'children': [{'children': [],
+                                           'type': 'field',
+                                           'value': 'people'},
+                                          {'children': [{'children': [],
+                                                         'type': 'field',
+                                                         'value': 'age'}],
+                                           'type': 'expref'}],
+                             'type': 'function_expression',
+                             'value': 'sort_by'}],
+               'type': 'flatten'},
+              {'children': [], 'type': 'field', 'value': 'name'}],
+ 'type': 'projection'}

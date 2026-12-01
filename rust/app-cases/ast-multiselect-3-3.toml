@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["--ast", "foo.[includeme, bar.baz[*].none]"]
+status.code = 0
+fs.sandbox = true

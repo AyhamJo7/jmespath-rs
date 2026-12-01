@@ -1,0 +1,14 @@
+[
+    {
+        "bar": "one"
+    },
+    {
+        "bar": "two"
+    },
+    {
+        "bar": "three"
+    },
+    {
+        "notbar": "four"
+    }
+]

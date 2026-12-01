@@ -1,0 +1,5 @@
+{'children': [{'children': [], 'type': 'identity'},
+              {'children': [{'children': [], 'type': 'field', 'value': 'sub1'},
+                            {'children': [], 'type': 'field', 'value': 'foo'}],
+               'type': 'subexpression'}],
+ 'type': 'value_projection'}

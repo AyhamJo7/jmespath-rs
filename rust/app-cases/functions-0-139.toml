@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["not_null(all, expressions, are_null)"]
+status.code = 0
+fs.sandbox = true

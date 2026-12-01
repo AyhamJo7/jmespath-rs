@@ -1,0 +1,6 @@
+{'children': [{'children': [], 'type': 'field', 'value': 'True'},
+              {'children': [{'children': [],
+                             'type': 'field',
+                             'value': 'EmptyList'}],
+               'type': 'not_expression'}],
+ 'type': 'and_expression'}

@@ -1,0 +1,3 @@
+syntax-error: Expecting: star, got: unquoted_identifier: Parse error at column 4, token "abc" (UNQUOTED_IDENTIFIER), for expression:
+"foo[abc, ]"
+     ^

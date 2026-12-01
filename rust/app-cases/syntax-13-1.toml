@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ['bar.baz.noexists.`"literal"`']
+status.code = 1
+fs.sandbox = true

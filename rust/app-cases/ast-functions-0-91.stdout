@@ -1,0 +1,4 @@
+{'children': [{'children': [], 'type': 'literal', 'value': '|'},
+              {'children': [], 'type': 'field', 'value': 'strings'}],
+ 'type': 'function_expression',
+ 'value': 'join'}

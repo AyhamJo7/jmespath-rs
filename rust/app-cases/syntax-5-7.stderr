@@ -1,0 +1,3 @@
+syntax-error: Unexpected token: bar: Parse error at column 6, token "bar" (UNQUOTED_IDENTIFIER), for expression:
+"foo[*]bar"
+       ^

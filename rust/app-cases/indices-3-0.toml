@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["reservations[].instances[].foo"]
+status.code = 0
+fs.sandbox = true

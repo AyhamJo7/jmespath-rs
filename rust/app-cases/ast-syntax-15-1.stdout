@@ -1,0 +1,12 @@
+{'children': [{'children': [{'children': [{'children': [{'children': [],
+                                                         'type': 'identity'},
+                                                        {'children': [],
+                                                         'type': 'identity'}],
+                                           'type': 'value_projection'}],
+                             'type': 'flatten'},
+                            {'children': [], 'type': 'identity'}],
+               'type': 'projection'},
+              {'children': [{'children': [], 'type': 'identity'},
+                            {'children': [], 'type': 'identity'}],
+               'type': 'projection'}],
+ 'type': 'or_expression'}
