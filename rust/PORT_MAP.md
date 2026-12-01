@@ -20,9 +20,9 @@ In the order `analyze` suggests.
 
 | Unit | Status | Lines | Exports | Readiness |
 | --- | --- | ---: | ---: | ---: |
-| `rust/inputs/` | ready | 86 | 3 | 93 |
-| `rust/tools/` | ready | 71 | 3 | 79 |
+| `rust/inputs/` | ready | 93 | 3 | 93 |
 | `perf/` | ready | 137 | 3 | 88 |
+| `rust/tools/` | ready | 131 | 6 | 76 |
 | `bin/` | caution | 46 | 1 | 97 |
 | `rust/` | ready | 11 | 0 | 100 |
 | `rust/tools/jp-compliance/` | ready | 10 | 0 | 100 |
