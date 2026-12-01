@@ -1,0 +1,1 @@
+{"given": {"a": 1}, "cases": [{"expression": "a", "result": 2, "bench": "full"}]}

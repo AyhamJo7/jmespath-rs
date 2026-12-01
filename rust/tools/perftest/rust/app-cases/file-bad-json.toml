@@ -1,0 +1,5 @@
+bin.name = "perftest"
+args = ["-f", "bad.json"]
+status.code = 1
+fs.sandbox = true
+fs.base = "file-bad-json.in"

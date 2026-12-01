@@ -7,6 +7,7 @@
 #![forbid(unsafe_code)]
 
 pub mod api;
+pub mod argparse;
 pub mod cli;
 pub mod errors;
 mod fmt;

@@ -1,0 +1,28 @@
+{
+  "schema": "rust-anything/app-cases@1",
+  "name": "jp-compliance",
+  "run": [
+    "python3",
+    "run_original.py"
+  ],
+  "normalizers": {
+    "traceback": "Traceback \\(most recent call last\\):\\n(?:  [^\\n]*\\n)*"
+  },
+  "timeout_secs": 30,
+  "recorded": [
+    "list",
+    "list-long",
+    "help",
+    "help-short",
+    "no-match",
+    "no-match-two",
+    "bad-spec",
+    "bad-spec-third",
+    "exe-missing-value",
+    "tests-missing-value",
+    "unknown-option",
+    "no-exe",
+    "list-with-tests",
+    "prefix-option"
+  ]
+}

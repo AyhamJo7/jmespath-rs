@@ -1,0 +1,5 @@
+bin.name = "perftest"
+args = ["-f", "basic.json"]
+status.code = 1
+fs.sandbox = true
+fs.base = "file-basic.in"

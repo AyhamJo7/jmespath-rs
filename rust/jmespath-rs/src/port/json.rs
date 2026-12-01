@@ -428,6 +428,43 @@ pub fn dumps_compact(v: &Value) -> String {
     out
 }
 
+/// `json.dumps(value)` with its defaults: `ensure_ascii=True`, separators `', '` and `': '`.
+pub fn dumps_default(v: &Value) -> Result<String, Error> {
+    let mut out = String::new();
+    default(&mut out, v)?;
+    Ok(out)
+}
+
+fn default(out: &mut String, v: &Value) -> Result<(), Error> {
+    match v {
+        Value::List(items) => {
+            out.push('[');
+            for (i, item) in items.iter().enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                default(out, item)?;
+            }
+            out.push(']');
+        }
+        Value::Dict(map) => {
+            out.push('{');
+            for (i, (k, item)) in map.iter().enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                ascii_str(out, k);
+                out.push_str(": ");
+                default(out, item)?;
+            }
+            out.push('}');
+        }
+        Value::Expref(_) => return Err(not_serializable(v)),
+        other => compact(out, other),
+    }
+    Ok(())
+}
+
 fn ascii_str(out: &mut String, s: &str) {
     out.push('"');
     for c in s.chars() {

@@ -1,0 +1,16 @@
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: simple field
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: simple subexpression
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: deep field selection no match
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: deep field selection
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: simple or
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: deep ands
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: deep ors
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: lots of summing
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: lots of function application
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: lots of multi list
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: field 50
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: pipe 50
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: index 50
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: long raw string literal
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: deep projection 104
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: filter projection

@@ -1,0 +1,2 @@
+usage: perftest.py [-h] [-f FILENAME]
+perftest.py: error: unrecognized arguments: --nope

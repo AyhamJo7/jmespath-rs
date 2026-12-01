@@ -1,0 +1,14 @@
+{"name": "list", "args": ["-l"]}
+{"name": "list-long", "args": ["--list"]}
+{"name": "help", "args": ["--help"]}
+{"name": "help-short", "args": ["-h"]}
+{"name": "no-match", "args": ["-t", "nope"]}
+{"name": "no-match-two", "args": ["-t", "nope", "nope,1", "nope,1,2", "a,b,c,d"]}
+{"name": "bad-spec", "args": ["-t", "basic,x"]}
+{"name": "bad-spec-third", "args": ["-t", "basic,1,y"]}
+{"name": "exe-missing-value", "args": ["-e"]}
+{"name": "tests-missing-value", "args": ["-t"]}
+{"name": "unknown-option", "args": ["--nope"]}
+{"name": "no-exe", "args": []}
+{"name": "list-with-tests", "args": ["-l", "-t", "nope"]}
+{"name": "prefix-option", "args": ["--li"]}

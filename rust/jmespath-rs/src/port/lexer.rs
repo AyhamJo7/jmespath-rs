@@ -19,6 +19,8 @@ pub struct Token {
 /// A `LexerError` before the parser fills in the expression.
 pub struct LexError {
     pub position: usize,
+    /// `lexer_value`: what the original names as the bad token.
+    pub value: String,
     pub message: String,
 }
 
@@ -71,8 +73,12 @@ fn str_token(kind: &'static str, value: &str, start: usize, end: usize) -> Token
     }
 }
 
-fn lex_error(position: usize, message: String) -> Failure {
-    Failure::Lex(LexError { position, message })
+fn lex_error(position: usize, value: String, message: String) -> Failure {
+    Failure::Lex(LexError {
+        position,
+        value,
+        message,
+    })
 }
 
 impl Lexer<'_> {
@@ -110,7 +116,12 @@ impl Lexer<'_> {
                 self.next();
             }
             let Some(c) = self.current else {
-                return Err(lex_error(start, format!("Unclosed {delimiter} delimiter")));
+                let rest: String = self.chars[start..].iter().collect();
+                return Err(lex_error(
+                    start,
+                    rest,
+                    format!("Unclosed {delimiter} delimiter"),
+                ));
             };
             buff.push(c);
             self.next();
@@ -128,7 +139,10 @@ impl Lexer<'_> {
                 let quoted = format!("\"{}\"", lexeme.trim_start_matches(py_isspace));
                 match json::loads(&quoted) {
                     Ok(v) => v,
-                    Err(_) => return Err(lex_error(start, format!("Bad token {lexeme}"))),
+                    Err(_) => {
+                        let rest: String = self.chars[start..].iter().collect();
+                        return Err(lex_error(start, rest, format!("Bad token {lexeme}")));
+                    }
                 }
             }
         };
@@ -153,7 +167,7 @@ impl Lexer<'_> {
             }),
             Err(e) => {
                 let message = e.message.split(':').next().unwrap_or("").to_string();
-                Err(lex_error(start, message))
+                Err(lex_error(start, lexeme, message))
             }
         }
     }
@@ -251,7 +265,11 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
             let start = lx.position;
             let buff = lx.consume_number();
             if c == '-' && buff.chars().count() == 1 {
-                return Err(lex_error(start, format!("Unknown token '{buff}'")));
+                return Err(lex_error(
+                    start,
+                    buff.clone(),
+                    format!("Unknown token '{buff}'"),
+                ));
             }
             // INFALLIBLE: `buff` is an optional `-` and one or more ASCII digits.
             let n = BigInt::from_str(&buff).unwrap_or_default();
@@ -280,10 +298,14 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
                 } else {
                     lx.position - 1
                 };
-                return Err(lex_error(position, "Unknown token '='".into()));
+                return Err(lex_error(position, "=".into(), "Unknown token '='".into()));
             }
         } else {
-            return Err(lex_error(lx.position, format!("Unknown token {c}")));
+            return Err(lex_error(
+                lx.position,
+                c.to_string(),
+                format!("Unknown token {c}"),
+            ));
         }
     }
     tokens.push(str_token("eof", "", length, length));
@@ -293,11 +315,14 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
 /// `str(LexerError)` once the parser has set the expression.
 pub fn lexer_error(e: &LexError, expression: &str) -> Error {
     let underline = format!("{}^", " ".repeat(e.position));
-    Error::new(
+    let mut error = Error::new(
         Kind::LexerError,
         format!(
             "Bad jmespath expression: {}:\n{}\n{}",
             e.message, expression, underline
         ),
-    )
+    );
+    error.lex_position = Some(e.position);
+    error.token_value = Some(e.value.clone());
+    error
 }

@@ -1,0 +1,3 @@
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: a.b
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: parse only
+lex_time:[..], parse_time:[..], search_time:[..] combined_time:[..] name: [0]

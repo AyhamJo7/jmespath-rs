@@ -1,0 +1,4 @@
+bin.name = "perftest"
+args = []
+status.code = 0
+fs.sandbox = true

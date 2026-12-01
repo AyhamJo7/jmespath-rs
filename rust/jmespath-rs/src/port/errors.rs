@@ -19,12 +19,17 @@ pub enum Kind {
     IsADirectoryError,
     PermissionError,
     UnicodeDecodeError,
+    KeyError,
+    RuntimeError,
 }
 
 #[derive(Clone, Debug)]
 pub struct Error {
     pub kind: Kind,
     pub message: String,
+    /// A `LexerError`'s `lex_position` and `token_value`.
+    pub lex_position: Option<usize>,
+    pub token_value: Option<String>,
 }
 
 impl Error {
@@ -32,6 +37,8 @@ impl Error {
         Self {
             kind,
             message: message.into(),
+            lex_position: None,
+            token_value: None,
         }
     }
 
@@ -67,6 +74,8 @@ impl Error {
             Kind::IsADirectoryError => "IsADirectoryError",
             Kind::PermissionError => "PermissionError",
             Kind::UnicodeDecodeError => "UnicodeDecodeError",
+            Kind::KeyError => "KeyError",
+            Kind::RuntimeError => "RuntimeError",
         }
     }
 

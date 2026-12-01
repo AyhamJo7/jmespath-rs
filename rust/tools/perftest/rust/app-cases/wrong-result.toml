@@ -1,0 +1,5 @@
+bin.name = "perftest"
+args = ["-f", "wrong.json"]
+status.code = 1
+fs.sandbox = true
+fs.base = "wrong-result.in"

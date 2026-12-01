@@ -1,0 +1,5 @@
+bin.name = "perftest"
+args = ["-f", "boolean.json"]
+status.code = 1
+fs.sandbox = true
+fs.base = "not-bench.in"

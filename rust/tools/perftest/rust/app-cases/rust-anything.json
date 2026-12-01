@@ -1,0 +1,25 @@
+{
+  "schema": "rust-anything/app-cases@1",
+  "name": "perftest",
+  "run": [
+    "python3",
+    "run_original.py"
+  ],
+  "normalizers": {
+    "timing": "\\s*[0-9]+\\.[0-9]{5}us",
+    "traceback": "Traceback \\(most recent call last\\):\\n(?:  [^\\n]*\\n)*"
+  },
+  "timeout_secs": 180,
+  "recorded": [
+    "default",
+    "help",
+    "file-basic",
+    "file-list",
+    "file-missing",
+    "file-bad-json",
+    "not-bench",
+    "wrong-result",
+    "unknown-option",
+    "missing-value"
+  ]
+}

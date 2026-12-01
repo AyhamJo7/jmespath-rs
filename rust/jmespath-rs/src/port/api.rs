@@ -125,9 +125,54 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Error> {
     })
 }
 
+/// `Functions().call_function(name, args)`: a built-in function on values already evaluated.
+pub fn call_function(name: &str, args: &[Value]) -> Result<Value, Error> {
+    super::functions::call(name, args, &Interpreter { custom: None })
+}
+
+/// `int(text)` for a string, as Python parses it.
+pub fn py_int(text: &str) -> Option<num_bigint::BigInt> {
+    super::functions::py_int(text)
+}
+
+/// `repr(value)`.
+pub fn py_repr(value: &Value) -> String {
+    repr(value, false)
+}
+
+/// `str(value)`, as `%s` formats it.
+pub fn py_str(value: &Value) -> String {
+    str_of(value)
+}
+
+/// `value[key]` for a string key, with Python's errors: `KeyError` for a missing key, `TypeError`
+/// for a value that is not a dict.
+pub fn subscript<'a>(value: &'a Value, key: &str) -> Result<&'a Value, Error> {
+    match value {
+        Value::Dict(d) => d
+            .get(key)
+            .ok_or_else(|| Error::new(ErrorKind::KeyError, super::fmt::str_repr(key))),
+        Value::List(_) => Err(Error::type_error(
+            "list indices must be integers or slices, not str",
+        )),
+        Value::Str(_) => Err(Error::type_error(
+            "string indices must be integers, not 'str'",
+        )),
+        other => Err(Error::type_error(format!(
+            "'{}' object is not subscriptable",
+            other.type_name()
+        ))),
+    }
+}
+
 /// `json.loads(text)` as `jp.py` reads its input.
 pub fn loads(text: &str) -> Result<Value, Error> {
     super::json::loads(text)
+}
+
+/// `json.dumps(value)` with its default arguments.
+pub fn dumps_default(value: &Value) -> Result<String, Error> {
+    super::json::dumps_default(value)
 }
 
 /// `json.dumps(value, indent=4, ensure_ascii=False)` as `jp.py` prints a result.

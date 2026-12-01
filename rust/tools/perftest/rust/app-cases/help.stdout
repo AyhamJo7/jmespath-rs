@@ -1,0 +1,5 @@
+usage: perftest.py [-h] [-f FILENAME]
+
+options:
+  -h, --help            show this help message and exit
+  -f FILENAME, --filename FILENAME

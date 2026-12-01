@@ -45,3 +45,60 @@ Decision: the CLI is proven by `app replay` (the 917 compliance cases through `j
 `--ast` case per distinct valid expression, file, error and argparse paths, and rust-anything's
 traps); the library by the unit recordings (`record`, `diff`, `gate`). The lift is done when
 `app replay` passes with the Python files moved aside.
+
+## ADR-006: The library's Rust API
+Status: accepted (2026-12-01)
+Context: Python callers use `jmespath.compile`, `search`, `Options(dict_cls, custom_functions)`,
+`Parser` (with a 512-entry cache, `purge`), `ParsedResult` (`search`, `_render_dot_file`, `repr`),
+`Lexer().tokenize` and `Functions` subclasses registered with `@signature`.
+Decision: `jmespath_rs::port::api` offers each: `compile`, `search`, `Parser` (cache per thread,
+`purge`, `MAX_SIZE`), `ParsedResult`, `tokenize` (tokens with `start`/`end` as the original
+computes them), `Options { custom_functions }` with a `Functions` registry whose entries carry a
+signature checked like a built-in's, and `render_dot` (GraphvizVisitor, including its failure on
+a slice node). `dict_cls` has no counterpart: every object keeps insertion order, as
+`OrderedDict` does.
+Consequences: the cache is per thread instead of shared; Python's test of it only checks that
+concurrent parsing raises nothing.
+
+## ADR-007: `bin/jp-compliance` runs the tests it means to run
+Status: accepted (2026-12-01)
+Context: on Python 3 the original crashes on the first test it runs: it writes a `str` to the
+child's binary stdin (`TypeError: a bytes-like object is required, not 'str'`). `-l`, `-h`, the
+argument errors and an empty selection work.
+Decision: the Rust `jp-compliance` sends the JSON as text and reads the child's output as text,
+which is what the script does on the Python 2 it was written for; everything else is ported as
+written (the `KeyError: 'error'` on a benchmark case without a result included).
+Consequences: `app record` covers the paths that work on Python 3 (14 cases in
+`rust/tools/jp-compliance/`). The run path is checked against the original with only those two
+lines fixed (`jp-compliance-patched.py`): same stdout, last stderr line and exit code, against the
+Rust `jp` and the original `jp.py`.
+
+## ADR-008: `perf/perftest.py`
+Status: accepted (2026-12-01)
+Decision: ported as the `perftest` binary with the same loops, output format and errors. Its
+recording (`rust/tools/perftest/`) normalizes the timings (`\s*[0-9]+\.[0-9]{5}us`) and the
+traceback frames.
+
+## ADR-009: The scripts
+Status: accepted (2026-12-01)
+Decision: `scripts/astrender` and `scripts/abnfstress` are the `astrender` and `abnfstress`
+binaries. `astrender` looks for `dot` on `PATH` (the original runs a `type` program, which Linux
+does not have, so it fails there before doing anything); `abnfstress` prints the error and the
+expression and exits 1 where the original stops in `pdb`. Not ported: `scripts/release`,
+`scripts/bumpversion` and `scripts/sync-tests` version, tag and publish the Python package and
+copy a git submodule; a Rust crate is versioned and published with cargo.
+Consequences: `astrender` was checked against the original with fake `type`, `dot` and
+`xdg-open` programs (same saved file, same errors); neither tool could run for real here
+(no Graphviz, no `abnfgen`).
+
+## ADR-010: Python's semantics the port keeps
+Status: accepted (2026-12-01)
+Decision: unbounded ints, int/float comparisons exact, CPython 3.12's `sum` (Neumaier
+compensation), `float.__repr__`, `str.isprintable` from the Unicode tables of the
+`unicode-general-category` crate (newer than Python 3.12's Unicode 15: only characters assigned
+since then can print differently), `json` with CPython's messages, `pprint` at width 80, argparse
+3.12. A lone surrogate from a `\uD800` escape becomes U+FFFD (a Rust `String` cannot hold one).
+`extra/test_hypothesis.py` is `tests/properties.rs` with a seeded generator instead of
+hypothesis (not installed here); `test_can_max_datetimes` and
+`test_can_handle_decimals_as_numeric_type` pass Python objects with no JSON form and are not
+ported.

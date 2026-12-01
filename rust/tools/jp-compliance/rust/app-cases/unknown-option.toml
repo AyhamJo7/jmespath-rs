@@ -1,0 +1,4 @@
+bin.name = "jp-compliance"
+args = ["--nope"]
+status.code = 2
+fs.sandbox = true

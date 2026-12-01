@@ -1,0 +1,4 @@
+bin.name = "perftest"
+args = ["-f", "nope.json"]
+status.code = 1
+fs.sandbox = true

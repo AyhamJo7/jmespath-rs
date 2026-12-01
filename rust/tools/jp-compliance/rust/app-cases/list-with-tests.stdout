@@ -1,0 +1,19 @@
+Available test types:
+
+slice
+wildcard
+benchmarks
+pipe
+unicode
+multiselect
+basic
+filters
+boolean
+escape
+literal
+syntax
+functions
+indices
+identifiers
+current
+

@@ -1,0 +1,64 @@
+{
+  "schema": "rust-anything-cases/1",
+  "original": {
+    "runtime": "python3 Python 3.12.3"
+  },
+  "cases": {
+    "bad-spec": {
+      "digest": "dff9118130dd941a275d22484d62ffc8fdd529dd3122a1609c7629e58164ebff",
+      "wild": []
+    },
+    "bad-spec-third": {
+      "digest": "4730f86581464e0e8407ebfb3e8441c62a5284cd9f1a3d8aa0ce7cf4926e2a57",
+      "wild": []
+    },
+    "exe-missing-value": {
+      "digest": "a31ee4b911b3724a232110b841ee72dbe07fb221467afaf31773a5663b1a7642",
+      "wild": []
+    },
+    "help": {
+      "digest": "f880de14d70c5475a237e7cdce5d6472c7a42fb0939f5fda4f6dac715491aa4f",
+      "wild": []
+    },
+    "help-short": {
+      "digest": "4cd7b7ae4c3160c392094b69e4668d7c04be0c4c4882c20898c51a79107aa8e3",
+      "wild": []
+    },
+    "list": {
+      "digest": "33bde883f362c8d9545a0f74e322339f4b5af3c32f087eb7cd744b8344bbbdaa",
+      "wild": []
+    },
+    "list-long": {
+      "digest": "f11b1722e7bf2223b32564ab9e5d5367e3ae750801adf80110eb82afedff22b3",
+      "wild": []
+    },
+    "list-with-tests": {
+      "digest": "461859822b992a4881de576057c324e325434a239fdf1399963ceee58d454120",
+      "wild": []
+    },
+    "no-exe": {
+      "digest": "e8fc61bbc7fc0ae05dea253abb966641816a7343fcc631399dfb938e15e0fedc",
+      "wild": []
+    },
+    "no-match": {
+      "digest": "c796e66abe5d07c7b2b194e9398f93a278220d1e4d2a1974d3a6d9d7e1a647ef",
+      "wild": []
+    },
+    "no-match-two": {
+      "digest": "57267477a9da1c22221f23a00978613087e3c3d9a57a6d3b16e890cb0ac5e338",
+      "wild": []
+    },
+    "prefix-option": {
+      "digest": "2d647553cddb4f06b126204250a5284c0d0e9845d4934aaa387b52e93139602d",
+      "wild": []
+    },
+    "tests-missing-value": {
+      "digest": "008ad165a524e0a05a40542f2984b36b92fbce4d660e7e6ff0a046b722d8092e",
+      "wild": []
+    },
+    "unknown-option": {
+      "digest": "aa2103ba1b25812e2249d248ae94dfb73f0dae9e3e9c269d73df261131cc3bed",
+      "wild": []
+    }
+  }
+}

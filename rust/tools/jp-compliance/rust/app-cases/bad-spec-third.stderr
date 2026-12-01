@@ -1,0 +1,46 @@
+usage: JMESPath compliance test runner.
+
+This is a test runner that will run the JMESPath compliance tests against a
+JMESPath executable.
+
+Compliance tests are broken down into three components:
+
+    * The filename that contains the test.  These are grouped by feature.  The
+    * test group within the file. A test group can have multiple tests.  The
+    * test case number.  This is an individual test.
+
+If "-t/--tests" is not provided then all compliance tests are run.
+You can specify which tests to run using the "-t/--tests" argument.
+Each test is specified as a comma separated list consisting of
+"category,group_number,test_number".  The group number and test number
+are optional.  If no test number if provided all tests within the group
+are run.  If no group number is given, all tests in that category
+are run.  To see a list of categories use the "-l/--list" option.
+Multiple comma separates values are space separated.
+
+When a test failure occurs, the category, group number, and test number are
+displayed in the failure message.  This allows you to quickly rerun a specific
+test.
+
+Examples
+========
+
+These examples show how to run the compliance tests against the "jp"
+executable.
+
+Run all the basic tests::
+
+    jp-compliance -e jp -t basic
+
+Run all the basic tests in group 1::
+
+    jp-compliance -e jp -t basic,1
+
+Run the filter and function tests::
+
+    jp-compliance -e jp -t filters functions
+
+Run the filter and function tests in group 1::
+
+    jp-compliance -e jp -t filters,1 functions,1
+jp-compliance: error: argument -t/--tests: invalid test_spec value: 'basic,1,y'
