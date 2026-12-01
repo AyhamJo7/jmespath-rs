@@ -27,7 +27,10 @@ fn is_ws(c: char) -> bool {
 }
 
 struct Scanner<'a> {
+    /// One `char` per code point (U+FFFD for a lone surrogate), for the scanner's decisions.
     s: &'a [char],
+    /// The code points, for the strings it builds.
+    p: &'a [u32],
 }
 
 enum Scan {
@@ -182,10 +185,7 @@ impl Scanner<'_> {
                                 end += 6;
                             }
                         }
-                        // A lone surrogate is a valid Python str but not a Rust one.
-                        out.push(
-                            char::from_u32(uni).unwrap_or_else(|| super::surrogate::to_char(uni)),
-                        );
+                        super::surrogate::push(&mut out, uni);
                     } else {
                         return Err(decode_error("Invalid \\escape", self.s, end));
                     }
@@ -193,8 +193,8 @@ impl Scanner<'_> {
                 c if (c as u32) < 0x20 => {
                     return Err(decode_error("Invalid control character at", self.s, end));
                 }
-                c => {
-                    out.push(c);
+                _ => {
+                    super::surrogate::push(&mut out, self.p[end]);
                     end += 1;
                 }
             }
@@ -304,7 +304,7 @@ impl Scanner<'_> {
 
 /// `json.loads(text)`.
 pub fn loads(text: &str) -> Result<Value, Error> {
-    let chars: Vec<char> = text.chars().collect();
+    let (chars, points) = super::surrogate::split(text);
     if chars.first() == Some(&'\u{feff}') {
         return Err(decode_error(
             "Unexpected UTF-8 BOM (decode using utf-8-sig)",
@@ -312,7 +312,10 @@ pub fn loads(text: &str) -> Result<Value, Error> {
             0,
         ));
     }
-    let scanner = Scanner { s: &chars };
+    let scanner = Scanner {
+        s: &chars,
+        p: &points,
+    };
     let start = scanner.skip_ws(0);
     match scanner.scan_once(start)? {
         Scan::Stop(at) => Err(decode_error("Expecting value", &chars, at)),
@@ -418,7 +421,7 @@ fn pretty(out: &mut String, v: &Value, level: usize) -> Result<(), Error> {
             newline(out, level);
             out.push('}');
         }
-        Value::Expref(_) => return Err(not_serializable(v)),
+        Value::Expref(_) | Value::Foreign(_) => return Err(not_serializable(v)),
     }
     Ok(())
 }
@@ -461,7 +464,7 @@ fn default(out: &mut String, v: &Value) -> Result<(), Error> {
             }
             out.push('}');
         }
-        Value::Expref(_) => return Err(not_serializable(v)),
+        Value::Expref(_) | Value::Foreign(_) => return Err(not_serializable(v)),
         other => compact(out, other),
     }
     Ok(())
@@ -469,7 +472,11 @@ fn default(out: &mut String, v: &Value) -> Result<(), Error> {
 
 fn ascii_str(out: &mut String, s: &str) {
     out.push('"');
-    for c in s.chars() {
+    for cp in super::surrogate::points(s) {
+        let Some(c) = char::from_u32(cp) else {
+            let _ = write!(out, "\\u{cp:04x}");
+            continue;
+        };
         match c {
             '\\' => out.push_str("\\\\"),
             '"' => out.push_str("\\\""),
@@ -479,9 +486,6 @@ fn ascii_str(out: &mut String, s: &str) {
             '\r' => out.push_str("\\r"),
             '\t' => out.push_str("\\t"),
             ' '..='~' => out.push(c),
-            c if super::surrogate::of(c).is_some() => {
-                let _ = write!(out, "\\u{:04x}", super::surrogate::code_point(c));
-            }
             c => {
                 let mut units = [0u16; 2];
                 for unit in c.encode_utf16(&mut units) {
@@ -526,6 +530,8 @@ fn compact(out: &mut String, v: &Value) {
         }
         // `default=str`: the object's `str()`, written as a JSON string.
         Value::Expref(_) => ascii_str(out, EXPREF_REPR),
+        // `default=str`.
+        Value::Foreign(f) => ascii_str(out, &f.str()),
     }
 }
 

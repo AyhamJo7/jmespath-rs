@@ -6,6 +6,7 @@ use num_bigint::BigInt;
 
 use super::errors::{Error, Kind};
 use super::json;
+use super::surrogate;
 use super::value::Value;
 
 #[derive(Clone, Debug)]
@@ -35,7 +36,10 @@ pub fn py_isspace(c: char) -> bool {
 }
 
 struct Lexer<'a> {
+    /// One `char` per code point (U+FFFD for a lone surrogate), for the lexer's decisions.
     chars: &'a [char],
+    /// The code points, for the text it keeps.
+    points: &'a [u32],
     position: usize,
     current: Option<char>,
 }
@@ -115,15 +119,15 @@ impl Lexer<'_> {
                 buff.push('\\');
                 self.next();
             }
-            let Some(c) = self.current else {
-                let rest: String = self.chars[start..].iter().collect();
+            if self.current.is_none() {
+                let rest = surrogate::encode(&self.points[start..]);
                 return Err(lex_error(
                     start,
                     rest,
                     format!("Unclosed {delimiter} delimiter"),
                 ));
             };
-            buff.push(c);
+            surrogate::push(&mut buff, self.points[self.position]);
             self.next();
         }
         self.next();
@@ -140,7 +144,7 @@ impl Lexer<'_> {
                 match json::loads(&quoted) {
                     Ok(v) => v,
                     Err(_) => {
-                        let rest: String = self.chars[start..].iter().collect();
+                        let rest = surrogate::encode(&self.points[start..]);
                         return Err(lex_error(start, rest, format!("Bad token {lexeme}")));
                     }
                 }
@@ -210,10 +214,11 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
     if expression.is_empty() {
         return Err(Failure::Empty);
     }
-    let chars: Vec<char> = expression.chars().collect();
+    let (chars, points) = surrogate::split(expression);
     let length = chars.len();
     let mut lx = Lexer {
         chars: &chars,
+        points: &points,
         position: 0,
         current: Some(chars[0]),
     };
@@ -301,9 +306,10 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
                 return Err(lex_error(position, "=".into(), "Unknown token '='".into()));
             }
         } else {
+            let c = surrogate::encode(&points[lx.position..=lx.position]);
             return Err(lex_error(
                 lx.position,
-                c.to_string(),
+                c.clone(),
                 format!("Unknown token {c}"),
             ));
         }

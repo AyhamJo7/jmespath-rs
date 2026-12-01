@@ -1,5 +1,6 @@
 //! Values as the Python package holds them: `None`, `bool`, `int` (unbounded), `float`, `str`,
-//! `list`, `dict` (insertion ordered) and the `_Expression` object an `&expr` evaluates to.
+//! `list`, `dict` (insertion ordered), the `_Expression` object an `&expr` evaluates to, and any
+//! other Python object a caller passes in (`Foreign`).
 
 use std::cmp::Ordering;
 use std::rc::Rc;
@@ -13,6 +14,44 @@ use super::parser::Node;
 
 pub type Dict = IndexMap<String, Value>;
 
+/// A Python object with no JSON form that a caller passes to `search` (a `datetime`, a
+/// `Decimal`, a class of their own). Python's jmespath asks such an object only these things;
+/// the defaults are what a plain Python object answers.
+pub trait Foreign: std::fmt::Debug {
+    /// `type(x).__name__`: what function type checks and their errors name.
+    fn type_name(&self) -> &str;
+    /// `str(x)`: what `to_string` writes (`json.dumps(..., default=str)`).
+    fn str(&self) -> String;
+    /// `repr(x)`.
+    fn repr(&self) -> String {
+        format!("<{} object>", self.type_name())
+    }
+    /// `isinstance(x, numbers.Number)`: comparators order it against numbers.
+    fn is_number(&self) -> bool {
+        false
+    }
+    /// `x == other` (a plain object is equal only to itself, which `py_eq` checks first).
+    fn eq(&self, _other: &Value) -> bool {
+        false
+    }
+    /// The order of `x` and `other` for `<`, `<=`, `>`, `>=`; `None` raises Python's
+    /// `TypeError`.
+    fn partial_cmp(&self, _other: &Value) -> Option<Ordering> {
+        None
+    }
+    /// `bool(x)`.
+    fn truthy(&self) -> bool {
+        true
+    }
+    /// `to_number(x)`: `int(x)`, falling back to `float(x)` on `ValueError`.
+    fn to_number(&self) -> Result<Value, Error> {
+        Err(Error::type_error(format!(
+            "int() argument must be a string, a bytes-like object or a real number, not '{}'",
+            self.type_name()
+        )))
+    }
+}
+
 #[derive(Clone, Debug)]
 pub enum Value {
     Null,
@@ -24,6 +63,8 @@ pub enum Value {
     Dict(Rc<Dict>),
     /// `visitor._Expression`: the node an `&expr` names.
     Expref(Rc<Node>),
+    /// Any other Python object.
+    Foreign(Rc<dyn Foreign>),
 }
 
 impl Value {
@@ -40,7 +81,7 @@ impl Value {
     }
 
     /// `type(value).__name__`.
-    pub fn type_name(&self) -> &'static str {
+    pub fn type_name(&self) -> &str {
         match self {
             Self::Null => "NoneType",
             Self::Bool(_) => "bool",
@@ -50,12 +91,17 @@ impl Value {
             Self::List(_) => "list",
             Self::Dict(_) => "dict",
             Self::Expref(_) => "_Expression",
+            Self::Foreign(f) => f.type_name(),
         }
     }
 
     /// An `int` or a `float`, not a `bool` (`_is_actual_number`).
     pub fn is_number(&self) -> bool {
-        matches!(self, Self::Int(_) | Self::Float(_))
+        match self {
+            Self::Int(_) | Self::Float(_) => true,
+            Self::Foreign(f) => f.is_number(),
+            _ => false,
+        }
     }
 }
 
@@ -126,6 +172,8 @@ pub fn py_eq(a: &Value, b: &Value) -> bool {
                     && x.iter().all(|(k, v)| y.get(k).is_some_and(|w| py_eq(v, w))))
         }
         (Value::Expref(x), Value::Expref(y)) => Rc::ptr_eq(x, y),
+        (Value::Foreign(x), Value::Foreign(y)) if Rc::ptr_eq(x, y) => true,
+        (Value::Foreign(x), other) | (other, Value::Foreign(x)) => x.eq(other),
         _ => false,
     }
 }
@@ -163,6 +211,12 @@ pub fn py_compare(a: &Value, b: &Value, op: Op) -> Result<bool, Error> {
         Some(super::surrogate::cmp(x, y))
     } else if let (Value::List(x), Value::List(y)) = (a, b) {
         return list_compare(x, y, op);
+    } else if let Some(o) = match (a, b) {
+        (Value::Foreign(x), other) => x.partial_cmp(other),
+        (other, Value::Foreign(y)) => y.partial_cmp(other).map(Ordering::reverse),
+        _ => None,
+    } {
+        Some(o)
     } else {
         return Err(Error::type_error(format!(
             "'{}' not supported between instances of '{}' and '{}'",
@@ -234,5 +288,6 @@ pub fn py_truthy(v: &Value) -> bool {
         Value::List(l) => !l.is_empty(),
         Value::Dict(d) => !d.is_empty(),
         Value::Expref(_) => true,
+        Value::Foreign(f) => f.truthy(),
     }
 }

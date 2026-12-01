@@ -13,7 +13,7 @@ fn repr(value: &Value, _sorted: bool) -> String {
 const WIDTH: usize = 80;
 
 fn len(s: &str) -> usize {
-    s.chars().count()
+    jmespath_rs::port::surrogate::len(s)
 }
 
 /// `pprint.pformat(value)`.

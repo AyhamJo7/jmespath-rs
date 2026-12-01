@@ -82,7 +82,11 @@ pub fn str_repr(s: &str) -> String {
     };
     let mut out = String::with_capacity(s.len() + 2);
     out.push(quote);
-    for c in s.chars() {
+    for cp in super::surrogate::points(s) {
+        let Some(c) = char::from_u32(cp) else {
+            let _ = write!(out, "\\u{cp:04x}");
+            continue;
+        };
         match c {
             _ if c == quote || c == '\\' => {
                 out.push('\\');
@@ -95,10 +99,7 @@ pub fn str_repr(s: &str) -> String {
                 let _ = write!(out, "\\x{:02x}", c as u32);
             }
             _ if (c as u32) < 0x7f => out.push(c),
-            _ if super::surrogate::of(c).is_some() => {
-                let _ = write!(out, "\\u{:04x}", super::surrogate::code_point(c));
-            }
-            _ if is_printable(c) => out.push(c),
+            _ if is_printable(c) => super::surrogate::push(&mut out, cp),
             _ if (c as u32) <= 0xff => {
                 let _ = write!(out, "\\x{:02x}", c as u32);
             }
@@ -162,6 +163,7 @@ fn write_repr(out: &mut String, v: &Value, sort_dicts: bool) {
             out.push('}');
         }
         Value::Expref(_) => out.push_str(EXPREF_REPR),
+        Value::Foreign(f) => out.push_str(&f.repr()),
     }
 }
 
@@ -169,6 +171,7 @@ fn write_repr(out: &mut String, v: &Value, sort_dicts: bool) {
 pub fn str_of(v: &Value) -> String {
     match v {
         Value::Str(s) => s.clone(),
+        Value::Foreign(f) => f.str(),
         other => repr(other, false),
     }
 }

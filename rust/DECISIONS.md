@@ -54,8 +54,9 @@ Context: Python callers use `jmespath.compile`, `search`, `Options(dict_cls, cus
 Decision: `jmespath_rs::port::api` offers each: `compile`, `search`, `Parser` (cache per thread,
 `purge`, `MAX_SIZE`), `ParsedResult`, `tokenize` (tokens with `start`/`end` as the original
 computes them), `Options { custom_functions }` with a `Functions` registry whose entries carry a
-signature checked like a built-in's, and `render_dot` (GraphvizVisitor, including its failure on
-a slice node). `dict_cls` has no counterpart: every object keeps insertion order, as
+signature checked like a built-in's, `render_dot` (GraphvizVisitor, including its failure on
+a slice node), and `Value::Foreign` for the non-JSON objects Python callers may pass (ADR-010).
+`dict_cls` has no counterpart: every object keeps insertion order, as
 `OrderedDict` does.
 Consequences: the cache is per thread instead of shared; Python's test of it only checks that
 concurrent parsing raises nothing.
@@ -98,23 +99,33 @@ the same counts and the same error.
 ## ADR-010: Python's semantics the port keeps
 Status: accepted (2026-12-01)
 Decision: unbounded ints, int/float comparisons exact, CPython 3.12's `sum` (Neumaier
-compensation), `float.__repr__`, `str.isprintable` from the Unicode tables of the
-`unicode-general-category` crate (newer than Python 3.12's Unicode 15: only characters assigned
-since then can print differently), `json` with CPython's messages, `pprint` at width 80, argparse
-3.12. `unicode-general-category` is pinned to 0.6.0, built from Unicode 15.0.0 like Python
-3.12's `unicodedata`, so `str.isprintable` agrees for every character (1.x is Unicode 16 and
-escaped characters assigned since). A lone surrogate (a `\uD800` escape, or an argument byte that
-is not UTF-8, which Python decodes with `surrogateescape`) is kept as the character at the same
-offset in U+10F800..U+10FFFF (`port/surrogate.rs`); `repr`, `json.dumps`, string order, stdout
-(`UnicodeEncodeError`) and stderr (`\udxxx`) read it back as the surrogate. Ceiling: a real
-character in that band (the last 2048 code points, private use) is then read as a surrogate. In
-1000 expressions drawn by `abnfgen` from `scripts/abnfstress`'s grammar, `jp --ast` matched the
-original in 962; the 38 others all contain such a character. The way past it is a string type
-that holds WTF-8, which every function would have to take.
+compensation), `float.__repr__`, `str.isprintable`, `json` with CPython's messages, `pprint` at
+width 80, argparse 3.12. `str.isprintable` reads the tables of `unicode-general-category`
+pinned to 0.6.0, built from Unicode 15.0.0 like Python 3.12's `unicodedata` (1.x is Unicode 16
+and escaped characters assigned since).
+Python text: a `str` is any sequence of code points, lone surrogates (U+D800..U+DFFF) included,
+which come from a `\uD800` JSON escape or an argument byte that is not UTF-8 (`surrogateescape`).
+A Rust `String` cannot hold them, so the port keeps Python text in a prefix code
+(`port/surrogate.rs`): a lone surrogate is U+10FFFF followed by U+10F000 + its offset, U+10FFFF
+itself is written twice, every other code point is itself. U+10FFFF is a permanent noncharacter,
+so plain text is already in this form unless it holds one; the CLI escapes what it reads from
+standard input and files. Everything that counts, orders, reverses, searches, prints or writes
+characters reads the code points back (`length`, `reverse`, `contains`, `starts_with`,
+`ends_with`, string order, `repr`, `json.dumps`, the lexer and JSON scanner positions, stdout's
+`UnicodeEncodeError`, stderr's `\udxxx`, file names back to bytes). The encoding is injective,
+so every code point sequence Python can hold round-trips (a unit test checks all 1,114,112).
+Checked: the recorded `surrogate-*` and `band-*` cases, and `abnfgen` expressions from
+`scripts/abnfstress`'s grammar through `jp --ast` against the original (README).
+Python objects with no JSON form (`datetime`, `Decimal`, a caller's class) are
+`Value::Foreign(Rc<dyn Foreign>)`: the trait answers what Python's jmespath asks such an object
+(`type(x).__name__`, `str`, `repr`, `==`, ordering when it is a `numbers.Number`, truth,
+`int()`/`float()` for `to_number`), with a plain Python object's answers as defaults. JSON
+output refuses it as `json.dumps` does; `to_string` writes its `str()` (`default=str`).
+`test_can_max_datetimes` and `test_can_handle_decimals_as_numeric_type` are ported with
+`datetime` and `Decimal` stand-ins, and a further test pins what the original answered for them
+(`type`, `to_number`, comparisons, the type errors).
 `extra/test_hypothesis.py` is `tests/properties.rs` with a seeded generator instead of
-hypothesis (not installed here); `test_can_max_datetimes` and
-`test_can_handle_decimals_as_numeric_type` pass Python objects with no JSON form and are not
-ported.
+hypothesis (not installed here).
 
 ## ADR-011: The tools crate and the release scripts
 Status: accepted (2026-12-01)

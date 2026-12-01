@@ -45,7 +45,7 @@ fn from_json(j: &Json) -> Value {
                 Value::Float(n.as_f64().unwrap_or(f64::NAN))
             }
         }
-        Json::String(s) => Value::Str(s.clone()),
+        Json::String(s) => Value::Str(surrogate::escape(s).into_owned()),
         Json::Array(items) => Value::list(items.iter().map(from_json).collect()),
         Json::Object(map) => {
             if let Some(Json::String(s)) = marker(map, "$num") {
@@ -71,15 +71,10 @@ fn from_json(j: &Json) -> Value {
                     .iter()
                     .filter_map(|u| u.as_u64().and_then(|u| u16::try_from(u).ok()))
                     .collect();
-                return Value::Str(
-                    char::decode_utf16(units)
-                        .map(|c| {
-                            c.unwrap_or_else(|e| {
-                                surrogate::to_char(u32::from(e.unpaired_surrogate()))
-                            })
-                        })
-                        .collect(),
-                );
+                let points: Vec<u32> = char::decode_utf16(units)
+                    .map(|c| c.map_or_else(|e| u32::from(e.unpaired_surrogate()), u32::from))
+                    .collect();
+                return Value::Str(surrogate::encode(&points));
             }
             if marker(map, "$undefined").is_some() {
                 return Value::Null;
@@ -113,25 +108,28 @@ fn to_json(v: &Value) -> Json {
                 json!(f)
             }
         }
-        Value::Str(s) if s.chars().any(|c| surrogate::of(c).is_some()) => {
-            let mut units = Vec::new();
-            for c in s.chars() {
-                match surrogate::of(c) {
-                    Some(unit) => units.push(unit),
-                    None => {
-                        let mut buf = [0u16; 2];
-                        units.extend(c.encode_utf16(&mut buf).iter().map(|u| u32::from(*u)));
+        Value::Str(s) => match surrogate::to_utf8(s) {
+            Ok(plain) => Json::String(plain),
+            Err(_) => {
+                let mut units = Vec::new();
+                for cp in surrogate::points(s) {
+                    match char::from_u32(cp) {
+                        Some(c) => {
+                            let mut buf = [0u16; 2];
+                            units.extend(c.encode_utf16(&mut buf).iter().map(|u| u32::from(*u)));
+                        }
+                        None => units.push(cp),
                     }
                 }
+                json!({"$utf16": units})
             }
-            json!({"$utf16": units})
-        }
-        Value::Str(s) => Json::String(s.clone()),
+        },
         Value::List(items) => Json::Array(items.iter().map(to_json).collect()),
         Value::Dict(map) => {
             Json::Object(map.iter().map(|(k, v)| (k.clone(), to_json(v))).collect())
         }
         Value::Expref(_) => json!({"$object": "_Expression", "attrs": {}}),
+        Value::Foreign(f) => json!({"$object": f.type_name(), "attrs": {}}),
     }
 }
 

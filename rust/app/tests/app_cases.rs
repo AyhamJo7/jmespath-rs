@@ -5,6 +5,7 @@ fn recorded_cases() {
         .case("../app-cases/*.toml")
         .skip("../app-cases/ast-empty.toml")
         .skip("../app-cases/ast-syntax-error.toml")
+        .skip("../app-cases/band-sort.toml")
         .skip("../app-cases/empty-expression.toml")
         .skip("../app-cases/file-missing.toml")
         .skip("../app-cases/invalid-value-slice.toml")

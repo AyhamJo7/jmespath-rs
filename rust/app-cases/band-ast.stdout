@@ -1,0 +1,6 @@
+{'children': [{'children': [],
+               'type': 'literal',
+               'value': '\U0010ffff\U0010f000'},
+              {'children': [], 'type': 'literal', 'value': '\udc00'}],
+ 'type': 'comparator',
+ 'value': 'eq'}

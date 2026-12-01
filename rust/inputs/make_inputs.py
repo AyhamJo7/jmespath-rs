@@ -65,6 +65,14 @@ def main():
     emit("surrogate-ast", ["--ast", '"\\udd0e"'])
     emit("surrogate-sort", ["[sort(@)[0], sort(@)[2], length(sort(@)[1])]"],
          stdin='["\\ue000", "\\ud800", "\\ud7ff"]')
+    # U+10FFFF and the last private use band are plain characters next to lone surrogates.
+    emit("band-raw-out", ["[@, length(@), reverse(@)]"], stdin='"a\U0010ffff\U0010f7ffb"')
+    emit("band-ends-with", ["[ends_with(a, b), contains(a, b), starts_with(a, c), length(a)]"],
+         stdin='{"a": "x\\udfff", "b": "\U0010f7ff", "c": "x\U0010ffff"}')
+    emit("band-sort", ["sort(@)"], stdin='["\U0010f800", "\\udbff", "\U0010ffff", "\\ud800"]')
+    emit("band-to-string", ["to_string(@)"], stdin='["\U0010ffff", "\\udfff"]')
+    emit("band-ast", ["--ast", "'\U0010ffff\U0010f000' == `\"\\udc00\"`"])
+    emit("band-unknown-token", ["a \U0010ffff"], stdin='{}')
 
 
 if __name__ == "__main__":

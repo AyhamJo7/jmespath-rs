@@ -550,7 +550,7 @@ pub fn parse(expression: &str) -> Result<Node, Error> {
         ),
         Fail::Lex(e) => lexer::lexer_error(&e, expression),
         Fail::Incomplete => {
-            let underline = format!("{}^", " ".repeat(expression.chars().count() + 1));
+            let underline = format!("{}^", " ".repeat(super::surrogate::len(expression) + 1));
             Error::new(
                 ErrorKind::IncompleteExpressionError,
                 format!(

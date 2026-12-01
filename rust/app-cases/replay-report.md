@@ -2,7 +2,7 @@
 
 Build: `/home/adam/projects/rust-ports/jmespath.py/rust/app/target/release/jp`
 
-Passed: 1948/1948
+Passed: 1954/1954
 
 Fallback rate: not reported by this build
 

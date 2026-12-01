@@ -22,6 +22,11 @@ cd rust/tools/release-scripts &&
   rust-anything app replay . --build "sh $PWD/harness.sh $PWD/../../jp-tools/target/release"
 ```
 
-The library is proven at unit level on a copy that gets its Python bindings back (the lift took
-them out): copy `rust/jmespath-rs`, add `[lib] crate-type = ["cdylib", "rlib"]` to its
-`Cargo.toml`, then `rust-anything refresh`, `build`, `diff` and `gate` on the copy.
+The library is proven against its unit recording by `rust/check-library.sh`: the lift took the
+Python bindings out of `rust/jmespath-rs`, so the script copies the crate, has `rust-anything
+refresh` put them back, and runs `build`, `diff` and `gate` on the copy (whose `src/port/` is the
+published code). It works with upstream rust-anything (`RUST_ANYTHING=/path/to/rust-anything`).
+
+`rust/tools/abnf_diff.py ABNFGEN COUNT` draws COUNT expressions from `scripts/abnfstress`'s
+grammar with [abnfgen](http://www.quut.com/abnfgen/) and compares `jp --ast` with the original
+(stdout, exit code, last stderr line) on each.

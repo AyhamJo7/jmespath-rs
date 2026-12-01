@@ -57,7 +57,7 @@ fn rewrite(name: &str, prefix: &str, line: &str) -> Result<(), (String, String)>
 }
 
 fn main() -> ExitCode {
-    let argv: Vec<String> = std::env::args().skip(1).collect();
+    let argv: Vec<String> = jp_tools::cli::args();
     let spec = Spec {
         prog: PROG,
         usage: USAGE.to_string(),

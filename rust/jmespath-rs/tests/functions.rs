@@ -1,12 +1,16 @@
 //! `tests/test_functions.py`, `tests/test_search.py` and `tests/test_custom_functions.py`, ported.
 //!
-//! Not ported: `test_can_max_datetimes` and `test_can_handle_decimals_as_numeric_type` hand the
-//! interpreter Python `datetime` and `Decimal` objects; the Rust `Value` holds JSON's types (an
-//! unbounded `int` included), so there is nothing to pass. `test_can_handle_long_ints`, skipped on
-//! Python 3, is ported with an int beyond i64.
+//! `test_can_max_datetimes` and `test_can_handle_decimals_as_numeric_type` hand the interpreter
+//! Python `datetime` and `Decimal` objects: here they are `Value::Foreign` stand-ins that answer
+//! what those objects answer. `test_can_handle_long_ints`, skipped on Python 3, is ported with an
+//! int beyond i64.
 
-use jmespath_rs::port::api::{ErrorKind, Functions, Options, Value, loads, search};
-use jmespath_rs::port::value::py_eq;
+use std::cmp::Ordering;
+use std::rc::Rc;
+
+use jmespath_rs::port::api::{Error, ErrorKind, Functions, Options, Value, loads, search};
+use jmespath_rs::port::value::{Foreign, cmp_int_float, py_eq};
+use num_bigint::BigInt;
 
 fn j(text: &str) -> Value {
     loads(text).unwrap()
@@ -168,4 +172,129 @@ fn null_to_nonetype() {
     assert!(py_eq(&got, &Value::int(3)), "{got:?}");
     let got = search("length0(a.c)", &data, Some(&options)).unwrap();
     assert!(py_eq(&got, &Value::int(0)), "{got:?}");
+}
+
+/// `datetime.datetime`, as far as jmespath looks at one: its name and `str()`.
+#[derive(Debug)]
+struct DateTime(&'static str);
+
+impl Foreign for DateTime {
+    fn type_name(&self) -> &str {
+        "datetime"
+    }
+    fn str(&self) -> String {
+        self.0.to_string()
+    }
+    fn to_number(&self) -> Result<Value, Error> {
+        Err(Error::type_error(
+            "int() argument must be a string, a bytes-like object or a real number, not 'datetime.datetime'",
+        ))
+    }
+}
+
+/// `decimal.Decimal` for whole numbers: a `numbers.Number` that compares exactly with ints and
+/// floats.
+#[derive(Debug)]
+struct Decimal(BigInt);
+
+impl Foreign for Decimal {
+    fn type_name(&self) -> &str {
+        "Decimal"
+    }
+    fn str(&self) -> String {
+        self.0.to_string()
+    }
+    fn repr(&self) -> String {
+        format!("Decimal('{}')", self.0)
+    }
+    fn is_number(&self) -> bool {
+        true
+    }
+    fn eq(&self, other: &Value) -> bool {
+        self.partial_cmp(other) == Some(Ordering::Equal)
+    }
+    fn partial_cmp(&self, other: &Value) -> Option<Ordering> {
+        match other {
+            Value::Int(i) => Some(self.0.cmp(i)),
+            Value::Float(f) => cmp_int_float(&self.0, *f),
+            _ => None,
+        }
+    }
+    fn to_number(&self) -> Result<Value, Error> {
+        Ok(Value::Int(self.0.clone()))
+    }
+}
+
+fn datetimes() -> Value {
+    Value::list(vec![
+        Value::Foreign(Rc::new(DateTime("2026-12-01 10:00:00.123456"))),
+        Value::Foreign(Rc::new(DateTime("2026-12-01 10:00:01.123456"))),
+    ])
+}
+
+fn decimal(n: i64) -> Value {
+    Value::Foreign(Rc::new(Decimal(BigInt::from(n))))
+}
+
+#[test]
+fn can_max_datetimes() {
+    // `to_string` falls back to `str()` for a value JSON cannot write (`default=str`).
+    let result = search("max([*].to_string(@))", &datetimes(), None).unwrap();
+    let Value::Str(text) = result else {
+        panic!("not a string: {result:?}")
+    };
+    assert!(py_eq(
+        &loads(&text).unwrap(),
+        &Value::Str("2026-12-01 10:00:01.123456".into())
+    ));
+}
+
+#[test]
+fn can_handle_decimals_as_numeric_type() {
+    let result = decimal(3);
+    let data = Value::list(vec![Value::dict(
+        [("a".to_string(), result.clone())].into_iter().collect(),
+    )]);
+    let found = search("[?a >= `1`].a", &data, None).unwrap();
+    assert!(py_eq(&found, &Value::list(vec![result])), "{found:?}");
+}
+
+/// The rest of what Python's jmespath does with such objects, as the original answered for
+/// `Decimal('3')` and `datetime(2026, 12, 1, 10, 0, 0, 123456)`.
+#[test]
+fn foreign_values_answer_as_the_python_objects_do() {
+    let d = decimal(3);
+    let ok = |e: &str, v: &Value| search(e, v, None).unwrap();
+    let err = |e: &str, v: &Value| search(e, v, None).unwrap_err().message;
+    assert_eq!(
+        err("abs(@)", &d),
+        "In function abs(), invalid type for value: 3, expected one of: ['number'], received: \"unknown\""
+    );
+    assert!(py_eq(&ok("type(@)", &d), &Value::Null));
+    assert!(py_eq(&ok("to_string(@)", &d), &Value::Str("\"3\"".into())));
+    assert!(py_eq(&ok("to_number(@)", &d), &Value::int(3)));
+    assert!(py_eq(&ok("@ == `3`", &d), &Value::Bool(true)));
+    assert!(py_eq(&ok("@ < `3.5`", &d), &Value::Bool(true)));
+    assert!(py_eq(&ok("!@", &d), &Value::Bool(false)));
+    assert_eq!(
+        err("[@] | sort(@)", &d),
+        "In function sort(), invalid type for value: 3, expected one of: ['array-string', 'array-number'], received: \"Decimal\""
+    );
+    let Value::List(times) = datetimes() else {
+        unreachable!()
+    };
+    let t = &times[0];
+    assert!(py_eq(&ok("type(@)", t), &Value::Null));
+    assert!(py_eq(&ok("@ > `1`", t), &Value::Null));
+    assert!(py_eq(&ok("!@", t), &Value::Bool(false)));
+    let e = search("to_number(@)", t, None).unwrap_err();
+    assert_eq!(e.kind, ErrorKind::TypeError);
+    assert_eq!(
+        e.message,
+        "int() argument must be a string, a bytes-like object or a real number, not 'datetime.datetime'"
+    );
+    assert_eq!(
+        err("contains(@, `1`)", t),
+        "In function contains(), invalid type for value: 2026-12-01 10:00:00.123456, expected one of: ['array', 'string'], received: \"unknown\""
+    );
 }

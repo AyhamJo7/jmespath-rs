@@ -123,7 +123,7 @@ fn fail(e: &Error) -> ExitCode {
 }
 
 fn main() -> ExitCode {
-    let argv: Vec<String> = std::env::args().skip(1).collect();
+    let argv: Vec<String> = jp_tools::cli::args();
     let spec = Spec {
         prog: PROG,
         usage: USAGE.to_string(),
@@ -176,7 +176,7 @@ fn main() -> ExitCode {
                 ));
             }
         };
-        match compile(&output) {
+        match compile(&jmespath_rs::port::surrogate::escape(&output)) {
             Ok(_) => {}
             Err(e) if e.kind == ErrorKind::UnknownFunctionError => {}
             Err(e) => {

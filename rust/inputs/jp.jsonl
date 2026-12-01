@@ -1663,3 +1663,9 @@
 {"name": "surrogate-to-string", "args": ["to_string(a)"], "stdin": "{\"a\": \"x\\ud800y\"}"}
 {"name": "surrogate-ast", "args": ["--ast", "\"\\udd0e\""]}
 {"name": "surrogate-sort", "args": ["[sort(@)[0], sort(@)[2], length(sort(@)[1])]"], "stdin": "[\"\\ue000\", \"\\ud800\", \"\\ud7ff\"]"}
+{"name": "band-raw-out", "args": ["[@, length(@), reverse(@)]"], "stdin": "\"a􏿿􏟿b\""}
+{"name": "band-ends-with", "args": ["[ends_with(a, b), contains(a, b), starts_with(a, c), length(a)]"], "stdin": "{\"a\": \"x\\udfff\", \"b\": \"􏟿\", \"c\": \"x􏿿\"}"}
+{"name": "band-sort", "args": ["sort(@)"], "stdin": "[\"􏠀\", \"\\udbff\", \"􏿿\", \"\\ud800\"]"}
+{"name": "band-to-string", "args": ["to_string(@)"], "stdin": "[\"􏿿\", \"\\udfff\"]"}
+{"name": "band-ast", "args": ["--ast", "'􏿿􏀀' == `\"\\udc00\"`"]}
+{"name": "band-unknown-token", "args": ["a 􏿿"], "stdin": "{}"}

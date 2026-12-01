@@ -5,9 +5,9 @@ Decisions: `DECISIONS.md` (ADR-001 to ADR-011).
 
 | Original | Rust | State | Proof |
 | --- | --- | --- | --- |
-| `jmespath/` (lexer, parser, ast, visitor, functions, exceptions, compat) | `rust/jmespath-rs` (`port/`) | done | `diff` 3441/3441 and `gate` passed, on a copy with its bindings restored after the lift (README) |
-| `bin/jp.py` | `rust/app` (`jp`), lifted | done | `app replay` 1948/1948; 1000 `abnfgen` expressions through `--ast`, 962 identical (ADR-010) |
-| `tests/test_*.py` | `rust/jmespath-rs/tests/{lexer,parser,functions,compliance}.rs` | done | `cargo test` |
+| `jmespath/` (lexer, parser, ast, visitor, functions, exceptions, compat) | `rust/jmespath-rs` (`port/`) | done | `rust/check-library.sh`: `diff` 3441/3441, `gate` passed |
+| `bin/jp.py` | `rust/app` (`jp`), lifted | done | `app replay` 1954/1954; `abnfgen` expressions through `--ast` identical to the original (ADR-010) |
+| `tests/test_*.py` | `rust/jmespath-rs/tests/{lexer,parser,functions,compliance}.rs` | done, every test | `cargo test` (the `datetime` and `Decimal` tests with `Value::Foreign` stand-ins, ADR-010) |
 | `extra/test_hypothesis.py` | `rust/jmespath-rs/tests/properties.rs` | done | `cargo test` (seeded draws) |
 | `perf/perftest.py` | `rust/jp-tools` `perftest` | done | `app replay` 10/10 (`rust/tools/perftest`) |
 | `bin/jp-compliance` | `rust/jp-tools` `jp-compliance` | done | `app replay` 14/14 (`rust/tools/jp-compliance`) and the patched-original check (ADR-007) |

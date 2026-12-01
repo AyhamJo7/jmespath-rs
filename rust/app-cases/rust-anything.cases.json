@@ -2896,6 +2896,30 @@
       "digest": "e791454dcd3503f645612944ccd437d486b86ed54c8575a81206e563132c2d6d",
       "wild": []
     },
+    "band-ast": {
+      "digest": "5fb3feaee9484f0eddb0c6e4aab3d1c52745b2616047dca41596dfdbdf834e9a",
+      "wild": []
+    },
+    "band-ends-with": {
+      "digest": "5697e7e2052525adc9c3c9d25c9abf0cf207af7c9bf879ee3a3deca9aad3e7c3",
+      "wild": []
+    },
+    "band-raw-out": {
+      "digest": "3a67837b26669f7d6f1beaf32dee058411bc4ade9dff751fcaeede16f3fef377",
+      "wild": []
+    },
+    "band-sort": {
+      "digest": "37d0a63962ec44c8e01840d7111b891291177c304c9818902fdbe44fc723c07b",
+      "wild": []
+    },
+    "band-to-string": {
+      "digest": "4f05aaeeb9e16f26dceff4a4006ad239754c66517698f097e2e963c134d9028a",
+      "wild": []
+    },
+    "band-unknown-token": {
+      "digest": "be6025879ee6e2e187e03607d30f13a0297245c9817a3fd002b967d98b1dea32",
+      "wild": []
+    },
     "basic-0-0": {
       "digest": "920fe01e7ecf42b31d6e5a2aa4979b4f0ae3ed40dbe55bc22d9e60e282e30c9a",
       "wild": []

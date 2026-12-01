@@ -297,7 +297,9 @@ fn run_tests(
             .file_stem()
             .map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let groups = loads(&read_file(&file.to_string_lossy())?)?;
+        let groups = loads(&jmespath_rs::port::surrogate::escape(&read_file(
+            &file.to_string_lossy(),
+        )?))?;
         let Value::List(groups) = groups else {
             continue;
         };
@@ -355,7 +357,7 @@ fn run_test(
         text("expression")
     );
     if let Some(expected) = case.get("result") {
-        let actual = loads(&stdout)?;
+        let actual = loads(&jmespath_rs::port::surrogate::escape(&stdout))?;
         if py_eq(&actual, expected) {
             let _ = out.write_all(b".");
         } else {
@@ -382,7 +384,7 @@ fn run_test(
 }
 
 fn main() -> ExitCode {
-    let argv: Vec<String> = std::env::args().skip(1).collect();
+    let argv: Vec<String> = jp_tools::cli::args();
     let spec = Spec {
         prog: PROG,
         usage: USAGE.to_string(),

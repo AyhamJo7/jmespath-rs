@@ -157,7 +157,20 @@ pub fn read_file(name: &str) -> Result<String, Error> {
         };
         Error::new(kind, format!("[Errno {errno}] {text}: {}", str_repr(name)))
     };
-    let bytes = std::fs::read(name).map_err(|e| os_error(&e))?;
+    #[cfg(unix)]
+    let path: std::path::PathBuf = {
+        use std::os::unix::ffi::OsStringExt;
+        let bytes = surrogate::encode_escape(name).ok_or_else(|| {
+            Error::new(
+                Kind::UnicodeEncodeError,
+                surrogate::to_utf8(name).err().unwrap_or_default(),
+            )
+        })?;
+        std::ffi::OsString::from_vec(bytes).into()
+    };
+    #[cfg(not(unix))]
+    let path = std::path::PathBuf::from(name);
+    let bytes = std::fs::read(path).map_err(|e| os_error(&e))?;
     let text = decode(&bytes)?;
     Ok(text.replace("\r\n", "\n").replace('\r', "\n"))
 }
@@ -167,21 +180,23 @@ pub fn read_file(name: &str) -> Result<String, Error> {
 pub fn run(argv: &[String], stdin: &mut dyn Read) -> Run {
     let mut out = run_inner(argv, stdin);
     let stderr = String::from_utf8_lossy(&out.stderr).into_owned();
-    out.stderr = surrogate::backslash_replace(&stderr)
-        .into_owned()
-        .into_bytes();
+    out.stderr = surrogate::backslash_replace(&stderr).into_bytes();
     out
 }
 
 /// `sys.stdout.write(text)`: a strict UTF-8 stream, so a lone surrogate raises
 /// `UnicodeEncodeError` and nothing of `text` is written.
 fn write_stdout(run: &mut Run, text: &str) -> bool {
-    if let Some(message) = surrogate::encode_error(text) {
-        traceback(run, &Error::new(Kind::UnicodeEncodeError, message));
-        return false;
+    match surrogate::to_utf8(text) {
+        Ok(plain) => {
+            run.stdout.extend_from_slice(plain.as_bytes());
+            true
+        }
+        Err(message) => {
+            traceback(run, &Error::new(Kind::UnicodeEncodeError, message));
+            false
+        }
     }
-    run.stdout.extend_from_slice(text.as_bytes());
-    true
 }
 
 fn run_inner(argv: &[String], stdin: &mut dyn Read) -> Run {
@@ -220,7 +235,8 @@ fn run_inner(argv: &[String], stdin: &mut dyn Read) -> Run {
             decode(&bytes)
         }
     };
-    let data = match data.and_then(|text| loads(&text)) {
+    // Text read from outside is plain UTF-8: escape U+10FFFF into Python text.
+    let data = match data.and_then(|text| loads(&surrogate::escape(&text))) {
         Ok(d) => d,
         Err(e) => {
             traceback(&mut run, &e);

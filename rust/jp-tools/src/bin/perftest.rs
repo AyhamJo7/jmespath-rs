@@ -102,7 +102,9 @@ fn add_cases(data: &Value, loaded: &mut Vec<Case>) -> Result<(), Error> {
     let cases: Vec<Value> = match subscript(data, "cases")? {
         Value::List(items) => items.to_vec(),
         Value::Dict(d) => d.keys().map(|k| Value::Str(k.clone())).collect(),
-        Value::Str(s) => s.chars().map(|c| Value::Str(c.to_string())).collect(),
+        Value::Str(s) => jmespath_rs::port::surrogate::points(s)
+            .map(|cp| Value::Str(jmespath_rs::port::surrogate::encode(&[cp])))
+            .collect(),
         other => {
             return Err(Error::type_error(format!(
                 "'{}' object is not iterable",
@@ -134,7 +136,7 @@ fn add_cases(data: &Value, loaded: &mut Vec<Case>) -> Result<(), Error> {
 }
 
 fn load_tests(filename: &str) -> Result<Vec<Case>, Error> {
-    let data = loads(&read_file(filename)?)?;
+    let data = loads(&jmespath_rs::port::surrogate::escape(&read_file(filename)?))?;
     let mut loaded = Vec::new();
     match &data {
         Value::List(items) => {
@@ -148,7 +150,7 @@ fn load_tests(filename: &str) -> Result<Vec<Case>, Error> {
 }
 
 fn main() -> ExitCode {
-    let argv: Vec<String> = std::env::args().skip(1).collect();
+    let argv: Vec<String> = jp_tools::cli::args();
     let spec = Spec {
         prog: PROG,
         usage: USAGE.to_string(),

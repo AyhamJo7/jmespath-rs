@@ -382,11 +382,26 @@ fn update_key(k: &Value) -> Result<String, Error> {
     })
 }
 
+/// `needle in haystack` for strings, by code point.
+fn str_find(haystack: &str, needle: &str) -> Option<usize> {
+    let hay: Vec<u32> = super::surrogate::points(haystack).collect();
+    let needle: Vec<u32> = super::surrogate::points(needle).collect();
+    if needle.is_empty() {
+        return Some(0);
+    }
+    hay.windows(needle.len())
+        .position(|w| w == needle.as_slice())
+}
+
 /// The items of an iterable as `list(x)` gives them, or `None` when it is not iterable.
 fn iterate(v: &Value) -> Option<Vec<Value>> {
     match v {
         Value::List(l) => Some(l.to_vec()),
-        Value::Str(s) => Some(s.chars().map(|c| Value::Str(c.to_string())).collect()),
+        Value::Str(s) => Some(
+            super::surrogate::points(s)
+                .map(|cp| Value::Str(super::surrogate::encode(&[cp])))
+                .collect(),
+        ),
         Value::Dict(d) => Some(d.keys().map(|k| Value::Str(k.clone())).collect()),
         _ => None,
     }
@@ -525,13 +540,14 @@ pub fn call(name: &str, args: &[Value], interp: &Interpreter<'_>) -> Result<Valu
             Value::Expref(_) => Err(Error::type_error(
                 "int() argument must be a string, a bytes-like object or a real number, not '_Expression'",
             )),
+            Value::Foreign(f) => f.to_number(),
         },
         "contains" => {
             let search = &args[1];
             match arg {
                 Value::List(items) => Ok(Value::Bool(py_contains(items, search))),
                 Value::Str(subject) => match search {
-                    Value::Str(s) => Ok(Value::Bool(subject.contains(s.as_str()))),
+                    Value::Str(s) => Ok(Value::Bool(str_find(subject, s).is_some())),
                     other => Err(Error::type_error(format!(
                         "'in <string>' requires string as left operand, not {}",
                         other.type_name()
@@ -541,7 +557,7 @@ pub fn call(name: &str, args: &[Value], interp: &Interpreter<'_>) -> Result<Valu
             }
         }
         "length" => Ok(Value::int(match arg {
-            Value::Str(s) => s.chars().count(),
+            Value::Str(s) => super::surrogate::len(s),
             Value::List(l) => l.len(),
             Value::Dict(d) => d.len(),
             _ => 0,
@@ -550,14 +566,22 @@ pub fn call(name: &str, args: &[Value], interp: &Interpreter<'_>) -> Result<Valu
             let (Value::Str(subject), Value::Str(part)) = (arg, &args[1]) else {
                 return Ok(Value::Bool(false));
             };
+            let (subject, part): (Vec<u32>, Vec<u32>) = (
+                super::surrogate::points(subject).collect(),
+                super::surrogate::points(part).collect(),
+            );
             Ok(Value::Bool(if name == "ends_with" {
-                subject.ends_with(part.as_str())
+                subject.ends_with(&part)
             } else {
-                subject.starts_with(part.as_str())
+                subject.starts_with(&part)
             }))
         }
         "reverse" => Ok(match arg {
-            Value::Str(s) => Value::Str(s.chars().rev().collect()),
+            Value::Str(s) => {
+                let mut points: Vec<u32> = super::surrogate::points(s).collect();
+                points.reverse();
+                Value::Str(super::surrogate::encode(&points))
+            }
             Value::List(l) => Value::list(l.iter().rev().cloned().collect()),
             other => other.clone(),
         }),
@@ -638,7 +662,7 @@ pub fn call(name: &str, args: &[Value], interp: &Interpreter<'_>) -> Result<Valu
             Value::Dict(_) => Value::Str("object".into()),
             Value::Int(_) | Value::Float(_) => Value::Str("number".into()),
             Value::Null => Value::Str("null".into()),
-            Value::Expref(_) => Value::Null,
+            Value::Expref(_) | Value::Foreign(_) => Value::Null,
         }),
         "sort_by" => {
             let Value::List(items) = arg else {

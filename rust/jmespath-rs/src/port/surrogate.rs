@@ -1,64 +1,137 @@
-//! Lone surrogates. A Python `str` can hold U+D800..U+DFFF on their own (`json.loads('"\ud800"')`,
-//! argv bytes decoded with `surrogateescape`); a Rust `String` cannot. Each one is kept as the
-//! character at the same offset in U+10F800..U+10FFFF, the end of the last private use plane,
-//! and everything that prints or compares a string reads it back as the surrogate (ADR-010).
+//! Python text in a Rust `String`. A Python `str` is any sequence of code points, lone surrogates
+//! (U+D800..U+DFFF, from a `"\ud800"` JSON escape or an argument byte that is not UTF-8) included;
+//! a Rust `String` cannot hold those. The port keeps Python text in a prefix code (ADR-010):
+//!
+//! - a lone surrogate `u` is `ESC` followed by the character U+10F000 + (`u` - U+D800);
+//! - U+10FFFF, `ESC` itself, is written twice;
+//! - every other code point is itself.
+//!
+//! `ESC` is U+10FFFF, a permanent noncharacter, so plain Rust text is already in this form unless
+//! it holds U+10FFFF: text read from outside goes through [`escape`]. Anything that counts, orders,
+//! prints or splits characters reads the code points back with [`points`].
 
-const BASE: u32 = 0x10_F800;
+use std::borrow::Cow;
+use std::fmt::Write as _;
+
+const ESC: char = '\u{10FFFF}';
+const SURROGATE_BASE: u32 = 0x10_F000;
 const FIRST: u32 = 0xD800;
 const LAST: u32 = 0xDFFF;
 
-/// The character that stands for the lone surrogate `unit` (U+D800..U+DFFF).
-pub fn to_char(unit: u32) -> char {
-    debug_assert!((FIRST..=LAST).contains(&unit));
-    // INFALLIBLE: BASE + (unit - FIRST) is at most U+10FFFF, a valid scalar value.
-    char::from_u32(BASE + (unit - FIRST)).unwrap_or('\u{fffd}')
+fn is_surrogate(cp: u32) -> bool {
+    (FIRST..=LAST).contains(&cp)
 }
 
-/// The lone surrogate `c` stands for, if it is one of those characters.
-pub fn of(c: char) -> Option<u32> {
-    let cp = c as u32;
-    (cp >= BASE).then(|| FIRST + (cp - BASE))
+/// Append the code point `cp` (a lone surrogate allowed) to `out`.
+pub fn push(out: &mut String, cp: u32) {
+    if is_surrogate(cp) {
+        out.push(ESC);
+        // INFALLIBLE: U+10F000..U+10F7FF are scalar values.
+        out.push(char::from_u32(SURROGATE_BASE + (cp - FIRST)).unwrap_or(ESC));
+    } else if cp == ESC as u32 {
+        out.push(ESC);
+        out.push(ESC);
+    } else if let Some(c) = char::from_u32(cp) {
+        out.push(c);
+    }
 }
 
-/// The code point Python sees for `c`.
-pub fn code_point(c: char) -> u32 {
-    of(c).unwrap_or(c as u32)
+/// The Python text of these code points.
+pub fn encode(points: &[u32]) -> String {
+    let mut out = String::with_capacity(points.len());
+    for &cp in points {
+        push(&mut out, cp);
+    }
+    out
+}
+
+/// Plain text (read from a file, standard input, a UTF-8 argument) as Python text.
+pub fn escape(plain: &str) -> Cow<'_, str> {
+    if plain.contains(ESC) {
+        Cow::Owned(plain.replace(ESC, "\u{10FFFF}\u{10FFFF}"))
+    } else {
+        Cow::Borrowed(plain)
+    }
+}
+
+/// The code points of Python text, as Python iterates the `str`.
+pub fn points(text: &str) -> impl Iterator<Item = u32> + '_ {
+    let mut chars = text.chars();
+    std::iter::from_fn(move || {
+        let c = chars.next()?;
+        if c != ESC {
+            return Some(c as u32);
+        }
+        Some(match chars.clone().next() {
+            Some(ESC) => {
+                chars.next();
+                ESC as u32
+            }
+            Some(n) if (SURROGATE_BASE..SURROGATE_BASE + 0x800).contains(&(n as u32)) => {
+                chars.next();
+                FIRST + (n as u32 - SURROGATE_BASE)
+            }
+            _ => ESC as u32,
+        })
+    })
+}
+
+/// `len(text)`.
+pub fn len(text: &str) -> usize {
+    points(text).count()
+}
+
+/// One `char` per code point, for code that only classifies characters: a lone surrogate reads
+/// as U+FFFD, which no tokenizer rule treats specially either. Build text from the code points.
+pub fn split(text: &str) -> (Vec<char>, Vec<u32>) {
+    let points: Vec<u32> = points(text).collect();
+    let chars = points
+        .iter()
+        .map(|&cp| char::from_u32(cp).unwrap_or('\u{fffd}'))
+        .collect();
+    (chars, points)
+}
+
+/// Whether `cp` is a lone surrogate.
+pub fn is_lone(cp: u32) -> bool {
+    is_surrogate(cp)
 }
 
 /// `str` comparison by code point, as Python orders strings.
 pub fn cmp(a: &str, b: &str) -> std::cmp::Ordering {
-    a.chars().map(code_point).cmp(b.chars().map(code_point))
+    points(a).cmp(points(b))
 }
 
 /// The text with each lone surrogate written `\udxxx`, as a stream opened with
-/// `errors='backslashreplace'` (Python's stderr) writes it.
-pub fn backslash_replace(text: &str) -> std::borrow::Cow<'_, str> {
-    if !text.chars().any(|c| of(c).is_some()) {
-        return std::borrow::Cow::Borrowed(text);
-    }
+/// `errors='backslashreplace'` (Python's stderr) writes it; plain UTF-8 otherwise.
+pub fn backslash_replace(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
-    for c in text.chars() {
-        match of(c) {
-            Some(unit) => out.push_str(&format!("\\u{unit:04x}")),
-            None => out.push(c),
+    for cp in points(text) {
+        match char::from_u32(cp) {
+            Some(c) => out.push(c),
+            None => {
+                let _ = write!(out, "\\u{cp:04x}");
+            }
         }
     }
-    std::borrow::Cow::Owned(out)
+    out
 }
 
-/// What writing `text` to a strict UTF-8 stream (Python's stdout) raises: the
-/// `UnicodeEncodeError` text for the first run of lone surrogates, positions in characters.
-pub fn encode_error(text: &str) -> Option<String> {
-    let chars: Vec<char> = text.chars().collect();
-    let start = chars.iter().position(|c| of(*c).is_some())?;
-    let end = chars[start..]
+/// Python text written to a strict UTF-8 stream (Python's stdout): the plain text, or the
+/// `UnicodeEncodeError` message for the first run of lone surrogates, positions in code points.
+pub fn to_utf8(text: &str) -> Result<String, String> {
+    let points: Vec<u32> = points(text).collect();
+    let Some(start) = points.iter().position(|&cp| is_surrogate(cp)) else {
+        return Ok(points.iter().filter_map(|&cp| char::from_u32(cp)).collect());
+    };
+    let end = points[start..]
         .iter()
-        .position(|c| of(*c).is_none())
-        .map_or(chars.len(), |n| start + n);
-    Some(if end - start == 1 {
+        .position(|&cp| !is_surrogate(cp))
+        .map_or(points.len(), |n| start + n);
+    Err(if end - start == 1 {
         format!(
             "'utf-8' codec can't encode character '\\u{:04x}' in position {start}: surrogates not allowed",
-            code_point(chars[start])
+            points[start]
         )
     } else {
         format!(
@@ -72,25 +145,28 @@ pub fn encode_error(text: &str) -> Option<String> {
 /// (`surrogateescape`), as Python reads `sys.argv`.
 pub fn decode_escape(bytes: &[u8]) -> String {
     let mut out = String::with_capacity(bytes.len());
-    let mut rest = bytes;
-    loop {
-        match std::str::from_utf8(rest) {
-            Ok(text) => {
-                out.push_str(text);
-                return out;
-            }
-            Err(e) => {
-                let (good, bad) = rest.split_at(e.valid_up_to());
-                // INFALLIBLE: `valid_up_to` marks where the valid UTF-8 prefix ends.
-                out.push_str(std::str::from_utf8(good).unwrap_or_default());
-                let skip = e.error_len().unwrap_or(bad.len());
-                for b in &bad[..skip] {
-                    out.push(to_char(0xDC00 + u32::from(*b)));
-                }
-                rest = &bad[skip..];
-            }
+    for chunk in bytes.utf8_chunks() {
+        out.push_str(&escape(chunk.valid()));
+        for b in chunk.invalid() {
+            push(&mut out, 0xDC00 + u32::from(*b));
         }
     }
+    out
+}
+
+/// `os.fsencode(text)`: the bytes `decode_escape` read, U+DC80..U+DCFF back to single bytes.
+/// `None` for a lone surrogate outside that range, which Python cannot encode either.
+pub fn encode_escape(text: &str) -> Option<Vec<u8>> {
+    let mut out = Vec::with_capacity(text.len());
+    for cp in points(text) {
+        match char::from_u32(cp) {
+            Some(c) => out.extend_from_slice(c.encode_utf8(&mut [0; 4]).as_bytes()),
+            // INFALLIBLE: the range check leaves cp - 0xDC00 in 0x80..=0xFF.
+            None if (0xDC80..=0xDCFF).contains(&cp) => out.push(u8::try_from(cp - 0xDC00).ok()?),
+            None => return None,
+        }
+    }
+    Some(out)
 }
 
 #[cfg(test)]
@@ -98,22 +174,36 @@ mod tests {
     use super::*;
 
     #[test]
-    fn surrogates_round_trip_and_print_as_python_does() {
-        let s: String = ['a', to_char(0xDD0E), 'b'].iter().collect();
-        assert_eq!(of(s.chars().nth(1).unwrap()), Some(0xDD0E));
+    fn every_code_point_round_trips_and_none_collide() {
+        let all: Vec<u32> = (0..=0x10FFFF).collect();
+        let text = encode(&all);
+        assert!(points(&text).eq(all.iter().copied()));
+        // The band the old one-character mapping used is plain text again.
+        assert_eq!(len("\u{10f800}\u{10fffe}"), 2);
+        assert_eq!(len(&escape("\u{10ffff}")), 1);
+    }
+
+    #[test]
+    fn surrogates_print_compare_and_decode_as_python_does() {
+        let s = encode(&[0x61, 0xDD0E, 0x62]);
+        assert_eq!(len(&s), 3);
         assert_eq!(backslash_replace(&s), "a\\udd0eb");
         assert_eq!(
-            encode_error(&s).unwrap(),
+            to_utf8(&s).unwrap_err(),
             "'utf-8' codec can't encode character '\\udd0e' in position 1: surrogates not allowed"
         );
-        let two: String = [to_char(0xD800), to_char(0xDC00)].iter().collect();
         assert_eq!(
-            encode_error(&two).unwrap(),
+            to_utf8(&encode(&[0xD800, 0xDC00])).unwrap_err(),
             "'utf-8' codec can't encode characters in position 0-1: surrogates not allowed"
         );
-        assert_eq!(decode_escape(b"f\xedo"), format!("f{}o", to_char(0xDCED)));
-        // U+D800 sorts below U+E000 and above U+D7FF, as in Python.
-        assert!(cmp(&to_char(0xD800).to_string(), "\u{e000}").is_lt());
-        assert!(cmp(&to_char(0xD800).to_string(), "\u{d7ff}").is_gt());
+        assert_eq!(to_utf8(&escape("x\u{10ffff}")).unwrap(), "x\u{10ffff}");
+        assert_eq!(decode_escape(b"f\xedo"), encode(&[0x66, 0xDCED, 0x6F]));
+        assert_eq!(
+            encode_escape(&decode_escape(b"f\xed\xf4\x8f\xbf\xbfo")).unwrap(),
+            b"f\xed\xf4\x8f\xbf\xbfo"
+        );
+        assert!(cmp(&encode(&[0xD800]), "\u{e000}").is_lt());
+        assert!(cmp(&encode(&[0xD800]), "\u{d7ff}").is_gt());
+        assert!(cmp(&encode(&[0xDFFF]), "\u{10f800}").is_lt());
     }
 }
