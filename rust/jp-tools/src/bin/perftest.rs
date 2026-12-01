@@ -5,9 +5,9 @@ use std::process::ExitCode;
 use std::time::Instant;
 
 use jmespath_rs::port::api::{Error, ErrorKind, Parser, Value, loads, py_str, subscript, tokenize};
-use jmespath_rs::port::argparse::{Action, Opt, Outcome, Spec};
-use jmespath_rs::port::cli::{read_file, traceback_text};
 use jmespath_rs::port::value::py_eq;
+use jp_tools::argparse::{Action, Opt, Outcome, Spec};
+use jp_tools::cli::{read_file, traceback_text};
 
 const PROG: &str = "perftest.py";
 const USAGE: &str = "perftest.py [-h] [-f FILENAME]";

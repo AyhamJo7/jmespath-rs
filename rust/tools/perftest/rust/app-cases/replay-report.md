@@ -1,6 +1,6 @@
 # App replay
 
-Build: `/home/adam/projects/rust-ports/jmespath.py/rust/jmespath-rs/target/release/perftest`
+Build: `/home/adam/projects/rust-ports/jmespath.py/rust/jp-tools/target/release/perftest`
 
 Passed: 10/10
 

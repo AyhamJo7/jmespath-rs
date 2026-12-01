@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/app-cases@1",
+  "name": "release-scripts",
+  "run": [
+    "sh",
+    "harness.sh",
+    "py"
+  ],
+  "normalizers": {
+    "traceback": "Traceback \\(most recent call last\\):\\n(?:  [^\\n]*\\n)*"
+  },
+  "timeout_secs": 30,
+  "fresh": [
+    "setup.py",
+    "jmespath",
+    "scripts",
+    "tests",
+    "jmespath.test"
+  ],
+  "recorded": [
+    "bump-yes",
+    "bump-no",
+    "bump-yes-spaced",
+    "bump-eof",
+    "bump-help",
+    "bump-missing",
+    "release-help",
+    "release-missing",
+    "release-full",
+    "release-declined",
+    "release-not-develop",
+    "release-dirty",
+    "sync",
+    "sync-no-submodule"
+  ]
+}

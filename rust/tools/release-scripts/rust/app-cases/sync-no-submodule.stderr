@@ -1,0 +1,2 @@
+cp: cannot stat 'jmespath.test/tests/*': No such file or directory
+[..]subprocess.CalledProcessError: Command 'cp -r jmespath.test/tests/* tests/compliance/' returned non-zero exit status 1.

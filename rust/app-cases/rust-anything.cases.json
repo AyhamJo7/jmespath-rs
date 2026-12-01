@@ -5752,6 +5752,22 @@
       "digest": "26d0070bcb60e3bc6a6e9b70b59013915bcadebff90ba257288db1298ee07a78",
       "wild": []
     },
+    "surrogate-ast": {
+      "digest": "0601a26d77715f74acbc39d783f36322d46d2592c431748bb8ff2dafa7c13b8d",
+      "wild": []
+    },
+    "surrogate-out": {
+      "digest": "f0c84ac03ef7ecc0d0766973bafd92c6ce17edd26a11f283bfc03d31bad0af5f",
+      "wild": []
+    },
+    "surrogate-sort": {
+      "digest": "13fd9acb1d569a760c87a0ca35861c9e0a6109e064621f67629f7794b99f3f6f",
+      "wild": []
+    },
+    "surrogate-to-string": {
+      "digest": "6a4fb0b098de34b203007edca694c9805034d2a8ae2e38b611ceafd5675498b1",
+      "wild": []
+    },
     "syntax-0-0": {
       "digest": "286d69c94ac913922bf63c09dc003f92172311d09abc96fce5fe26dbf16697de",
       "wild": []

@@ -1,0 +1,14 @@
+{"name": "bump-yes", "args": ["bumpversion", "9.9.9"], "stdin": "y\n"}
+{"name": "bump-no", "args": ["bumpversion", "9.9.9"], "stdin": "n\n"}
+{"name": "bump-yes-spaced", "args": ["bumpversion", "9.9.9"], "stdin": "  Yes please\n"}
+{"name": "bump-eof", "args": ["bumpversion", "9.9.9"], "stdin": ""}
+{"name": "bump-help", "args": ["bumpversion", "--help"]}
+{"name": "bump-missing", "args": ["bumpversion"]}
+{"name": "release-help", "args": ["release", "-h"]}
+{"name": "release-missing", "args": ["release"]}
+{"name": "release-full", "args": ["release", "9.9.9"], "stdin": "y\n"}
+{"name": "release-declined", "args": ["release", "9.9.9"], "stdin": "n\n"}
+{"name": "release-not-develop", "args": ["release", "9.9.9"], "env": {"START_BRANCH": "master"}}
+{"name": "release-dirty", "args": ["release", "9.9.9"], "env": {"DIRTY": "1"}}
+{"name": "sync", "args": ["sync-tests"]}
+{"name": "sync-no-submodule", "args": ["sync-tests"], "env": {"NO_SUBMODULE": "1"}}

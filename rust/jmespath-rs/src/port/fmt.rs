@@ -95,6 +95,9 @@ pub fn str_repr(s: &str) -> String {
                 let _ = write!(out, "\\x{:02x}", c as u32);
             }
             _ if (c as u32) < 0x7f => out.push(c),
+            _ if super::surrogate::of(c).is_some() => {
+                let _ = write!(out, "\\u{:04x}", super::surrogate::code_point(c));
+            }
             _ if is_printable(c) => out.push(c),
             _ if (c as u32) <= 0xff => {
                 let _ = write!(out, "\\x{:02x}", c as u32);
@@ -146,7 +149,7 @@ fn write_repr(out: &mut String, v: &Value, sort_dicts: bool) {
             out.push('{');
             let mut items: Vec<(&String, &Value)> = map.iter().collect();
             if sort_dicts {
-                items.sort_by(|a, b| a.0.cmp(b.0));
+                items.sort_by(|a, b| super::surrogate::cmp(a.0, b.0));
             }
             for (i, (k, item)) in items.into_iter().enumerate() {
                 if i > 0 {

@@ -1,0 +1,65 @@
+{
+  "schema": "rust-anything-cases/1",
+  "cases": {
+    "bump-eof": {
+      "digest": "f96453cf6d3ce5ad31031555e6f47e127e3ecbbee6ef9115b62ab54620efbb9b",
+      "wild": []
+    },
+    "bump-help": {
+      "digest": "25623e29d2c314dbdee400a27a36522c87f182d92157c39313f88b04311c06ab",
+      "wild": []
+    },
+    "bump-missing": {
+      "digest": "f8c63bbece7eb35cec4c5cb2eca8470ab91b964d3fb672da166f37b467815e41",
+      "wild": []
+    },
+    "bump-no": {
+      "digest": "8a0ba0e1337d87f76c10bbf178fa7db408d9d73772ac19614f7b53c0a42800fc",
+      "wild": []
+    },
+    "bump-yes": {
+      "digest": "0b64a90476a1e2053b28a7b129d3c095ced523b4e84e92aa1072b2c35175f238",
+      "wild": []
+    },
+    "bump-yes-spaced": {
+      "digest": "ff83c5d643193880cf44edb18b6e99afeda1b3f983e99679ceada443ee941125",
+      "wild": []
+    },
+    "release-declined": {
+      "digest": "85fc035929cdf2c1159cb8753ffcf22dc605010b571c8079eaef775d985eb8bf",
+      "wild": [
+        "stderr"
+      ]
+    },
+    "release-dirty": {
+      "digest": "a676fd7216086b88f7c116e7d8356e99d5327f05e7e2bf988d441d312201f005",
+      "wild": []
+    },
+    "release-full": {
+      "digest": "641bcf66df7ef5a3784b99172b5eaf7cd9975c63e640dc32ce023311a704d38f",
+      "wild": [
+        "stderr"
+      ]
+    },
+    "release-help": {
+      "digest": "1c3fbe19e7d9a4bc62e39398900a4d7b6741a90e58ab6e7b33d2a844e968ae7d",
+      "wild": []
+    },
+    "release-missing": {
+      "digest": "78c97d95ba8fc4b352b70f2f91c442ce78ec4d66c4c896860d8630f4e327ac9f",
+      "wild": []
+    },
+    "release-not-develop": {
+      "digest": "39ba27203d618038c3a35e04ee6305c5f83b17f7fd03e1501732ecac02701808",
+      "wild": []
+    },
+    "sync": {
+      "digest": "26e9ee13ecbf1f2e6a95b739abe628b2c2f77dbfece7930c54fd1400c3b05387",
+      "wild": []
+    },
+    "sync-no-submodule": {
+      "digest": "36ea2f5953e8957bb65e807575aa208e494218d6464afdad9ef03917dfaf9d46",
+      "wild": []
+    }
+  }
+}

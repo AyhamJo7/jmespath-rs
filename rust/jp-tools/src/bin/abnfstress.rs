@@ -7,9 +7,9 @@ use std::io::Write;
 use std::process::{Command, ExitCode};
 
 use jmespath_rs::port::api::{Error, ErrorKind, compile, py_repr};
-use jmespath_rs::port::argparse::{Action, Opt, Outcome, Spec};
-use jmespath_rs::port::cli::traceback_text;
 use jmespath_rs::port::value::Value;
+use jp_tools::argparse::{Action, Opt, Outcome, Spec};
+use jp_tools::cli::traceback_text;
 
 const PROG: &str = "abnfstress";
 const USAGE: &str = r#"abnfstress [-h]"#;
@@ -154,7 +154,11 @@ fn main() -> ExitCode {
     let mut i: u64 = 0;
     let code = loop {
         let output = match Command::new("abnfgen").args(ARGS).arg(&grammar).output() {
-            Ok(o) if o.status.success() => String::from_utf8_lossy(&o.stdout).into_owned(),
+            // `output.decode('utf-8')`, strict: abnfgen can write bytes that are not UTF-8.
+            Ok(o) if o.status.success() => match jp_tools::cli::decode(&o.stdout) {
+                Ok(text) => text,
+                Err(e) => break fail(&e),
+            },
             Ok(o) => {
                 break fail(&Error::new(
                     ErrorKind::RuntimeError,

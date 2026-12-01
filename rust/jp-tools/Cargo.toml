@@ -1,0 +1,15 @@
+[package]
+name = "jp-tools"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Rust ports of jmespath.py's tools: perf/perftest.py, bin/jp-compliance, scripts/astrender, scripts/abnfstress"
+
+[dependencies]
+jmespath-rs = { path = "../jmespath-rs", default-features = false }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace]

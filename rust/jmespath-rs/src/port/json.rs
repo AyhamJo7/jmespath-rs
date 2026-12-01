@@ -183,7 +183,9 @@ impl Scanner<'_> {
                             }
                         }
                         // A lone surrogate is a valid Python str but not a Rust one.
-                        out.push(char::from_u32(uni).unwrap_or('\u{fffd}'));
+                        out.push(
+                            char::from_u32(uni).unwrap_or_else(|| super::surrogate::to_char(uni)),
+                        );
                     } else {
                         return Err(decode_error("Invalid \\escape", self.s, end));
                     }
@@ -477,6 +479,9 @@ fn ascii_str(out: &mut String, s: &str) {
             '\r' => out.push_str("\\r"),
             '\t' => out.push_str("\\t"),
             ' '..='~' => out.push(c),
+            c if super::surrogate::of(c).is_some() => {
+                let _ = write!(out, "\\u{:04x}", super::surrogate::code_point(c));
+            }
             c => {
                 let mut units = [0u16; 2];
                 for unit in c.encode_utf16(&mut units) {

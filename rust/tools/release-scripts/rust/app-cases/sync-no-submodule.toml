@@ -1,0 +1,5 @@
+bin.name = "release-scripts"
+args = ["sync-tests"]
+env.add.NO_SUBMODULE = "1"
+status.code = 1
+fs.sandbox = true

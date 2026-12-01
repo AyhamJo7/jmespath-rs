@@ -14,7 +14,7 @@ fn rest() -> Arg {
 }
 
 /// Routes argv to a command. `jp.py` has no subcommands and parses its own arguments
-/// (argparse, ported in `jmespath_rs::port::cli`), so every argv goes to the root command.
+/// (argparse, ported in `jp_tools::cli`), so every argv goes to the root command.
 pub fn command() -> Command {
     Command::new(ROOT)
         .disable_help_flag(true)

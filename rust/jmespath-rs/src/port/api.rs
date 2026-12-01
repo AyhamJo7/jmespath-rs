@@ -140,6 +140,11 @@ pub fn py_repr(value: &Value) -> String {
     repr(value, false)
 }
 
+/// `repr(value)` with dict items sorted by key, as `pprint` writes them.
+pub fn py_repr_sorted(value: &Value) -> String {
+    repr(value, true)
+}
+
 /// `str(value)`, as `%s` formats it.
 pub fn py_str(value: &Value) -> String {
     str_of(value)

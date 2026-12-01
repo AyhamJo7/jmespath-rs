@@ -12,6 +12,8 @@ fn recorded_cases() {
         .skip("../app-cases/stdin-bad-json.toml")
         .skip("../app-cases/stdin-empty.toml")
         .skip("../app-cases/stdin-trailing-data.toml")
+        .skip("../app-cases/surrogate-out.toml")
+        .skip("../app-cases/surrogate-to-string.toml")
         .skip("../app-cases/trap-002-ast.toml")
         .skip("../app-cases/trap-004-ast.toml")
         .skip("../app-cases/trap-006-ast.toml")

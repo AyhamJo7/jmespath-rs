@@ -1,0 +1,4 @@
+bin.name = "release-scripts"
+args = ["release"]
+status.code = 2
+fs.sandbox = true

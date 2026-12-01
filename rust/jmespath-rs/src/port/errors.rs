@@ -21,6 +21,7 @@ pub enum Kind {
     UnicodeDecodeError,
     KeyError,
     RuntimeError,
+    UnicodeEncodeError,
 }
 
 #[derive(Clone, Debug)]
@@ -76,6 +77,7 @@ impl Error {
             Kind::UnicodeDecodeError => "UnicodeDecodeError",
             Kind::KeyError => "KeyError",
             Kind::RuntimeError => "RuntimeError",
+            Kind::UnicodeEncodeError => "UnicodeEncodeError",
         }
     }
 

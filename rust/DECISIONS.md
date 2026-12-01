@@ -87,9 +87,13 @@ does not have, so it fails there before doing anything); `abnfstress` prints the
 expression and exits 1 where the original stops in `pdb`. Not ported: `scripts/release`,
 `scripts/bumpversion` and `scripts/sync-tests` version, tag and publish the Python package and
 copy a git submodule; a Rust crate is versioned and published with cargo.
+Update (2026-12-01): the three release scripts are ported after all (ADR-011).
 Consequences: `astrender` was checked against the original with fake `type`, `dot` and
-`xdg-open` programs (same saved file, same errors); neither tool could run for real here
-(no Graphviz, no `abnfgen`).
+`xdg-open` programs (same saved file, same errors), then with Graphviz 14.1.2 from conda-forge:
+three expressions rendered to byte-identical PNGs. `abnfstress` ran against `abnfgen` 0.21 built
+from source; the original stopped on the first expression that was not UTF-8 (a
+`UnicodeDecodeError`), which the Rust one now raises too, and with a scripted `abnfgen` both print
+the same counts and the same error.
 
 ## ADR-010: Python's semantics the port keeps
 Status: accepted (2026-12-01)
@@ -97,8 +101,32 @@ Decision: unbounded ints, int/float comparisons exact, CPython 3.12's `sum` (Neu
 compensation), `float.__repr__`, `str.isprintable` from the Unicode tables of the
 `unicode-general-category` crate (newer than Python 3.12's Unicode 15: only characters assigned
 since then can print differently), `json` with CPython's messages, `pprint` at width 80, argparse
-3.12. A lone surrogate from a `\uD800` escape becomes U+FFFD (a Rust `String` cannot hold one).
+3.12. `unicode-general-category` is pinned to 0.6.0, built from Unicode 15.0.0 like Python
+3.12's `unicodedata`, so `str.isprintable` agrees for every character (1.x is Unicode 16 and
+escaped characters assigned since). A lone surrogate (a `\uD800` escape, or an argument byte that
+is not UTF-8, which Python decodes with `surrogateescape`) is kept as the character at the same
+offset in U+10F800..U+10FFFF (`port/surrogate.rs`); `repr`, `json.dumps`, string order, stdout
+(`UnicodeEncodeError`) and stderr (`\udxxx`) read it back as the surrogate. Ceiling: a real
+character in that band (the last 2048 code points, private use) is then read as a surrogate. In
+1000 expressions drawn by `abnfgen` from `scripts/abnfstress`'s grammar, `jp --ast` matched the
+original in 962; the 38 others all contain such a character. The way past it is a string type
+that holds WTF-8, which every function would have to take.
 `extra/test_hypothesis.py` is `tests/properties.rs` with a seeded generator instead of
 hypothesis (not installed here); `test_can_max_datetimes` and
 `test_can_handle_decimals_as_numeric_type` pass Python objects with no JSON form and are not
 ported.
+
+## ADR-011: The tools crate and the release scripts
+Status: accepted (2026-12-01)
+Decision: the command-line tools live in `rust/jp-tools`, a crate of its own that depends on
+`jmespath-rs`: inside the library crate, `rust-anything gate` counted them as the library's size,
+runtime and spawns. `scripts/bumpversion`, `scripts/release` and `scripts/sync-tests` are its
+`bumpversion`, `release` and `sync-tests` binaries, run as the originals are, from a checkout.
+Two deviations: `bumpversion` finds the project at the git top level of the current directory,
+since a compiled program has no script path to start from; `release` runs the `bumpversion` next
+to it instead of `scripts/bumpversion`. What `release` prints comes after what its commands
+print, as Python's buffered stdout does when it is a pipe.
+Consequences: `rust/tools/release-scripts` records the originals in a throwaway git repository
+per case (`harness.sh`: fixed author and dates, so commit hashes agree), with yes, no and end of
+input at the prompt, the wrong branch, pending changes, a failed signed tag, and a missing
+submodule; the Rust binaries replay all 14 cases.

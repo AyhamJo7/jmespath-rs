@@ -7,8 +7,8 @@
 use std::process::{Command, ExitCode};
 
 use jmespath_rs::port::api::{Error, ErrorKind, compile};
-use jmespath_rs::port::argparse::{Action, Opt, Outcome, Spec};
-use jmespath_rs::port::cli::traceback_text;
+use jp_tools::argparse::{Action, Opt, Outcome, Spec};
+use jp_tools::cli::traceback_text;
 
 const PROG: &str = "astrender";
 const USAGE: &str = r#"astrender [-h] [-s SAVE_FILE] expression"#;

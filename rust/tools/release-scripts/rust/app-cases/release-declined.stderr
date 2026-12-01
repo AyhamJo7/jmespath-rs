@@ -1,0 +1,12 @@
+Switched to a new branch 'release-9.9.9'
+Switched to branch 'master'
+error: gpg failed to sign the data:
+gpg: keybox '/tmp/tmp.[..]/pubring.kbx' created
+gpg: skipped "Release <release@example.invalid>": No secret key
+[GNUPG:] INV_SGNR 9 Release <release@example.invalid>
+[GNUPG:] FAILURE sign 17
+gpg: signing failed: No secret key
+
+error: unable to sign the tag
+The tag message has been left in /tmp/tmp.[..]/repo.git/TAG_EDITMSG
+[..]subprocess.CalledProcessError: Command 'git tag -s -m "Tagging 9.9.9 release" 9.9.9' returned non-zero exit status 128.

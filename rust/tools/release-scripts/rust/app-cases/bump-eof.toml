@@ -1,0 +1,4 @@
+bin.name = "release-scripts"
+args = ["bumpversion", "9.9.9"]
+status.code = 1
+fs.sandbox = true

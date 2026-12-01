@@ -1,0 +1,5 @@
+bin.name = "release-scripts"
+args = ["release", "9.9.9"]
+env.add.START_BRANCH = "master"
+status.code = 1
+fs.sandbox = true

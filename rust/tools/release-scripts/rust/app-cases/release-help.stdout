@@ -1,0 +1,7 @@
+usage: release [-h] release_version
+
+positional arguments:
+  release_version
+
+options:
+  -h, --help       show this help message and exit

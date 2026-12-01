@@ -1659,3 +1659,7 @@
 {"name": "invalid-type", "args": ["length(`1`)"], "stdin": "{}"}
 {"name": "invalid-value-slice", "args": ["[::0]"], "stdin": "[1]"}
 {"name": "unicode-escape", "args": ["\"\\u00e9\""], "stdin": "{\"é\": 1}"}
+{"name": "surrogate-out", "args": ["a"], "stdin": "{\"a\": \"x\\ud800y\"}"}
+{"name": "surrogate-to-string", "args": ["to_string(a)"], "stdin": "{\"a\": \"x\\ud800y\"}"}
+{"name": "surrogate-ast", "args": ["--ast", "\"\\udd0e\""]}
+{"name": "surrogate-sort", "args": ["[sort(@)[0], sort(@)[2], length(sort(@)[1])]"], "stdin": "[\"\\ue000\", \"\\ud800\", \"\\ud7ff\"]"}

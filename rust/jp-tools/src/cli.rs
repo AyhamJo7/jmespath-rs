@@ -2,10 +2,34 @@
 
 use std::io::{Read, Write};
 
-use super::argparse::{Action, Opt, Outcome, Spec};
-use super::errors::{Error, Kind};
-use super::fmt::str_repr;
-use super::{json, pprint};
+use crate::argparse::{Action, Opt, Outcome, Spec};
+use crate::pprint;
+use jmespath_rs::port::surrogate;
+
+/// `sys.argv[1:]`: decoded as Python does, bytes that are not UTF-8 becoming lone surrogates.
+pub fn args() -> Vec<String> {
+    std::env::args_os()
+        .skip(1)
+        .map(|a| {
+            #[cfg(unix)]
+            {
+                use std::os::unix::ffi::OsStrExt;
+                surrogate::decode_escape(a.as_bytes())
+            }
+            #[cfg(not(unix))]
+            {
+                a.to_string_lossy().into_owned()
+            }
+        })
+        .collect()
+}
+use jmespath_rs::port::api::{
+    Error, ErrorKind as Kind, Value, compile, dumps, loads, py_repr, search_value,
+};
+
+fn str_repr(text: &str) -> String {
+    py_repr(&Value::Str(text.to_string()))
+}
 
 const PROG: &str = "jp.py";
 const USAGE: &str = "usage: jp.py [-h] [-f FILENAME] [--ast] expression\n";
@@ -70,12 +94,18 @@ fn spec() -> Spec {
 /// What Python prints for an uncaught exception: the traceback header, one frame of `script`,
 /// then `Class: message`. The recordings read the frames as a wildcard.
 pub fn traceback_text(script: &str, e: &Error) -> String {
+    traceback_named(script, &e.qualified(), &e.message)
+}
+
+/// The same for an exception the library has no kind for (`AssertionError`,
+/// `subprocess.CalledProcessError`), given by the name a traceback prints.
+pub fn traceback_named(script: &str, class: &str, message: &str) -> String {
     let mut text =
         format!("Traceback (most recent call last):\n  File \"{script}\", line 1, in <module>\n");
-    text.push_str(&e.qualified());
-    if !e.message.is_empty() {
+    text.push_str(class);
+    if !message.is_empty() {
         text.push_str(": ");
-        text.push_str(&e.message);
+        text.push_str(message);
     }
     text.push('\n');
     text
@@ -101,7 +131,8 @@ fn utf8_error(bytes: &[u8], e: &std::str::Utf8Error) -> Error {
     )
 }
 
-fn decode(bytes: &[u8]) -> Result<String, Error> {
+/// `bytes.decode("utf-8")`, strict, with CPython's `UnicodeDecodeError` text.
+pub fn decode(bytes: &[u8]) -> Result<String, Error> {
     std::str::from_utf8(bytes)
         .map(str::to_string)
         .map_err(|e| utf8_error(bytes, &e))
@@ -132,7 +163,28 @@ pub fn read_file(name: &str) -> Result<String, Error> {
 }
 
 /// Run `jp.py` with these arguments (without the program name) and this standard input.
+/// Python's stderr writes a lone surrogate as `\udxxx` (`backslashreplace`).
 pub fn run(argv: &[String], stdin: &mut dyn Read) -> Run {
+    let mut out = run_inner(argv, stdin);
+    let stderr = String::from_utf8_lossy(&out.stderr).into_owned();
+    out.stderr = surrogate::backslash_replace(&stderr)
+        .into_owned()
+        .into_bytes();
+    out
+}
+
+/// `sys.stdout.write(text)`: a strict UTF-8 stream, so a lone surrogate raises
+/// `UnicodeEncodeError` and nothing of `text` is written.
+fn write_stdout(run: &mut Run, text: &str) -> bool {
+    if let Some(message) = surrogate::encode_error(text) {
+        traceback(run, &Error::new(Kind::UnicodeEncodeError, message));
+        return false;
+    }
+    run.stdout.extend_from_slice(text.as_bytes());
+    true
+}
+
+fn run_inner(argv: &[String], stdin: &mut dyn Read) -> Run {
     let mut run = Run::new();
     let args = match spec().parse(argv) {
         Outcome::Parsed(m) => m,
@@ -149,11 +201,12 @@ pub fn run(argv: &[String], stdin: &mut dyn Read) -> Run {
     };
     let expression = args.value("expression").unwrap_or_default().to_string();
     if args.flag("ast") {
-        match super::parser::parse(&expression) {
+        match compile(&expression) {
             Ok(node) => {
-                let text = pprint::pformat(&node.to_value());
-                run.stdout.extend_from_slice(text.as_bytes());
-                run.stdout.push(b'\n');
+                let text = pprint::pformat(&node.parsed_value());
+                if write_stdout(&mut run, &text) {
+                    run.stdout.push(b'\n');
+                }
             }
             Err(e) => traceback(&mut run, &e),
         }
@@ -167,18 +220,19 @@ pub fn run(argv: &[String], stdin: &mut dyn Read) -> Run {
             decode(&bytes)
         }
     };
-    let data = match data.and_then(|text| json::loads(&text)) {
+    let data = match data.and_then(|text| loads(&text)) {
         Ok(d) => d,
         Err(e) => {
             traceback(&mut run, &e);
             return run;
         }
     };
-    let result = super::api::search_value(&expression, &data).and_then(|v| json::dumps_pretty(&v));
+    let result = search_value(&expression, &data).and_then(|v| dumps(&v));
     match result {
         Ok(text) => {
-            run.stdout.extend_from_slice(text.as_bytes());
-            run.stdout.push(b'\n');
+            if write_stdout(&mut run, &text) {
+                run.stdout.push(b'\n');
+            }
         }
         Err(e) => {
             let label = if e.is_arity_error() {
@@ -207,7 +261,7 @@ pub fn run(argv: &[String], stdin: &mut dyn Read) -> Run {
 
 /// `jp.py` as a process: arguments from the command line, standard input, exit code.
 pub fn main() -> i32 {
-    let argv: Vec<String> = std::env::args().skip(1).collect();
+    let argv = args();
     let out = run(&argv, &mut std::io::stdin().lock());
     let _ = std::io::stdout().write_all(&out.stdout);
     let _ = std::io::stderr().write_all(&out.stderr);

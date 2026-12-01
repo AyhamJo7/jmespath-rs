@@ -160,7 +160,7 @@ pub fn py_compare(a: &Value, b: &Value, op: Op) -> Result<bool, Error> {
     let ord = if let (Some(x), Some(y)) = (as_num(a), as_num(b)) {
         cmp_nums(&x, &y)
     } else if let (Value::Str(x), Value::Str(y)) = (a, b) {
-        Some(x.as_str().cmp(y.as_str()))
+        Some(super::surrogate::cmp(x, y))
     } else if let (Value::List(x), Value::List(y)) = (a, b) {
         return list_compare(x, y, op);
     } else {

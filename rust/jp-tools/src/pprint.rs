@@ -1,7 +1,14 @@
 //! `pprint.pformat(obj)` of Python 3.12 with its defaults: width 80, indent 1, sorted dicts.
 
-use super::fmt::{repr, str_repr};
-use super::value::Value;
+use jmespath_rs::port::api::{Value, py_repr, py_repr_sorted};
+
+fn str_repr(text: &str) -> String {
+    py_repr(&Value::Str(text.to_string()))
+}
+
+fn repr(value: &Value, _sorted: bool) -> String {
+    py_repr_sorted(value)
+}
 
 const WIDTH: usize = 80;
 
@@ -36,7 +43,7 @@ fn pprint_dict(out: &mut String, object: &Value, indent: usize, allowance: usize
         && !map.is_empty()
     {
         let mut items: Vec<(&String, &Value)> = map.iter().collect();
-        items.sort_by(|a, b| a.0.cmp(b.0));
+        items.sort_by(|a, b| jmespath_rs::port::surrogate::cmp(a.0, b.0));
         let indent = indent + 1;
         let allowance = allowance + 1;
         let delim = format!(",\n{}", " ".repeat(indent));

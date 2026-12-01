@@ -13,7 +13,8 @@ num-integer = "0.1.47"
 num-traits = "0.2.19"
 serde = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
-unicode-general-category = "1.1.0"
+# Unicode 15.0.0, the version of Python 3.12's unicodedata (ADR-010).
+unicode-general-category = "=0.6.0"
 
 [features]
 default = ["python-module"]

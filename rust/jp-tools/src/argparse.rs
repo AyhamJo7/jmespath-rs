@@ -3,7 +3,11 @@
 //! flags, `nargs='+'`, positionals, `--`, and argparse's error and help output. Each tool gives
 //! its usage and help text as argparse prints them.
 
-use super::fmt::str_repr;
+use jmespath_rs::port::api::{Value, py_repr};
+
+fn str_repr(text: &str) -> String {
+    py_repr(&Value::Str(text.to_string()))
+}
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Action {

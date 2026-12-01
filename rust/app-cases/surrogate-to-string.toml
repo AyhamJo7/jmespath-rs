@@ -1,0 +1,4 @@
+bin.name = "jp"
+args = ["to_string(a)"]
+status.code = 1
+fs.sandbox = true

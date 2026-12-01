@@ -59,6 +59,12 @@ def main():
     emit("invalid-type", ["length(`1`)"], stdin="{}")
     emit("invalid-value-slice", ["[::0]"], stdin="[1]")
     emit("unicode-escape", ['"\\u00e9"'], stdin='{"é": 1}')
+    # Lone surrogates (a \ud800 escape): Python keeps them; stdout refuses them, repr escapes them.
+    emit("surrogate-out", ["a"], stdin='{"a": "x\\ud800y"}')
+    emit("surrogate-to-string", ["to_string(a)"], stdin='{"a": "x\\ud800y"}')
+    emit("surrogate-ast", ["--ast", '"\\udd0e"'])
+    emit("surrogate-sort", ["[sort(@)[0], sort(@)[2], length(sort(@)[1])]"],
+         stdin='["\\ue000", "\\ud800", "\\ud7ff"]')
 
 
 if __name__ == "__main__":

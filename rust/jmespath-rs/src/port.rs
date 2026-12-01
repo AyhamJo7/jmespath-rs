@@ -7,8 +7,6 @@
 #![forbid(unsafe_code)]
 
 pub mod api;
-pub mod argparse;
-pub mod cli;
 pub mod errors;
 mod fmt;
 mod functions;
@@ -16,7 +14,7 @@ pub mod interp;
 mod json;
 mod lexer;
 pub mod parser;
-mod pprint;
+pub mod surrogate;
 pub mod value;
 
 use std::str::FromStr;
@@ -68,6 +66,21 @@ fn from_json(j: &Json) -> Value {
             {
                 return Value::Float(f);
             }
+            if let Some(Json::Array(units)) = marker(map, "$utf16") {
+                let units: Vec<u16> = units
+                    .iter()
+                    .filter_map(|u| u.as_u64().and_then(|u| u16::try_from(u).ok()))
+                    .collect();
+                return Value::Str(
+                    char::decode_utf16(units)
+                        .map(|c| {
+                            c.unwrap_or_else(|e| {
+                                surrogate::to_char(u32::from(e.unpaired_surrogate()))
+                            })
+                        })
+                        .collect(),
+                );
+            }
             if marker(map, "$undefined").is_some() {
                 return Value::Null;
             }
@@ -99,6 +112,19 @@ fn to_json(v: &Value) -> Json {
             } else {
                 json!(f)
             }
+        }
+        Value::Str(s) if s.chars().any(|c| surrogate::of(c).is_some()) => {
+            let mut units = Vec::new();
+            for c in s.chars() {
+                match surrogate::of(c) {
+                    Some(unit) => units.push(unit),
+                    None => {
+                        let mut buf = [0u16; 2];
+                        units.extend(c.encode_utf16(&mut buf).iter().map(|u| u32::from(*u)));
+                    }
+                }
+            }
+            json!({"$utf16": units})
         }
         Value::Str(s) => Json::String(s.clone()),
         Value::List(items) => Json::Array(items.iter().map(to_json).collect()),

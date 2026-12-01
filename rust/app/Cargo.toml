@@ -15,5 +15,6 @@ path = "src/main.rs"
 [dependencies]
 clap = "4"
 jmespath-rs = { path = "../jmespath-rs", default-features = false }
+jp-tools = { path = "../jp-tools" }
 
 [workspace]
