@@ -13,6 +13,7 @@ pub struct Token {
     pub kind: &'static str,
     pub value: Value,
     pub start: usize,
+    pub end: usize,
 }
 
 /// A `LexerError` before the parser fills in the expression.
@@ -61,11 +62,12 @@ fn valid_identifier(c: char) -> bool {
     c.is_ascii_alphanumeric() || c == '_'
 }
 
-fn str_token(kind: &'static str, value: &str, start: usize) -> Token {
+fn str_token(kind: &'static str, value: &str, start: usize, end: usize) -> Token {
     Token {
         kind,
         value: Value::Str(value.to_string()),
         start,
+        end,
     }
 }
 
@@ -134,17 +136,20 @@ impl Lexer<'_> {
             kind: "literal",
             value,
             start,
+            end: self.position - start,
         })
     }
 
     fn consume_quoted_identifier(&mut self) -> Result<Token, Failure> {
         let start = self.position;
         let lexeme = format!("\"{}\"", self.consume_until('"')?);
+        let token_len = self.position - start;
         match json::loads(&lexeme) {
             Ok(value) => Ok(Token {
                 kind: "quoted_identifier",
                 value,
                 start,
+                end: token_len,
             }),
             Err(e) => {
                 let message = e.message.split(':').next().unwrap_or("").to_string();
@@ -160,6 +165,7 @@ impl Lexer<'_> {
             kind: "literal",
             value: Value::Str(lexeme),
             start,
+            end: self.position - start,
         })
     }
 
@@ -174,9 +180,14 @@ impl Lexer<'_> {
         let next = self.next();
         if next == Some(expected) {
             self.next();
-            return str_token(match_type, &format!("{current}{expected}"), start);
+            return str_token(
+                match_type,
+                &format!("{current}{expected}"),
+                start,
+                start + 1,
+            );
         }
-        str_token(else_type, &current.to_string(), start)
+        str_token(else_type, &current.to_string(), start, start)
     }
 }
 
@@ -195,7 +206,12 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
     let mut tokens = Vec::new();
     while let Some(c) = lx.current {
         if let Some(kind) = simple(c) {
-            tokens.push(str_token(kind, &c.to_string(), lx.position));
+            tokens.push(str_token(
+                kind,
+                &c.to_string(),
+                lx.position,
+                lx.position + 1,
+            ));
             lx.next();
         } else if start_identifier(c) {
             let start = lx.position;
@@ -206,7 +222,8 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
                 }
                 buff.push(n);
             }
-            tokens.push(str_token("unquoted_identifier", &buff, start));
+            let end = start + buff.chars().count();
+            tokens.push(str_token("unquoted_identifier", &buff, start, end));
         } else if matches!(c, ' ' | '\t' | '\n' | '\r') {
             lx.next();
         } else if c == '[' {
@@ -214,13 +231,13 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
             match lx.next() {
                 Some(']') => {
                     lx.next();
-                    tokens.push(str_token("flatten", "[]", start));
+                    tokens.push(str_token("flatten", "[]", start, start + 2));
                 }
                 Some('?') => {
                     lx.next();
-                    tokens.push(str_token("filter", "[?", start));
+                    tokens.push(str_token("filter", "[?", start, start + 2));
                 }
-                _ => tokens.push(str_token("lbracket", "[", start)),
+                _ => tokens.push(str_token("lbracket", "[", start, start + 1)),
             }
         } else if c == '\'' {
             tokens.push(lx.consume_raw_string_literal()?);
@@ -238,10 +255,12 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
             }
             // INFALLIBLE: `buff` is an optional `-` and one or more ASCII digits.
             let n = BigInt::from_str(&buff).unwrap_or_default();
+            let end = start + buff.chars().count();
             tokens.push(Token {
                 kind: "number",
                 value: Value::Int(n),
                 start,
+                end,
             });
         } else if c == '"' {
             tokens.push(lx.consume_quoted_identifier()?);
@@ -253,7 +272,7 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
             tokens.push(lx.match_or_else('=', "ne", "not"));
         } else if c == '=' {
             if lx.next() == Some('=') {
-                tokens.push(str_token("eq", "==", lx.position - 1));
+                tokens.push(str_token("eq", "==", lx.position - 1, lx.position));
                 lx.next();
             } else {
                 let position = if lx.current.is_none() {
@@ -267,7 +286,7 @@ pub fn tokenize(expression: &str) -> Result<Vec<Token>, Failure> {
             return Err(lex_error(lx.position, format!("Unknown token {c}")));
         }
     }
-    tokens.push(str_token("eof", "", length));
+    tokens.push(str_token("eof", "", length, length));
     Ok(tokens)
 }
 

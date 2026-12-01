@@ -133,7 +133,7 @@ fn expression_text(expression: &Json) -> Result<String, String> {
 /// Port of `compile` (`jmespath/__init__.py:7`).
 pub fn compile(expression: serde_json::Value) -> Result<serde_json::Value, String> {
     let text = expression_text(&expression)?;
-    let parsed = api::compile_value(&text).map_err(|e| e.bridged())?;
+    let parsed = api::compile(&text).map_err(|e| e.bridged())?.parsed_value();
     Ok(json!({
         "$object": "ParsedResult",
         "attrs": {"expression": text, "parsed": to_json(&parsed)},

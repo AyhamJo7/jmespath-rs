@@ -94,8 +94,19 @@ fn plural(count: usize) -> &'static str {
 }
 
 fn validate(args: &[Value], sig: &Sig, name: &str) -> Result<(), Error> {
-    let want = sig.params.len();
-    if sig.variadic {
+    validate_signature(args, sig.params, sig.variadic, name)
+}
+
+/// `Functions._validate_arguments`: the arity, then the types of the arguments the signature
+/// names (a variadic function's extra arguments are not checked).
+pub fn validate_signature(
+    args: &[Value],
+    params: &[&[&str]],
+    variadic: bool,
+    name: &str,
+) -> Result<(), Error> {
+    let want = params.len();
+    if variadic {
         if args.len() < want {
             return Err(Error::new(
                 Kind::VariadictArityError,
@@ -116,7 +127,7 @@ fn validate(args: &[Value], sig: &Sig, name: &str) -> Result<(), Error> {
             ),
         ));
     }
-    for (types, arg) in sig.params.iter().zip(args) {
+    for (types, arg) in params.iter().zip(args) {
         if !types.is_empty() {
             check_single(arg, types, name)?;
         }
