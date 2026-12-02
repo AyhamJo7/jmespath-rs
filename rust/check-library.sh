@@ -13,11 +13,6 @@ cp -r "$here/jmespath-rs" "$copy"
 rm -rf "$copy/target"
 cmp -s "$here/jmespath-rs/src/port.rs" "$copy/src/port.rs"
 "$ra" refresh "$copy"
-# rust-anything up to e38671a's `refresh` leaves the crate type the lift removed out (the fix is
-# rust-anything#1150): add the cdylib the bindings load from.
-if ! grep -q cdylib "$copy/Cargo.toml"; then
-    sed -i 's/^\[dependencies\]$/[lib]\ncrate-type = ["cdylib", "rlib"]\n\n[dependencies]/' "$copy/Cargo.toml"
-fi
 "$ra" build "$copy"
 "$ra" diff "$copy"
 "$ra" gate "$copy"
