@@ -24,7 +24,7 @@ jobs:
       uses: "actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3"
 
     - name: "Run CodeQL init"
-      uses: "github/codeql-action/init@4e94bd11f71e507f7f87df81788dff88d1dacbfb"
+      uses: "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934"
       with:
         config-file: "./.github/codeql.yml"
         languages: "python"
